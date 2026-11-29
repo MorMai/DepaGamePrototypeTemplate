@@ -1,7 +1,8 @@
 # Lecture → Prototype alignment
 
-Every topic in `DepaGameDesign1–5.pdf`, and where the prototype teaches or supports it.
-**✓** = implemented and shown in a learner scene · **◐** = supported by a tool or asset, the learner does the work · **—** = outside Unity (done in Canva, Meshy, Mixamo…).
+Every topic in `DepaGameDesign1–5.pdf`, and which component supports it. The lectures teach the ideas; the prototype only shows
+the components (in the **Component Gallery**, rooms `G1`–`G6`) that learners use to build their own game.
+**✓** = a component for it, shown in a gallery room · **◐** = supported by a tool or asset, the learner does the work · **—** = not in the prototype (lecture theory, or done outside Unity: Canva, Meshy, Mixamo…).
 
 ## Design rules derived from the lectures
 
@@ -13,7 +14,7 @@ These rules came out of the audit. They are enforced in code reviews (see `CLAUD
 | Many objects share one asset | L3.4 *Many objects can share one asset* | Feedback/Item/Hazard/Mover data are referenced, never copied; the Inspector shows *Used by N objects* |
 | Same hint, same behaviour everywhere | L2.2 *Consistency* | Signifier look, interact range, plate colours, message timing live in one `Game Feel Data` |
 | Every event answers back | L1.3 *Every event needs a sound*, L2.3 | Components warn when feedback is missing; `Feedback Data` warns with fewer than 2 channels |
-| Mistakes aren't fatal | L2.2 *Forgiveness* | checkpoints, coyote time, jump buffer, returning platforms, safety water in L5 |
+| Mistakes aren't fatal | L2.2 *Forgiveness* | checkpoints, coyote time, jump buffer, returning platforms, safety water (G6) |
 | Requirements are testable | L1.4 | numbers in Player Data mirror the slide (2.5 m peak, 0.4 s, 70% air jump); Game Concept warns about requirements without numbers |
 | Learning first, mechanics second | L5.3 | Challenge Data requires a Learning Objective (verb + content + measure); weak verbs are flagged |
 
@@ -21,16 +22,16 @@ These rules came out of the audit. They are enforced in code reviews (see `CLAUD
 
 | Slide topic | Prototype | Status |
 |---|---|---|
-| 1.1 Six building blocks (game, player, goal, rule, challenge, feedback) | `L1_GameDesign` signpost; Goal, hazards, feedback assets | ✓ |
-| 1.1 Toy vs game: goal + rules | Hub (toy-like free play) vs lesson scenes (goal flag, rules) | ✓ |
-| 1.1 Idea → concept; a concept answers 3 questions | `Game Concept` asset (title, hook, core mechanic, goal) shown in the hub and on the Title screen | ◐ |
+| 1.1 Six building blocks (game, player, goal, rule, challenge, feedback) | the pieces for each: Player, Goal Flag, Level Data, hazards, Feedback Data (G1, G2) | ✓ |
+| 1.1 Toy vs game: goal + rules | lecture; Goal Flag + Level Data give a level its goal and rules | ◐ |
+| 1.1 Idea → concept; a concept answers 3 questions | `Game Concept` asset: an example (start room, example Title) and the learner's own `MyGame_Concept` (their Title screen) | ◐ |
 | 1.1 Core loop Action → Feedback → Reward → Progression | Jump → land sound + dust (Feedback Data) → coin +1 (Item Data) → next area / next level (Level Data) | ✓ |
 | 1.1 One-Page Concept template | `Game Concept` asset fields match the template | ◐ |
 | 1.2 Story elements; mechanics fit the story | `Game Concept ▸ Mechanics Mapping` (mechanic · serves goal · story reason) | ◐ |
 | 1.2 Mechanics vs rules; one mechanic, different rules | Bounce pad station (Bounce Pad Data changes the rule); Player Data `maxJumps` | ✓ |
 | 1.2 Common mechanics: jump, run, collect, attack, avoid, puzzle | Player, Collectible, stomp an enemy, Hazard, switch puzzles | ✓ |
-| 1.3 Level structure Start → Challenge → Reward → Goal | `L1_GameDesign` layout + `Level Beat` labels | ✓ |
-| 1.3 Teach → Test → Twist | small gap → gap over danger → moving + falling platforms | ✓ |
+| 1.3 Level structure Start → Challenge → Reward → Goal | `Level Beat` labels (G1); the learner builds the structure in their own level | ◐ |
+| 1.3 Teach → Test → Twist | lecture; `Level Beat` labels Teach / Test / Twist; the platform pieces in G1 | ◐ |
 | 1.3 Visual direction: warm = safe, cool/dark = danger, contrast shows the path | blockout materials: warm ground and path, dark violet danger | ✓ |
 | 1.3 BGM / SFX / feedback; every event needs a sound | `Level Data ▸ music`; Feedback Data per event; warnings | ✓ |
 | 1.3 Damage = low hit + short pause | `Feedback_Damage`: low-pitch hit, red flash, rumble, **hit-stop 0.08 s** | ✓ |
@@ -41,17 +42,17 @@ These rules came out of the audit. They are enforced in code reviews (see `CLAUD
 
 | Slide topic | Prototype | Status |
 |---|---|---|
-| 2.1 UX vs UI; good UX is invisible | `L2_UXUI` signpost | ✓ |
-| 2.1 Goal / motivation / expectation | objective text on the HUD (goal); signposts | ✓ |
+| 2.1 UX vs UI; good UX is invisible | lecture | — |
+| 2.1 Goal / motivation / expectation | objective text on the HUD from Level Data (G4); Signpost | ✓ |
 | 2.1 Player journey Start → Game Play → Challenge → Reward → Finish, emotions, pain point | `Level Beat ▸ Journey stage` + `Pain point` flag (red label) | ✓ |
 | 2.2 Clarity · Consistency · Feedback · Forgiveness | HUD objective · Game Feel Data · Feedback Data · checkpoints, coyote time, returning platforms | ✓ |
-| 2.2 Affordance & signifier | `Signifier` (pulse + ▼ marker) on the lever vs a plain crate | ✓ |
+| 2.2 Affordance & signifier | `Signifier` (pulse + ▼ marker) on the lever vs a plain crate (G4) | ✓ |
 | 2.2 Common problems (complex menus, lost players, overload) | max-2-press screen flow; objective always visible; item slot only when needed | ✓ |
 | 2.3 Input → feedback → decision; game feel / juice | squash & stretch, particles, number pop, camera shake, hit-stop | ✓ |
 | 2.3 Visual / audio / haptic channels | Feedback Data channels (gamepad rumble) | ✓ |
 | 2.3 Positive vs negative; negative should teach | `kind` + *player learns* field; red flash + clear message | ✓ |
 | 2.3 Feedback design template (event, +/−, visual, audio, haptic, player learns) | one `Feedback Data` asset = one template row | ✓ |
-| 2.4 Screens: Title, Main Menu, Gameplay (HUD), Pause, Settings, Game Over, Result | `00_Title` (Title → Main Menu → Settings) + `Screens & HUD` | ✓ |
+| 2.4 Screens: Title, Main Menu, Gameplay (HUD), Pause, Settings, Game Over, Result | example `00_Title` (Title → Main Menu → Settings) + `Screens & HUD` (G4); learners get their own `MyGame_Title` | ✓ |
 | 2.4 Diegetic vs non-diegetic UI | world signposts (diegetic-style) vs HUD overlay | ✓ |
 | 2.4 HUD: health, score, objective, item; corners for status; centre clear | `Screens & HUD` default layout | ✓ |
 | 2.4 Every screen needs a way back; max 2 presses to play | Pause → Resume / Settings / Restart / Quit; Settings → Back; Game Over → Retry / Hub | ✓ |
@@ -61,11 +62,11 @@ These rules came out of the audit. They are enforced in code reviews (see `CLAUD
 
 | Slide topic | Prototype | Status |
 |---|---|---|
-| 3.1 Editor windows, new scene, ground, light, camera, player | every learner scene is generated with these, grouped | ✓ |
-| 3.1 Blockout first | all lesson platforms are cubes with blockout materials | ✓ |
+| 3.1 Editor windows, new scene, ground, light, camera, player | every gallery room and every *New Level for My Game* scene has these, grouped | ✓ |
+| 3.1 Blockout first | all gallery platforms are cubes with blockout materials | ✓ |
 | 3.1 Transform, grid/snapping, group under empty parents | `--- SETUP --- / --- LEVEL --- / --- GUIDE ---` and sub-groups; menu snaps to whole units | ✓ |
 | 3.2 Everything is a GameObject; component-based design | 60+ small components, each with one job | ✓ |
-| 3.2 Collider / Rigidbody / Is Trigger; collision vs trigger | collider table on the `L3_Unity` signpost; prefabs follow it (push box = Rigidbody) | ✓ |
+| 3.2 Collider / Rigidbody / Is Trigger; collision vs trigger | prefabs follow the lecture's collider rules; Push Box station (G1) shows the Rigidbody case | ✓ |
 | 3.2 Platform, hazard, collectible prefabs | `DK Spikes`, `DK Coin`, `DK Moving Platform`… via GameObject ▸ Design Kit | ✓ |
 | 3.3 Movement: input, camera-relative, CharacterController; speed / acceleration / air control | `Player Controller` + Player Data | ✓ |
 | 3.3 Jump logic, ground check, coyote time, jump buffer, variable height | Player Controller + Player Data | ✓ |
@@ -80,7 +81,7 @@ These rules came out of the audit. They are enforced in code reviews (see `CLAUD
 
 | Slide topic | Prototype | Status |
 |---|---|---|
-| 4.1 Asset pipeline (concept → model → texture → rig → animate → engine); designer's role | `L4_Animation` signposts; `Asset Spec` assets | ◐ |
+| 4.1 Asset pipeline (concept → model → texture → rig → animate → engine); designer's role | lecture; `Asset Spec` assets + scale-check station (G5) | ◐ |
 | 4.1 Where AI helps (Meshy, Mixamo), rights | done outside Unity | — |
 | 4.1 Asset requirements: polygons, textures, format, scale 1 unit = 1 m | `Design Kit ▸ Check Selected Asset` against Asset Spec | ✓ |
 | 4.2 Prompt recipe, generate, export FBX | Meshy | — |
@@ -96,11 +97,11 @@ These rules came out of the audit. They are enforced in code reviews (see `CLAUD
 
 | Slide topic | Prototype | Status |
 |---|---|---|
-| 5.1 Entertainment vs serious game; learn by doing; safe mistakes | `L5_Learning`: wrong answers drop into safety water and come back | ✓ |
+| 5.1 Entertainment vs serious game; learn by doing; safe mistakes | G6: wrong answers drop into safety water and come back | ✓ |
 | 5.1 Types (simulation, puzzle, adventure, training); educational purpose | `Game Concept ▸ Educational Purpose` | ◐ |
-| 5.2 Gamification vs game; clear goals, instant feedback, visible progress, safe failure | objective HUD, Feedback Data, stars, safety water | ✓ |
-| 5.2 Points, badges, levels, progression | Points variable (HUD score), Badge assets (First Try, Fast Thinker, Learner), hub stars | ✓ |
-| 5.2 Extrinsic vs intrinsic; overjustification | signpost warning; points stay small | ◐ |
+| 5.2 Gamification vs game; clear goals, instant feedback, visible progress, safe failure | objective HUD, Feedback Data, score, safety water | ✓ |
+| 5.2 Points, badges, levels, progression | Points variable (HUD score), Badge assets (First Try, Fast Thinker, Learner), Level Data *Next Scene* | ✓ |
+| 5.2 Extrinsic vs intrinsic; overjustification | lecture; the G6 badge sign reminds it; points stay small | ◐ |
 | 5.3 Learning objective: action verb + content + measure; weak vs strong | `Learning Objective` asset; weak verbs (understand/know/learn) are flagged | ✓ |
 | 5.3 Learning chain Objective → Action → Feedback; sum-to-10 example | `Challenge Data` + `Challenge` + `Answer Platform` (correct = bridge appears, wrong = platform drops) | ✓ |
 | 5.3 Objective–mechanic mapping template | `Challenge Data ▸ Explain` prints the mapping row | ✓ |
@@ -124,3 +125,7 @@ Problems found while checking the design against the lectures, and how they were
 9. **L3.3 hands-on** says hazards respawn you at the checkpoint. Fix: Hazard Data effect `Damage + respawn` is the default.
 10. **Puzzle gaps could be skipped** with a double jump (about 5.7 m). Fix: 8 m puzzle gaps, 6 m doors.
 11. **Unity: one ScriptableObject per file.** Platform data was split into three files.
+12. **(2026-11-30) The scenes retold the lectures.** The L1–L5 scenes repeated lecture theory on signposts and played like a short game.
+    The prototype's job is narrower: show each component and how to use it, so learners build their own game.
+    Fix: the **Component Gallery** (G1–G6), one station per component with *Does · Add · Tune*; the start room has no
+    progression stars; the Title scene is labelled as an example; learners get their own title screen and blank concept.

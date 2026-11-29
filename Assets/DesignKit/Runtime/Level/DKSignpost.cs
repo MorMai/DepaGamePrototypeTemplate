@@ -20,6 +20,8 @@ namespace DepaGame.DesignKit
         [Min(0f)] public float showDistance;
         public float width = 4f;
         public bool faceCamera = true;
+        [Tooltip("Also tilt to face a camera that looks down on the player, so the text stays square on screen.")]
+        public bool tiltToCamera = true;
 
         [SerializeField, HideInInspector] private TextMeshPro m_Text;
         [SerializeField, HideInInspector] private Transform m_Backing;
@@ -113,7 +115,7 @@ namespace DepaGame.DesignKit
             if (faceCamera && cam != null)
             {
                 Vector3 forward = transform.position - cam.transform.position;
-                forward.y = 0f;
+                if (!tiltToCamera) forward.y = 0f;
                 if (forward.sqrMagnitude > 0.001f)
                 {
                     transform.rotation = Quaternion.LookRotation(forward);

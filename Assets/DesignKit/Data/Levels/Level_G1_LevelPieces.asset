@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 209d625e8cc24a13951d6a7bba518910, type: 3}
+  m_Name: Level_G1_LevelPieces
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKLevelData
+  levelName: "Gallery 1 \xB7 Level Pieces"
+  objective: Try each station, then touch the flag
+  timeLimit: 0
+  coinTarget: 0
+  lives: 0
+  killHeight: -10
+  fallCostsHealth: 0
+  nextScene: 
+  hubScene: 00_StartHere
+  music: {fileID: 0}
+  musicVolume: 0.5

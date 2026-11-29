@@ -1,7 +1,8 @@
 # Build Your Own Game with the Design Kit
 
 **Course outcome:** by the end of the course you build *your own* game with this template.
-The lesson scenes show you the pieces. This page walks you from an empty level to a game you can hand to a friend.
+The prototype is a kit, not a game: its **Component Gallery** shows you each piece and how to use it.
+This page walks you from an empty level to a game you can hand to a friend.
 
 Each step names the lesson it comes from. If a step feels unclear, replay that lesson's scene.
 
@@ -9,15 +10,17 @@ Each step names the lesson it comes from. If a step feels unclear, replay that l
 
 ## 0. Before you start
 
-- Play through the hub doors **L1 → L5** at least once.
+- Walk through the six **gallery rooms** from the start room at least once. Each station's sign says what the piece does,
+  where to add it (*GameObject > Design Kit*) and which data asset tunes it.
 - Try the **Sandbox** door: it is a practice level you can break freely.
 - Your game lives in **`Assets/MyGame/`**. *Build Everything* never touches this folder, so your work is safe.
-  Do not build your game inside the lesson scenes: *Rebuild* resets them.
+  Do not build your game inside the gallery scenes: *Rebuild* resets them.
 
 ## 1. Plan on paper first (Lesson 1)
 
-1. **Concept:** run *Design Kit > Select Game Concept*. Fill in the title, genre, target player, goal and core loop
-   (Action → Feedback → Reward → Progression). The title screen shows it.
+1. **Concept:** run *Design Kit > Select My Game Concept*. It creates your blank concept in `Assets/MyGame/Data` (the filled-in
+   *Example Game Concept* shows the format). Fill in the title, genre, target player, goal and core loop
+   (Action → Feedback → Reward → Progression). Your title screen shows it.
 2. **Six building blocks:** write one line each for Player, Goal, Rule, Challenge, Feedback and the game itself.
    Without a challenge, it is a toy.
 3. **Level sketch:** draw each level as **Start → Teach → Test → Twist → Goal**. One new idea per level.
@@ -27,11 +30,12 @@ Each step names the lesson it comes from. If a step feels unclear, replay that l
 1. Run **Design Kit > New Level for My Game…**, type a name (e.g. `Level 1`) and press **Create level**.
 2. You get a playable scene in `Assets/MyGame/Scenes/` with a start, a goal flag, the player, the camera, the HUD
    and all screens. It also gets its own **Level Data** asset in `Assets/MyGame/Data/`.
+   Your first level also makes **your own title screen** (`MyGame_Title`), which shows your concept's title, and **Play** loads level 1.
 3. Press **Play**. Reach the flag. Everything works before you add anything. Now make it yours.
 
 Each time you make another level, it is linked after the previous one: the **Next** button on the Result screen loads it.
 
-## 3. Blockout (Lesson 3.1 · 3.2)
+## 3. Blockout (Lesson 3.1 · 3.2) · see Gallery Room 1 and 2
 
 - Shape the level with plain cubes first (*GameObject > 3D Object > Cube*). Test the jumps before any art.
 - Add ready-made pieces from **GameObject > Design Kit**: platforms, coins, spikes, checkpoints, bounce pads,
@@ -39,7 +43,7 @@ Each time you make another level, it is linked after the previous one: the **Nex
 - Keep the Hierarchy tidy: put objects under the `--- LEVEL ---` groups.
 - Add **Level Beat** markers (Start / Teach / Test / Twist / Goal). They draw your sketch in the Scene view.
 
-## 4. Puzzles with the puzzle kit (Lesson 3.3)
+## 4. Puzzles with the puzzle kit (Lesson 3.3) · see Gallery Room 3
 
 **Sensor → Switch → Reactor**: something notices the player, flips a switch, and something else reacts.
 
@@ -62,7 +66,7 @@ Every number lives in a data asset, never in the scene.
   your object's *Data* field. For example: Player Data (speed, jump height), Hazard Data, Mover Data.
 - Every inspector explains what its numbers do, and the **New** button next to a data field creates a fresh asset.
 
-## 6. Feel and clarity (Lesson 2)
+## 6. Feel and clarity (Lesson 2) · see Gallery Room 4
 
 - **Feedback:** each event has a Feedback Data asset (sound, particles, pop text, shake, hit-stop).
   Positive events should feel good, negative ones clear but fair.
@@ -70,7 +74,7 @@ Every number lives in a data asset, never in the scene.
 - **Forgiveness:** place checkpoints before hard parts. Use coyote time and jump buffer (Player Data).
 - **HUD:** status in the corners, objective at the top, centre clear. The objective text comes from Level Data.
 
-## 7. Art and animation (Lesson 4)
+## 7. Art and animation (Lesson 4) · see Gallery Room 5
 
 1. Replace blockout cubes with models (Kenney, Meshy, your own). Keep **1 unit = 1 m**: compare with the player.
 2. Select a model and run **Design Kit > Check Selected Asset** (triangles, texture size, scale).
@@ -78,13 +82,13 @@ Every number lives in a data asset, never in the scene.
    `Speed`, `IsGrounded`, `Jump`, `VelocityY`, and the Animator Bridge drives them.
 4. Doors, bridges and traps can play animations through an **Animator Reactor** linked to a Switch.
 
-## 8. Is it an educational game? (Lesson 5)
+## 8. Is it an educational game? (Lesson 5) · see Gallery Room 6
 
 1. Write the **learning objective** first (Learning Objective asset): what the player can do after playing.
 2. Map it to a mechanic: the player *shows* the skill by playing (Challenge + Answer Platforms).
 3. Give feedback that teaches: right → progress, wrong → safe failure plus a hint.
 4. Add a **Learning Tracker**. Press **Tab** in play to open the Teacher View. Export CSV for the teacher.
-5. Optional rewards: Badges, points and stars. Reward the learning, not only the clicking.
+5. Optional rewards: badges and points. Reward the learning, not only the clicking.
 
 ## 9. Playtest and improve
 
@@ -95,18 +99,18 @@ Every number lives in a data asset, never in the scene.
 
 ## 10. Make it a standalone game
 
-1. Open `Assets/Scenes/00_Title`. Select **Title & Main Menu**. Set **Play Scene** to your first level
-   (e.g. `Level_1`) instead of the course hub.
-2. In each of your Level Data assets, set **Hub Scene** to `00_Title`. *Quit* then goes back to your menu.
-3. In the last level's Level Data, leave **Next Scene** empty. *Next* then returns to the hub scene you set.
-4. *File > Build Profiles*: check that `00_Title` is first and your levels are ticked, then press **Build**.
-5. Share the build folder.
+1. Your levels already return to **your** title screen: each MyGame Level Data has **Hub Scene** = `MyGame_Title`,
+   so *Quit* goes there, and *Next* on the last level (empty **Next Scene**) goes there too.
+2. *File > Build Profiles*: drag `MyGame_Title` to the **top** of the scene list, tick your levels,
+   and untick the kit scenes (`00_Title`, `00_StartHere`, the `G…` gallery rooms, `99_Sandbox`).
+3. Press **Build**, then run the build outside Unity and play it from the title screen.
+4. Share the build folder.
 
 ---
 
 ### Checklist before you hand it in
 
-- [ ] One-page concept filled in (Concept asset)
+- [ ] One-page concept filled in (`MyGame_Concept`)
 - [ ] At least 1 level with Start · Teach · Test · Twist · Goal
 - [ ] At least 1 switch puzzle (Sensor → Switch → Reactor)
 - [ ] Numbers tuned in **your** data assets in `Assets/MyGame/Data`
@@ -115,4 +119,4 @@ Every number lives in a data asset, never in the scene.
 - [ ] Models checked with *Check Selected Asset*
 - [ ] (Educational) learning objective, challenge, Teacher View report
 - [ ] Playtested by someone else, pain points fixed
-- [ ] Title → Play loads your game; a build runs outside Unity
+- [ ] `MyGame_Title` → Play loads your game; a build runs outside Unity

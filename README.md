@@ -1,7 +1,7 @@
 # DepaGame Prototype Template · Design Kit
 
-A playable **3D platformer prototype for the Game Designer Course** (การดีไซน์เกม · UX/UI · Unity · 3D Animation · Educational Game Design).
-It turns each lesson's ideas into **small, reusable Unity components** that a designer can combine without writing code. Puzzle logic is built from **switches and variables** you connect in the Inspector.
+A **3D platformer prototype template for the Game Designer Course** (การดีไซน์เกม · UX/UI · Unity · 3D Animation · Educational Game Design).
+It gives designers **small, reusable Unity components** to combine without writing code, and a **Component Gallery** that shows how each one works. It is not a finished game: learners build their own. Puzzle logic is built from **switches and variables** you connect in the Inspector.
 
 > Built on the unofficial Unity port of Kenney's *Starter Kit 3D Platformer* (see [Credits](#credits)).
 > Unity **6000.3 LTS** · URP · Input System · TextMesh Pro
@@ -16,7 +16,7 @@ It turns each lesson's ideas into **small, reusable Unity components** that a de
    - the **prefabs** in `Assets/DesignKit/Prefabs`
    - the **Animator Controllers** in `Assets/DesignKit/Animation`
    - the **learner scenes** in `Assets/Scenes`, already added to the build list
-3. Open `Assets/Scenes/00_Title` and press **Play**.
+3. Open `Assets/Scenes/00_Title` and press **Play**. Walk through the gallery doors to see every component.
 4. **Build your own game** (the course outcome): **Design Kit ▸ New Level for My Game…** creates a playable level in
    `Assets/MyGame`. Follow **[docs/BUILD_YOUR_GAME.md](docs/BUILD_YOUR_GAME.md)** step by step, lesson by lesson.
 
@@ -33,19 +33,19 @@ It turns each lesson's ideas into **small, reusable Unity components** that a de
 
 ## Course outcome: learners build their own game
 
-The lesson scenes teach the pieces. The goal is that every learner **ships their own game with this template**:
+The Component Gallery shows the pieces. The goal is that every learner **ships their own game with this template**:
 
 | Step | Where | Lesson |
 |---|---|---|
-| Plan the concept, core loop and level sketch | *Design Kit ▸ Select Game Concept* | L1 |
-| Create your level (start, goal, player, camera, HUD ready) | *Design Kit ▸ New Level for My Game…* → `Assets/MyGame` | L3.1 |
+| Plan the concept, core loop and level sketch | *Design Kit ▸ Select My Game Concept* | L1 |
+| Create your level (start, goal, player, camera, HUD ready) + your own title screen | *Design Kit ▸ New Level for My Game…* → `Assets/MyGame` | L3.1 |
 | Blockout and drop in pieces | *GameObject ▸ Design Kit* | L3.1–3.2 |
 | Puzzles with switches | Sensor → Switch → Reactor | L3.3 |
 | Tune the numbers in your own data assets | `Assets/MyGame/Data` | L3.4 |
 | Feedback, signifiers, forgiveness, HUD | Feedback Data, Signifier, Checkpoint | L2 |
 | Art and animation | *Check Selected Asset*, 5-state Animator | L4 |
 | Learning objective, challenge, Teacher View | Learning components | L5 |
-| Playtest, fix, make it standalone | Title ▸ Play Scene, Build Profiles | all |
+| Playtest, fix, make it standalone | `MyGame_Title` first in Build Profiles | all |
 
 Full walkthrough and hand-in checklist: [docs/BUILD_YOUR_GAME.md](docs/BUILD_YOUR_GAME.md).
 Learner guide slides (Canva, lecture deck style): [Learner Guide](https://www.canva.com/design/DAHcT8om9kg). It shows what learners should accomplish across the 5 lessons, ending with their own game.
@@ -88,18 +88,24 @@ Components hold only **scene wiring** (which switch, which objects, the path poi
 | Game Concept | L1.1/1.4/5.1 | One-Page Concept, core loop, mechanics map, Mini GDD requirements, educational purpose |
 | Asset Spec | L4.1 | polygon/texture budgets, scale, rig: used by *Design Kit ▸ Check Selected Asset* |
 
-## Learner scenes
+## The Component Gallery (learner scenes)
 
-| Scene | Lesson | What it shows |
+The prototype is **a kit, not a finished game**. The scenes show what each component does and how to use it;
+the learner's job is to build their own game with them (see *Course outcome* above).
+Every station has a sign with three lines: **Does** (what it does) · **Add** (where to find it in *GameObject ▸ Design Kit*) ·
+**Tune** (which data asset holds its numbers). The tag on each sign names the lecture that uses it.
+
+| Scene | Lectures | Stations |
 |---|---|---|
-| `00_Title` | L2.4 | Title → Main Menu (Play · Settings · Quit) → Settings (Back) |
-| `00_StartHere` | — | Hub: controls, a live *Sensor → Switch → Reactor* demo, one door per lesson, stars for cleared lessons |
-| `L1_GameDesign` | L1 | 6 building blocks, core loop, Start → Challenge → Reward → Goal, Teach → Test → Twist, mechanics vs rules, level-sketch labels |
-| `L2_UXUI` | L2 | positive vs negative feedback, forgiveness, affordance & signifier, HUD corners, item slot that shows only when it matters, Pause → Settings → Back |
-| `L3_Unity` | L3 | blockout, colliders/triggers/Rigidbody, three switch puzzles (switch, AND gate, counter), data assets |
-| `L4_Animation` | L4 | the 5-state Animator (Idle/Run/Jump/Fall/Land), the Animator Reactor drawbridge, 1 unit = 1 m scale check |
-| `L5_Learning` | L5 | *sum to 10* and *equal to ½* challenges, stealth assessment, badges & points, Teacher View + CSV export |
-| `99_Sandbox` | all | an empty level for the learner's own design |
+| `00_Title` | L2.4 | an **example** Title → Main Menu (Play · Settings · Quit) → Settings (Back). Its title comes from the example Game Concept |
+| `00_StartHere` | — | start room: controls, a live *Sensor → Switch → Reactor* demo, one door per gallery room, the Sandbox, how to start *My Game* |
+| `G1_LevelPieces` | L1 · L3 | Player + Player Data, Start Point + Checkpoint + Kill Zone, Moving Platform, Falling Platform, Bounce Pad, Push Box, Level Beat + Signpost, Goal Flag |
+| `G2_HazardsItems` | L1 · L2 | Spikes, Danger Pool (+ water), Enemy, Coin, Gem + Variable counter, Key + HUD item slot + locked Goal |
+| `G3_PuzzleKit` | L3.3 | Plate → Bridge, Lever → Door, Trigger Zone → Show Message, Timer → Show/Hide, Event AND gate, Variable counter → Elevator |
+| `G4_FeedbackUI` | L2 | Feedback Data (+/−), Camera Shake, Signifier vs plain crate, Screens and HUD (Level Data drives objective, time, coin target), Pause/Settings/Result/Game Over |
+| `G5_Animation` | L4 | Animator Bridge (5 states), scale check + *Check Selected Asset*, Animator Reactor drawbridge, enemy model swap |
+| `G6_Learning` | L5 | Challenge + Answer Platforms (sum, pick the right one), Learning Tracker + Teacher View (Tab, CSV), Badge Award + Points |
+| `99_Sandbox` | all | an empty level to practise in |
 
 A slide-by-slide map of every lecture topic to the prototype is in **[docs/LECTURE_ALIGNMENT.md](docs/LECTURE_ALIGNMENT.md)**.
 The designer manual is **[docs/DESIGN_KIT_GUIDE.md](docs/DESIGN_KIT_GUIDE.md)**.
@@ -115,7 +121,8 @@ Assets/
     Editor/           inspectors, drawers, wiring gizmos, GameObject ▸ Design Kit menu, asset checker, builders
     Data/             sample data assets (created by Build Everything)
     Prefabs/  Materials/  Animation/   (created by Build Everything)
-  Scenes/             learner scenes (created by Build Everything)
+  Scenes/             Component Gallery scenes (created by Build Everything)
+  MyGame/             the learner's own game (created by New Level for My Game; never touched by builders)
   Settings/  TextMesh Pro/  UI Toolkit/  InputSystem_Actions.inputactions   (Unity standard locations)
 docs/
   DepaGameDesign1–5.pdf      the course lectures
@@ -130,7 +137,7 @@ CLAUDE.md                    instructions for Claude Code (conventions + ticket 
 
 * **Unity version.** The kit was made in 6000.6; this project targets **6000.3 LTS**. The first open may log "serialized with a newer version" warnings for kit assets. They are harmless. If Package Manager rejects a version, use the version it offers.
 * **Rebuild safely.** *Build Everything* never overwrites existing data assets or prefabs, so your tuning survives. Scenes **are** regenerated; use *Rebuild Current Learner Scene* for one scene.
-* **Progress stars** persist while the game runs (no save file yet). See the ticket board.
+* **Settings** (volume, fullscreen) last while the game runs; there is no save file yet. See the ticket board.
 * **In-world text is English.** The default TMP font has no Thai glyphs (see the ticket for a Thai font asset).
 
 ## Credits

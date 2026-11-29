@@ -8,7 +8,7 @@ Every component's Inspector shows its lesson, a one-line summary, **"What it doe
 ## 1. Start in 3 steps
 
 1. **Design Kit ▸ Build Everything** (once, or after pulling changes).
-2. Open `Assets/Scenes/00_Title` and press **Play**. The hub (`00_StartHere`) has one door per lesson.
+2. Open `Assets/Scenes/00_Title` and press **Play**. The start room (`00_StartHere`) has one door per gallery room.
 3. To practise, open `99_Sandbox` and add pieces with **right-click in the Hierarchy ▸ Design Kit ▸ …**.
 4. To build **your own game** (the course outcome), use **Design Kit ▸ New Level for My Game…** and follow
    [BUILD_YOUR_GAME.md](BUILD_YOUR_GAME.md).
@@ -78,7 +78,7 @@ In any component, an empty data field has a **New** button (*Lesson 3.4: Define 
 | **Falling Platform Data** · **Bounce Pad Data** | those pieces | Delay, Respawn After · Bounce Height |
 | **Challenge Data**, **Learning Objective**, **Badge** | Challenge | Target 10 → 12; messages; badges |
 | **Game Feel Data** (one per project) | screens, signifiers, plates, shake | Message time, signifier colour, interact range |
-| **Game Concept** | Title screen, hub | your One-Page Concept + Mini GDD |
+| **Game Concept** | Title screen, start room | your One-Page Concept + Mini GDD (yours: *Select My Game Concept*) |
 | **Asset Spec** | Check Selected Asset | polygon/texture budgets |
 
 **Component vs asset:** a component holds **wiring and placement** (which switch, which objects, path points, the words on a sign). An asset holds **how a kind of thing behaves**.
@@ -125,18 +125,25 @@ In any component, an empty data field has a **New** button (*Lesson 3.4: Define 
 
 ---
 
-## 6. Learner scenes
+## 6. The Component Gallery
+
+The scenes show how each component works; they are not a game to finish. Each station's sign says
+**Does** · **Add** (menu path) · **Tune** (data asset). Open a room, press Play, read the sign, try the piece,
+then select it in the Hierarchy to see its Inspector explanation.
 
 | Scene | Look for |
 |---|---|
-| `00_Title` | Title → Main Menu → Settings → Back |
-| `00_StartHere` | the demo plate and door (turn on Wiring Lines), lesson doors, stars |
-| `L1_GameDesign` | Level Beats 1–6 (Scene view), Teach/Test/Twist, bounce pad rule change |
-| `L2_UXUI` | coin vs spikes feedback, lever signifier vs plain crate, key → HUD item slot → locked goal, Esc → Settings |
-| `L3_Unity` | the Hierarchy groups, Puzzle 1 (switch), Puzzle 2 (AND gate + push boxes), Puzzle 3 (counter), time limit + coin target |
-| `L4_Animation` | the Animator window while playing, the drawbridge, the scale station |
-| `L5_Learning` | the two challenges, Tab → Teacher View, Result → Teacher View → Export CSV |
-| `99_Sandbox` | yours |
+| `00_Title` | an example Title → Main Menu → Settings → Back (title from the example Game Concept) |
+| `00_StartHere` | the demo plate and door (turn on Wiring Lines), one door per gallery room, how to start My Game |
+| `G1_LevelPieces` | jump steps (try *PlayerData_Floaty*), checkpoint on the path, moving and falling platforms, bounce pad, push boxes, Level Beats (Scene view), Goal Flag + Level Data |
+| `G2_HazardsItems` | spikes, danger pool, enemy, coins, gems → Variable → reward coins, key → HUD item slot → locked flag |
+| `G3_PuzzleKit` | six Sensor → Switch → Reactor setups: plate → bridge, lever → door, zone → message, timer → blinking block, AND gate, counter → elevator |
+| `G4_FeedbackUI` | coin vs spikes feedback, lever signifier vs plain crate, the HUD driven by Level Data, Esc → Settings, Result |
+| `G5_Animation` | the Animator window while playing, the scale station, the Animator Reactor drawbridge, the enemy body to swap |
+| `G6_Learning` | the two challenges, Tab → Teacher View, Result → Teacher View → Export CSV, the badge at 2 correct answers |
+| `99_Sandbox` | yours to practise in |
+
+Your own game goes in `Assets/MyGame`: **Design Kit ▸ New Level for My Game…** (see [BUILD_YOUR_GAME.md](BUILD_YOUR_GAME.md)).
 
 ---
 

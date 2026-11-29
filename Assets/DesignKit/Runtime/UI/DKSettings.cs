@@ -78,7 +78,7 @@ namespace DepaGame.DesignKit
             DKUIFactory.Panel(screen, new Color(DKPalette.Navy.r, DKPalette.Navy.g, DKPalette.Navy.b, 0.92f));
             TextMeshProUGUI title;
             RectTransform body;
-            DKUIFactory.Card(screen, "Card", "Game Designer Course · Design Kit", "Settings", new Vector2(1000f, 640f), out title, out body);
+            DKUIFactory.Card(screen, "Card", "", "Settings", new Vector2(1000f, 640f), out title, out body);
 
             RectTransform column = DKUIFactory.Rect(body, "Options", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                 new Vector2(0.5f, 1f), Vector2.zero, new Vector2(720f, 380f));

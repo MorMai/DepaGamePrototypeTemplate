@@ -147,7 +147,8 @@ namespace DepaGame.DesignKit.Editor
             public DKMoverData moverPlatform, moverDoor, moverElevator, moverLoop;
             public DKFallingPlatformData falling;
             public DKBouncePadData bounce, bounceHigh;
-            public DKLevelData levelHub, levelL1, levelL2, levelL3, levelL4, levelL5, levelSandbox;
+            public DKLevelData levelHub, levelSandbox;
+            public DKLevelData[] gallery = new DKLevelData[6];
 
             // Learning (L5)
             public DKLearningObjective objSum10, objHalf;
@@ -158,9 +159,6 @@ namespace DepaGame.DesignKit.Editor
             // Concept & specs
             public DKGameConcept concept;
             public DKAssetSpecData specCharacter, specEnemy, specProp;
-
-            // Progression (L5.2): survive scene loads
-            public DKSwitch[] cleared = new DKSwitch[5];
         }
 
         private static Kit s_Kit;
@@ -258,12 +256,13 @@ namespace DepaGame.DesignKit.Editor
             k.bounceHigh = GetOrCreate<DKBouncePadData>(DataRoot + "/Platforms/BouncePad_High.asset", b => { b.bounceHeight = 10f; b.feedback = k.fbBounce; });
 
             string lv = DataRoot + "/Levels/";
-            k.levelHub = GetOrCreate<DKLevelData>(lv + "Level_Hub.asset", l => { l.levelName = "Start Here"; l.objective = "Walk into a lesson door"; l.fallCostsHealth = false; });
-            k.levelL1 = GetOrCreate<DKLevelData>(lv + "Level_L1_GameDesign.asset", l => { l.levelName = "L1 · Game Design"; l.objective = "Reach the flag: jump the gaps, grab coins"; l.nextScene = "L2_UXUI"; });
-            k.levelL2 = GetOrCreate<DKLevelData>(lv + "Level_L2_UXUI.asset", l => { l.levelName = "L2 · UX/UI"; l.objective = "Find the key, then reach the flag"; l.nextScene = "L3_Unity"; });
-            k.levelL3 = GetOrCreate<DKLevelData>(lv + "Level_L3_Unity.asset", l => { l.levelName = "L3 · Unity"; l.objective = "Solve 3 switch puzzles, collect 5 coins, reach the flag"; l.coinTarget = 5; l.timeLimit = 300f; l.nextScene = "L4_Animation"; });
-            k.levelL4 = GetOrCreate<DKLevelData>(lv + "Level_L4_Animation.asset", l => { l.levelName = "L4 · Animation"; l.objective = "Pull the lever to lower the drawbridge"; l.nextScene = "L5_Learning"; });
-            k.levelL5 = GetOrCreate<DKLevelData>(lv + "Level_L5_Learning.asset", l => { l.levelName = "L5 · Educational Design"; l.objective = "Answer the challenges to build the bridges"; l.fallCostsHealth = false; });
+            k.levelHub = GetOrCreate<DKLevelData>(lv + "Level_Hub.asset", l => { l.levelName = "Start Here"; l.objective = "Walk into a door to open a gallery room"; l.fallCostsHealth = false; });
+            k.gallery[0] = GetOrCreate<DKLevelData>(lv + "Level_G1_LevelPieces.asset", l => { l.levelName = "Gallery 1 · Level Pieces"; l.objective = "Try each station, then touch the flag"; l.fallCostsHealth = false; });
+            k.gallery[1] = GetOrCreate<DKLevelData>(lv + "Level_G2_HazardsItems.asset", l => { l.levelName = "Gallery 2 · Hazards & Items"; l.objective = "Find the key: it unlocks the flag"; });
+            k.gallery[2] = GetOrCreate<DKLevelData>(lv + "Level_G3_PuzzleKit.asset", l => { l.levelName = "Gallery 3 · Puzzle Kit"; l.objective = "Try each puzzle: Sensor → Switch → Reactor"; l.fallCostsHealth = false; });
+            k.gallery[3] = GetOrCreate<DKLevelData>(lv + "Level_G4_FeedbackUI.asset", l => { l.levelName = "Gallery 4 · Feedback & UI"; l.objective = "Watch the HUD: coins, time and this objective come from Level Data"; l.coinTarget = 6; l.timeLimit = 300f; });
+            k.gallery[4] = GetOrCreate<DKLevelData>(lv + "Level_G5_Animation.asset", l => { l.levelName = "Gallery 5 · Animation & Art"; l.objective = "Pull the lever to lower the drawbridge"; l.fallCostsHealth = false; });
+            k.gallery[5] = GetOrCreate<DKLevelData>(lv + "Level_G6_Learning.asset", l => { l.levelName = "Gallery 6 · Learning Tools"; l.objective = "Answer the challenges; press Tab for the Teacher View"; l.fallCostsHealth = false; });
             k.levelSandbox = GetOrCreate<DKLevelData>(lv + "Level_Sandbox.asset", l => { l.levelName = "Sandbox"; l.objective = "Build your own level here"; });
 
             string le = DataRoot + "/Learning/";
@@ -295,12 +294,6 @@ namespace DepaGame.DesignKit.Editor
             k.correctAnswers = Variable("Learning", "CorrectAnswers", "Correct answers this session (written by the Learning Tracker).", false);
             k.wrongAnswers = Variable("Learning", "WrongAnswers", "Wrong answers this session.", false);
             k.points = Variable("Learning", "Points", "Points from correct answers and badges (L5.2). Shown as SCORE on the HUD.", false);
-
-            for (int i = 0; i < 5; i++)
-            {
-                k.cleared[i] = Switch("Progress", "Progress_L" + (i + 1) + "_Cleared",
-                    "ON after the Lesson " + (i + 1) + " goal is reached. Keeps its value between scenes (Reset On Scene Load is off).", false);
-            }
 
             k.concept = GetOrCreate<DKGameConcept>(DataRoot + "/Concept/GameConcept_Example.asset", c =>
             {

@@ -24,7 +24,8 @@ namespace DepaGame.DesignKit.Editor
             EditorGUILayout.HelpBox(
                 "Course goal: build YOUR game with this kit.\n" +
                 "This makes a playable level (start, goal, player, camera, HUD, screens) in Assets/MyGame " +
-                "with its own Level Data. The lesson scenes stay untouched.", MessageType.Info);
+                "with its own Level Data. Your first level also gets your own title screen and a blank Game Concept. " +
+                "The gallery scenes stay untouched.", MessageType.Info);
             EditorGUILayout.Space();
             m_Name = EditorGUILayout.TextField("Level name", m_Name);
 

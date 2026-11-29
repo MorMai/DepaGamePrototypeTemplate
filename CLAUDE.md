@@ -4,7 +4,9 @@ Guidance for Claude Code working in this repository.
 
 ## What this project is
 
-A Unity **6000.3 LTS** (URP, Input System, TextMesh Pro) 3D platformer prototype for a **Game Designer Course**.
+A Unity **6000.3 LTS** (URP, Input System, TextMesh Pro) 3D platformer prototype template for a **Game Designer Course**.
+It is a kit, not a finished game: the scenes (the **Component Gallery**) show how each component works, and learners build
+their own game in `Assets/MyGame`. Don't add lecture theory or game progression (stars, story) to the gallery.
 The course lectures are in `docs/DepaGameDesign1–5.pdf`. The **Design Kit** (`Assets/DesignKit`) turns each lesson into
 designer-friendly components. Read `README.md` for the overview, `docs/DESIGN_KIT_GUIDE.md` for usage and
 `docs/LECTURE_ALIGNMENT.md` for the lecture → code map. **Keep all three in sync with any change.**
@@ -49,7 +51,8 @@ Audience: game-design learners and teachers, not programmers. Everything must be
 3. Write the component (`DKInfo`, `AddComponentMenu`, `Explain`, `Validate`, `CollectWiring`).
 4. Prefab: add a builder in `Editor/DKPrefabFactory.cs` and a menu entry in `Editor/DKMenu.cs`.
 5. Sample data: add it in `Editor/DKAssetFactory.cs` (`GetOrCreate`, never overwrite existing assets).
-6. If it teaches a lesson topic, place it in the matching learner scene in `Editor/DKSceneBuilder.cs` with a signpost.
+6. Give it a station in the matching Component Gallery room (`Editor/DKSceneBuilder.Gallery.cs`): demo + sign with
+   *Does · Add (menu path) · Tune (data asset)* and the lecture tag. Signs explain the component, not lecture theory.
 7. Update `docs/DESIGN_KIT_GUIDE.md` and `docs/LECTURE_ALIGNMENT.md`.
 
 ### Do not

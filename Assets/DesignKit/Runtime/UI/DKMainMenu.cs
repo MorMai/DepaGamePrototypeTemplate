@@ -20,6 +20,10 @@ namespace DepaGame.DesignKit
         public DKGameConcept concept;
         [Tooltip("Scene loaded by Play.")]
         public string playScene = "00_StartHere";
+        [Tooltip("Small line above the title (e.g. your studio or course name). Empty = no line. Used when the layout is built.")]
+        public string headerText = "";
+        [Tooltip("Small label on the Main Menu card. Empty = the game title. Used when the layout is built.")]
+        public string menuLabel = "";
 
         [Header("Built parts (edit them freely)")]
         public GameObject titleRoot;
@@ -121,10 +125,10 @@ namespace DepaGame.DesignKit
             // Title
             RectTransform title = DKUIFactory.Stretch(root, "Title Screen");
             DKUIFactory.Panel(title, DKPalette.Navy);
-            TextMeshProUGUI head = DKUIFactory.Text(title, "Header", "GAME DESIGNER COURSE  —  DESIGN KIT PROTOTYPE", 26f,
+            TextMeshProUGUI head = DKUIFactory.Text(title, "Header", headerText ?? "", 26f,
                 DKPalette.Cyan, TextAlignmentOptions.TopLeft, true);
             DKUIFactory.Inset(head.rectTransform, 160f, 330f, 160f, 0f, 40f);
-            titleText = DKUIFactory.Text(title, "Title Text", concept != null ? concept.title : "My 3D Platformer", 120f,
+            titleText = DKUIFactory.Text(title, "Title Text", concept != null ? concept.title : "My Game", 120f,
                 Color.white, TextAlignmentOptions.TopLeft, true);
             DKUIFactory.Inset(titleText.rectTransform, 160f, 380f, 160f, 0f, 150f);
             RectTransform accent = DKUIFactory.Rect(title, "Accent", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
@@ -142,7 +146,8 @@ namespace DepaGame.DesignKit
             DKUIFactory.Panel(menu, DKPalette.Navy);
             TextMeshProUGUI menuTitle;
             RectTransform body;
-            DKUIFactory.Card(menu, "Card", "Game Designer Course · Design Kit", "Main Menu", new Vector2(900f, 700f), out menuTitle, out body);
+            string label = !string.IsNullOrEmpty(menuLabel) ? menuLabel : (concept != null ? concept.title : "My Game");
+            DKUIFactory.Card(menu, "Card", label, "Main Menu", new Vector2(900f, 700f), out menuTitle, out body);
             RectTransform column = DKUIFactory.Rect(body, "Buttons", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                 new Vector2(0.5f, 1f), Vector2.zero, new Vector2(560f, 400f));
             DKUIFactory.VerticalStack(column, 22f);

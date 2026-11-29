@@ -102,8 +102,17 @@ namespace DepaGame.DesignKit.Editor
             EditorGUIUtility.PingObject(k.feel);
         }
 
-        [MenuItem("Design Kit/Select Game Concept (One-Page + Mini GDD)", false, 202)]
+        [MenuItem("Design Kit/Select My Game Concept (One-Page + Mini GDD)", false, 202)]
         private static void SelectConcept()
+        {
+            // The learner's own concept in Assets/MyGame (created blank on first use). The kit's filled-in one is an example.
+            DKGameConcept mine = DKSceneBuilder.EnsureMyGameConcept();
+            Selection.activeObject = mine;
+            EditorGUIUtility.PingObject(mine);
+        }
+
+        [MenuItem("Design Kit/Select Example Game Concept", false, 203)]
+        private static void SelectExampleConcept()
         {
             DKAssetFactory.Kit k = DKAssetFactory.Get();
             Selection.activeObject = k.concept;

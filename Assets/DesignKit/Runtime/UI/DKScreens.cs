@@ -9,7 +9,7 @@ namespace DepaGame.DesignKit
     /// <summary>
     /// L2.4 Player Flow & Interface: the HUD and every screen of a level, each with one job
     /// and a way back (max 2 presses back to play):
-    ///   Gameplay (HUD) ⇄ Pause (Resume · Restart · Quit) → Game Over (Retry · Hub) → Result (Next · Retry · Hub · Teacher View)
+    ///   Gameplay (HUD) ⇄ Pause (Resume · Restart · Quit) → Game Over (Retry · Quit) → Result (Next · Retry · Menu · Teacher View)
     /// Built automatically if missing. The scene builder pre-builds it so you can move the boxes around (wireframe!).
     /// </summary>
     [DKInfo("L2.4", "HUD + Pause / Game Over / Result / Teacher screens, message box and prompts. Every screen has a way back.")]
@@ -576,8 +576,8 @@ namespace DepaGame.DesignKit
             // ---------- Screens
             Button[] pauseButtons;
             TextMeshProUGUI pauseHint;
-            pauseRoot = BuildScreen(root, "Pause Screen", "Paused", "Resume · Settings · Restart · Quit.\nEvery screen has a way back (max 2 presses to play).",
-                new[] { "Resume", "Settings", "Restart", "Quit to Hub" }, out pauseButtons, out pauseHint);
+            pauseRoot = BuildScreen(root, "Pause Screen", "Paused", "Take a break. Press Esc to resume.",
+                new[] { "Resume", "Settings", "Restart", "Quit" }, out pauseButtons, out pauseHint);
             resumeButton = pauseButtons[0];
             pauseSettingsButton = pauseButtons[1];
             pauseRestartButton = pauseButtons[2];
@@ -587,13 +587,13 @@ namespace DepaGame.DesignKit
 
             Button[] overButtons;
             gameOverRoot = BuildScreen(root, "Game Over Screen", "Game Over", "Out of lives",
-                new[] { "Retry", "Back to Hub" }, out overButtons, out gameOverReasonText);
+                new[] { "Retry", "Quit" }, out overButtons, out gameOverReasonText);
             retryButton = overButtons[0];
             gameOverHubButton = overButtons[1];
 
             Button[] resultButtons;
             resultRoot = BuildScreen(root, "Result Screen", "Level Clear!", "Stats",
-                new[] { "Next", "Retry", "Hub", "Teacher View" }, out resultButtons, out resultStatsText);
+                new[] { "Next", "Retry", "Menu", "Teacher View" }, out resultButtons, out resultStatsText);
             nextButton = resultButtons[0];
             resultRetryButton = resultButtons[1];
             resultHubButton = resultButtons[2];
@@ -602,7 +602,7 @@ namespace DepaGame.DesignKit
 
             Button[] teacherButtons;
             teacherRoot = BuildScreen(root, "Teacher View", "Teacher View", "Report",
-                new[] { "Close", "Export CSV" }, out teacherButtons, out teacherText);
+                new[] { "Close", "Export CSV" }, out teacherButtons, out teacherText, "Design Kit · for teachers");
             teacherCloseButton = teacherButtons[0];
             teacherExportButton = teacherButtons[1];
             teacherText.fontSize = 24f;
@@ -626,14 +626,14 @@ namespace DepaGame.DesignKit
         }
 
         private static GameObject BuildScreen(Transform root, string name, string title, string bodyText, string[] buttons,
-            out Button[] created, out TextMeshProUGUI body)
+            out Button[] created, out TextMeshProUGUI body, string label = "")
         {
             RectTransform screen = DKUIFactory.Stretch(root, name);
             DKUIFactory.Panel(screen, new Color(DKPalette.Navy.r, DKPalette.Navy.g, DKPalette.Navy.b, 0.88f));
 
             TextMeshProUGUI titleText;
             RectTransform bodyRect;
-            DKUIFactory.Card(screen, "Card", "Game Designer Course · Design Kit", title, new Vector2(1200f, 760f),
+            DKUIFactory.Card(screen, "Card", label, title, new Vector2(1200f, 760f),
                 out titleText, out bodyRect);
 
             body = DKUIFactory.Text(bodyRect, "Body Text", bodyText, 34f, Color.white, TextAlignmentOptions.TopLeft, false);

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level_Hub
   m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKLevelData
   levelName: Start Here
-  objective: Walk into a lesson door
+  objective: Walk into a door to open a gallery room
   timeLimit: 0
   coinTarget: 0
   lives: 0
