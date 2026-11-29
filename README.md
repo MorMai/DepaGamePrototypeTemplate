@@ -138,6 +138,7 @@ CLAUDE.md                    instructions for Claude Code (conventions + ticket 
 * **Unity version.** The kit was made in 6000.6; this project targets **6000.3 LTS**. The first open may log "serialized with a newer version" warnings for kit assets. They are harmless. If Package Manager rejects a version, use the version it offers.
 * **Rebuild safely.** *Build Everything* never overwrites existing data assets or prefabs, so your tuning survives. Scenes **are** regenerated; use *Rebuild Current Learner Scene* for one scene.
 * **Settings** (volume, fullscreen) last while the game runs; there is no save file yet. See the ticket board.
+* **One harmless console warning** on load: *Missing types referenced from component UniversalRenderPipelineGlobalSettings … PathTracing*. It comes from the URP settings asset made in 6000.6 and does not affect play.
 * **In-world text is English.** The default TMP font has no Thai glyphs (see the ticket for a Thai font asset).
 
 ## Credits
