@@ -48,7 +48,7 @@ The lesson scenes teach the pieces. The goal is that every learner **ships their
 | Playtest, fix, make it standalone | Title ▸ Play Scene, Build Profiles | all |
 
 Full walkthrough and hand-in checklist: [docs/BUILD_YOUR_GAME.md](docs/BUILD_YOUR_GAME.md).
-Guide slides for class (Canva, same style as the lecture decks): [Design Kit Guide](https://www.canva.com/design/DAHcT8om9kg).
+Learner guide slides (Canva, lecture deck style): [Learner Guide](https://www.canva.com/design/DAHcT8om9kg). It shows what learners should accomplish across the 5 lessons, ending with their own game.
 `Build Everything` never touches `Assets/MyGame`, and it keeps your levels in the build list.
 
 ---

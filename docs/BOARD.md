@@ -34,7 +34,7 @@ _empty_
 
 | ID | Title | Type | Lesson | Priority | Checks | Tags |
 |---|---|---|---|---|---|---|
-| [T-006](tickets/T-006-canva-guide-deck.md) | Canva guide deck for the prototype and Design Kit | docs | core | high | 3/3 | `docs` `canva` |
+| [T-006](tickets/T-006-canva-guide-deck.md) | Canva learner guide deck for the course outcome | docs | core | high | 3/3 | `docs` `canva` |
 | [T-009](tickets/T-009-lecture-alignment-audit.md) | Lecture alignment audit and ScriptableObject refactor | design | core | high | 4/4 | `audit` `data` |
 | [T-010](tickets/T-010-build-your-own-game-path.md) | Course outcome path - learners build their own game | feature | all | high | 5/5 | `onboarding` `docs` `editor` |
 
