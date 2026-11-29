@@ -1,0 +1,172 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace DepaGame.DesignKit
+{
+    /// <summary>
+    /// L2.4 Game Screen Architecture, the screens before gameplay:
+    ///   Title (press any button) → Main Menu (Play · Settings · Quit) → Settings (Back)
+    /// Each screen has one job and a way back. Lives in the 00_Title scene.
+    /// The title text comes from the Game Concept asset (L1.1).
+    /// </summary>
+    [DKInfo("L2.4", "Title → Main Menu (Play · Settings · Quit) → Settings (Back). Title comes from the Game Concept asset.")]
+    [AddComponentMenu("Design Kit/UI/Title and Main Menu")]
+    public class DKMainMenu : DKBehaviour
+    {
+        [Tooltip("Title and pitch come from here (L1.1 One-Page Concept).")]
+        public DKGameConcept concept;
+        [Tooltip("Scene loaded by Play.")]
+        public string playScene = "00_StartHere";
+
+        [Header("Built parts (edit them freely)")]
+        public GameObject titleRoot;
+        public TextMeshProUGUI titleText;
+        public TextMeshProUGUI pitchText;
+        public GameObject mainMenuRoot;
+        public Button playButton;
+        public Button settingsButton;
+        public Button quitButton;
+        public GameObject settingsRoot;
+
+        private DKSettings.Panel m_Settings;
+
+        private void Awake()
+        {
+            if (titleRoot == null)
+            {
+                BuildDefaultLayout();
+            }
+
+            DKUIFactory.EnsureEventSystem();
+            if (playButton != null) playButton.onClick.AddListener(Play);
+            if (settingsButton != null) settingsButton.onClick.AddListener(() => Show(settingsRoot));
+            if (quitButton != null) quitButton.onClick.AddListener(Quit);
+
+            m_Settings = settingsRoot != null ? DKSettings.FindPanel(settingsRoot.transform) : null;
+            if (m_Settings != null) m_Settings.Wire(() => Show(mainMenuRoot));
+
+            ApplyConcept();
+            Show(titleRoot);
+        }
+
+        private void ApplyConcept()
+        {
+            if (concept == null) return;
+            if (titleText != null) titleText.text = concept.title;
+            if (pitchText != null) pitchText.text = concept.genre + "  ·  " + concept.CoreLoopText;
+        }
+
+        private void Update()
+        {
+            if (titleRoot != null && titleRoot.activeSelf && AnyPressed())
+            {
+                Show(mainMenuRoot);
+            }
+        }
+
+        private static bool AnyPressed()
+        {
+            return DKInput.Jump.WasPressedThisFrame() || DKInput.Interact.WasPressedThisFrame() || DKInput.Pause.WasPressedThisFrame() ||
+                   (UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.anyKey.wasPressedThisFrame) ||
+                   (UnityEngine.InputSystem.Mouse.current != null && UnityEngine.InputSystem.Mouse.current.leftButton.wasPressedThisFrame);
+        }
+
+        private void Show(GameObject screen)
+        {
+            if (titleRoot != null) titleRoot.SetActive(screen == titleRoot);
+            if (mainMenuRoot != null) mainMenuRoot.SetActive(screen == mainMenuRoot);
+            if (settingsRoot != null) settingsRoot.SetActive(screen == settingsRoot);
+
+            Button first = null;
+            if (screen == mainMenuRoot) first = playButton;
+            if (screen == settingsRoot && m_Settings != null) { first = m_Settings.back; m_Settings.Refresh(); }
+            if (first != null && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(first.gameObject);
+        }
+
+        public void Play()
+        {
+            if (!Application.CanStreamedLevelBeLoaded(playScene))
+            {
+                Debug.LogWarning("[Design Kit] '" + playScene + "' is not in the build scene list. Run Design Kit ▸ Build Everything.");
+                return;
+            }
+
+            SceneManager.LoadScene(playScene);
+        }
+
+        public void Quit()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
+        /// <summary>Builds Title, Main Menu and Settings as normal UI objects (also used by the editor builder).</summary>
+        public void BuildDefaultLayout()
+        {
+            for (int i = transform.childCount - 1; i >= 0; i--)
+            {
+                if (Application.isPlaying) Destroy(transform.GetChild(i).gameObject);
+                else DestroyImmediate(transform.GetChild(i).gameObject);
+            }
+
+            Canvas canvas = DKUIFactory.CreateCanvas(transform, "Canvas", 0);
+            Transform root = canvas.transform;
+
+            // Title
+            RectTransform title = DKUIFactory.Stretch(root, "Title Screen");
+            DKUIFactory.Panel(title, DKPalette.Navy);
+            TextMeshProUGUI head = DKUIFactory.Text(title, "Header", "GAME DESIGNER COURSE  —  DESIGN KIT PROTOTYPE", 26f,
+                DKPalette.Cyan, TextAlignmentOptions.TopLeft, true);
+            DKUIFactory.Inset(head.rectTransform, 160f, 330f, 160f, 0f, 40f);
+            titleText = DKUIFactory.Text(title, "Title Text", concept != null ? concept.title : "My 3D Platformer", 120f,
+                Color.white, TextAlignmentOptions.TopLeft, true);
+            DKUIFactory.Inset(titleText.rectTransform, 160f, 380f, 160f, 0f, 150f);
+            RectTransform accent = DKUIFactory.Rect(title, "Accent", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
+                new Vector2(160f, -560f), new Vector2(120f, 8f));
+            DKUIFactory.Panel(accent, DKPalette.Magenta);
+            pitchText = DKUIFactory.Text(title, "Pitch Text", "Jump → Coin → Unlock", 34f, Color.white, TextAlignmentOptions.TopLeft, false);
+            DKUIFactory.Inset(pitchText.rectTransform, 160f, 600f, 160f, 0f, 60f);
+            TextMeshProUGUI press = DKUIFactory.Text(title, "Press Any Button", "Press any button", 30f, DKPalette.Muted,
+                TextAlignmentOptions.Bottom, false);
+            press.rectTransform.offsetMin = new Vector2(0f, 90f);
+            titleRoot = title.gameObject;
+
+            // Main menu
+            RectTransform menu = DKUIFactory.Stretch(root, "Main Menu Screen");
+            DKUIFactory.Panel(menu, DKPalette.Navy);
+            TextMeshProUGUI menuTitle;
+            RectTransform body;
+            DKUIFactory.Card(menu, "Card", "Game Designer Course · Design Kit", "Main Menu", new Vector2(900f, 700f), out menuTitle, out body);
+            RectTransform column = DKUIFactory.Rect(body, "Buttons", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+                new Vector2(0.5f, 1f), Vector2.zero, new Vector2(560f, 400f));
+            DKUIFactory.VerticalStack(column, 22f);
+            playButton = DKUIFactory.Button(column, "Play Button", "Play", DKPalette.Magenta, DKPalette.Navy);
+            settingsButton = DKUIFactory.Button(column, "Settings Button", "Settings", DKPalette.CardLight, Color.white);
+            quitButton = DKUIFactory.Button(column, "Quit Button", "Quit", DKPalette.CardLight, Color.white);
+            foreach (Button b in new[] { playButton, settingsButton, quitButton })
+            {
+                ((RectTransform)b.transform).sizeDelta = new Vector2(560f, 84f);
+            }
+
+            mainMenuRoot = menu.gameObject;
+
+            // Settings
+            settingsRoot = DKSettings.BuildPanel(root).root;
+
+            mainMenuRoot.SetActive(false);
+            settingsRoot.SetActive(false);
+        }
+
+        public override string Explain()
+        {
+            return "Title (" + (concept != null ? "'" + concept.title + "'" : "no Game Concept") + ") → Main Menu: Play loads '" + playScene +
+                   "', Settings (volume, fullscreen) → Back, Quit.";
+        }
+    }
+}
