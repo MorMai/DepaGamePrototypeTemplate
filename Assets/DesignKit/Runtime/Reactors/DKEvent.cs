@@ -4,7 +4,7 @@ using UnityEngine;
 namespace DepaGame.DesignKit
 {
     /// <summary>
-    /// The puzzle-logic block, like an RPG Maker event page: WHEN the condition is true, DO the actions.
+    /// The puzzle-logic block: WHEN the condition is true, DO the actions.
     /// Use it as a logic gate:
     ///   AND  → Match: ALL,  conditions "Plate A is ON", "Plate B is ON"
     ///   OR   → Match: ANY

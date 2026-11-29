@@ -7,7 +7,7 @@ namespace DepaGame.DesignKit
     /// An ON/OFF flag saved as an asset. Sensors turn it ON or OFF; reactors check it.
     /// Create one with: Project window ▸ right-click ▸ Create ▸ Design Kit ▸ Switch.
     /// </summary>
-    [DKInfo("L3.3", "An ON/OFF memory shared by objects (like RPG Maker switches).")]
+    [DKInfo("L3.3", "An ON/OFF memory shared by objects: doors, bridges, levers.")]
     [CreateAssetMenu(fileName = "New Switch", menuName = "Design Kit/Switch (ON-OFF)", order = 0)]
     public class DKSwitch : DKStateAsset
     {

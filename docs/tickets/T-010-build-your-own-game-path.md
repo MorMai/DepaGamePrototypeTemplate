@@ -17,7 +17,7 @@ The course outcome is that learners build their own game with this template. Tel
 - [x] Build Everything keeps MyGame scenes in the build list
 - [x] Hub "Course goal" sign, Welcome and Sandbox signs point to it
 - [x] docs/BUILD_YOUR_GAME.md: step-by-step by lesson + hand-in checklist; linked from README and guide
-- [ ] Canva guide deck has a "Build your own game" section (T-006)
+- [x] Canva guide deck has a "Build your own game" section (T-006)
 
 ## Notes
 Assets/MyGame is learner-owned; builders never write there except through the New Level window.

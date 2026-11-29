@@ -4,7 +4,7 @@ using UnityEngine;
 namespace DepaGame.DesignKit
 {
     /// <summary>
-    /// RPG Maker's "Action Button" trigger: a lever, button, sign or NPC.
+    /// Use-button trigger: a lever, button, sign or NPC.
     /// The player walks close and presses E (gamepad X/Square) to use it.
     /// </summary>
     [DKInfo("L3.3", "Lever, button, sign or NPC. Walk close and press E (gamepad: X/Square) to run its actions.")]

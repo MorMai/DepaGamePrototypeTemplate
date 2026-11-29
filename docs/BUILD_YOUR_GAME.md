@@ -41,7 +41,7 @@ Each time you make another level, it is linked after the previous one: the **Nex
 
 ## 4. Puzzles with the puzzle kit (Lesson 3.3)
 
-**Sensor → Switch → Reactor**, the same idea as RPG Maker switches:
+**Sensor → Switch → Reactor**: something notices the player, flips a switch, and something else reacts.
 
 1. Create a Switch: *Project > Create > Design Kit > Switch (ON-OFF)* (save it in `Assets/MyGame/Data`).
 2. A **sensor** (Pressure Plate, Lever, Trigger Zone, Timer, Collectible) turns it ON in its *Then do…* list.

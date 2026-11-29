@@ -12,7 +12,7 @@ namespace DepaGame.DesignKit
     }
 
     /// <summary>
-    /// RPG Maker's "Player Touch" trigger: an invisible box that runs actions when someone walks in (and out).
+    /// Touch trigger: an invisible box that runs actions when someone walks in (and out).
     /// </summary>
     [DKInfo("L3.3", "Invisible box. Runs actions when the player (or a box) walks in, and optionally when they walk out.")]
     [AddComponentMenu("Design Kit/Sensors/Trigger Zone")]

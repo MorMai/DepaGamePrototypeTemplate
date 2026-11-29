@@ -1,7 +1,7 @@
 # DepaGame Prototype Template · Design Kit
 
 A playable **3D platformer prototype for the Game Designer Course** (การดีไซน์เกม · UX/UI · Unity · 3D Animation · Educational Game Design).
-It turns each lesson's ideas into **small, reusable Unity components** that a designer can combine without writing code. The puzzle logic works like **RPG Maker's switches and variables**.
+It turns each lesson's ideas into **small, reusable Unity components** that a designer can combine without writing code. Puzzle logic is built from **switches and variables** you connect in the Inspector.
 
 > Built on the unofficial Unity port of Kenney's *Starter Kit 3D Platformer* (see [Credits](#credits)).
 > Unity **6000.3 LTS** · URP · Input System · TextMesh Pro
@@ -48,6 +48,7 @@ The lesson scenes teach the pieces. The goal is that every learner **ships their
 | Playtest, fix, make it standalone | Title ▸ Play Scene, Build Profiles | all |
 
 Full walkthrough and hand-in checklist: [docs/BUILD_YOUR_GAME.md](docs/BUILD_YOUR_GAME.md).
+Guide slides for class (Canva, same style as the lecture decks): [Design Kit Guide](https://www.canva.com/design/DAHcT8om9kg).
 `Build Everything` never touches `Assets/MyGame`, and it keeps your levels in the build list.
 
 ---
@@ -63,7 +64,7 @@ Every interactive thing is one of three roles:
   timer, collect)                                       (door, bridge, mover, event)
 ```
 
-* **Switches** (`ON/OFF`) and **Variables** (whole numbers) are **ScriptableObject assets**, like RPG Maker's switch/variable list. Create them with *Project ▸ Create ▸ Design Kit*.
+* **Switches** (`ON/OFF`) and **Variables** (whole numbers) are **ScriptableObject assets** that many objects share. Create them with *Project ▸ Create ▸ Design Kit*.
 * **Sensors** run **actions**: *Switch ▸ Turn ON*, *Variable ▸ Add 1*, *Show Message*, *Play Feedback*, *Load Scene*…
 * **Reactors** read a **condition** written as a sentence: *"Switch `Gate` is ON AND `Gems` ≥ 3"*.
 * The **Event (When → Do)** block is a logic gate: **AND** (Match: ALL), **OR** (ANY), **NOT** (*is OFF*), **counter** (*Variable ≥ N*).

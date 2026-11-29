@@ -56,7 +56,7 @@ namespace DepaGame.DesignKit.Editor
     }
 
     /// <summary>
-    /// Draws one action as a readable line, like an RPG Maker event command:
+    /// Draws one action as a readable line, like a sentence:
     ///   [Switch ▸ Turn ON ▾] [Gate]
     ///   [Variable ▸ Add ▾] [Keys] [1]
     ///   [Show Message ▾] [Hello!]

@@ -21,7 +21,7 @@ namespace DepaGame.DesignKit
     }
 
     /// <summary>
-    /// One step to run, like an RPG Maker event command: "Turn Switch [Gate] ON", "Add 1 to [Keys]".
+    /// One step to run, written as a sentence: "Turn Switch [Gate] ON", "Add 1 to [Keys]".
     /// </summary>
     [Serializable]
     public class DKAction

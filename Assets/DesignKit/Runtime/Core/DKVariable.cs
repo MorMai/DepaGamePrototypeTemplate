@@ -7,7 +7,7 @@ namespace DepaGame.DesignKit
     /// A whole number saved as an asset: coins, keys, score, how many plates are pressed...
     /// Create one with: Project window ▸ right-click ▸ Create ▸ Design Kit ▸ Variable.
     /// </summary>
-    [DKInfo("L3.3", "A number memory shared by objects: coins, keys, gems, score (like RPG Maker variables).")]
+    [DKInfo("L3.3", "A number memory shared by objects: coins, keys, gems, score.")]
     [CreateAssetMenu(fileName = "New Variable", menuName = "Design Kit/Variable (Number)", order = 1)]
     public class DKVariable : DKStateAsset
     {

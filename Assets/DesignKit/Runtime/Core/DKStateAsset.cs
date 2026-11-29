@@ -7,7 +7,7 @@ namespace DepaGame.DesignKit
 {
     /// <summary>
     /// Base class for the two "memory" assets of the Design Kit: <see cref="DKSwitch"/> (ON/OFF)
-    /// and <see cref="DKVariable"/> (a whole number). Like RPG Maker's Switches and Variables,
+    /// and <see cref="DKVariable"/> (a whole number). They are assets:
     /// they live in the Project window, so many objects in a scene can share one.
     /// </summary>
     public abstract class DKStateAsset : ScriptableObject
