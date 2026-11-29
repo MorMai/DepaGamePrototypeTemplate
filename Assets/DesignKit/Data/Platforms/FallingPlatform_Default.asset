@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c67e71cea992493eb4a20b9761d5440d, type: 3}
+  m_Name: FallingPlatform_Default
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKFallingPlatformData
+  delay: 0.6
+  shakeAmount: 0.05
+  fallAcceleration: 15
+  fallDistance: 25
+  respawnAfter: 3
+  fallSound: {fileID: 0}
+  feedback: {fileID: 11400000, guid: 6771bc441bddde648bde56a75df742d7, type: 2}

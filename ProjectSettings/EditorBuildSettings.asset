@@ -4,6 +4,30 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/00_Title.unity
+    guid: 3f9cbe3d49f962a49add90a0f4e33041
+  - enabled: 1
+    path: Assets/Scenes/00_StartHere.unity
+    guid: a3f349bc09084874592c60d19842e2e5
+  - enabled: 1
+    path: Assets/Scenes/L1_GameDesign.unity
+    guid: 32f4dad5483711a4e9936009f1b8ef93
+  - enabled: 1
+    path: Assets/Scenes/L2_UXUI.unity
+    guid: c50de0a48dac68640b8496715a996508
+  - enabled: 1
+    path: Assets/Scenes/L3_Unity.unity
+    guid: f1e945562046f6f42a1b9366a7240205
+  - enabled: 1
+    path: Assets/Scenes/L4_Animation.unity
+    guid: c3971124b0fbc7947b26050acc3fdef1
+  - enabled: 1
+    path: Assets/Scenes/L5_Learning.unity
+    guid: dcc0ab15958971745ac05c0388361320
+  - enabled: 1
+    path: Assets/Scenes/99_Sandbox.unity
+    guid: ff4895ea091d3994282003c2cca2a8d2
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

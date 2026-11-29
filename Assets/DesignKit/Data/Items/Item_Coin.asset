@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a862a11264f49308efc7d4e70883ae2, type: 3}
+  m_Name: Item_Coin
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKItemData
+  displayName: Coin
+  value: 1
+  pickupFeedback: {fileID: 11400000, guid: 28d6b4d73e7003d41b45a82bf3b1fa53, type: 2}
+  icon: {fileID: 0}
+  spinSpeed: 180
+  bobHeight: 0.15
+  bobSpeed: 4.7

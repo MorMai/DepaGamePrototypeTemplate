@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8549809f66241d49b59afe4d33d31c8, type: 3}
+  m_Name: PlayerData_Floaty (try me)
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKPlayerData
+  moveSpeed: 5
+  acceleration: 45
+  deceleration: 60
+  airControl: 1
+  turnSpeed: 12
+  jumpHeight: 3.5
+  timeToPeak: 0.6
+  fallGravityMultiplier: 1
+  maxFallSpeed: 25
+  maxJumps: 3
+  airJumpHeightRatio: 0.7
+  coyoteTime: 0.12
+  jumpBuffer: 0.12
+  variableJumpHeight: 1
+  jumpCutMultiplier: 0.5
+  maxHealth: 3
+  invulnerableTime: 1
+  knockback: 7
+  knockbackRecovery: 20
+  hurtHop: 4
+  pushStrength: 2.5
+  jumpStretch: 0.4
+  landSquash: 0.3
+  landFeedbackMinSpeed: 2
+  jumpFeedback: {fileID: 11400000, guid: 098bc1667d9b2984f9bbbf1edac1e36f, type: 2}
+  landFeedback: {fileID: 11400000, guid: f99e971e1243d5e428d29f240acbd655, type: 2}
+  hurtFeedback: {fileID: 11400000, guid: 2888505b5572a204cab42900f219d2dc, type: 2}

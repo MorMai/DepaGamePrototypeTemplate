@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5dbc4d307df4bb3ba0a04f1a7ba46cd, type: 3}
+  m_Name: GameConcept_Example
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKGameConcept
+  title: Sky Hop
+  genre: 3D platformer + switch puzzles
+  targetPlayer: "Students aged 10\u201314 who like puzzles"
+  goal: Reach the flag on every island
+  coreMechanic: Jump
+  hook: Every island is a puzzle you wire with switches
+  loopAction: Jump across platforms
+  loopFeedback: Landing sound and a dust puff
+  loopReward: Coin +1
+  loopProgression: Unlock the next area
+  objective: Reach the flag on each island by jumping, collecting and solving switch
+    puzzles.
+  mechanics:
+  - mechanic: Jump
+    servesGoal: Cross gaps to reach the flag
+    storyReason: The hero is a springy sky creature
+  - mechanic: Collect
+    servesGoal: Coins unlock the island gate
+    storyReason: Coins power the old island machines
+  - mechanic: Puzzle
+    servesGoal: Plates and levers open the path
+    storyReason: The islands were built by tinkerers
+  requirements:
+  - feature: Jump
+    requirement: Jump peak 2.5 m, 0.4 s to peak
+    doneWhen: Player Data shows 2.5 / 0.4 and the jump clears a 2 m block
+  - feature: Double jump
+    requirement: 2nd jump in the air, 70% height
+    doneWhen: Works on keyboard and gamepad
+  - feature: Coins
+    requirement: At least 5 coins per level, counter on HUD
+    doneWhen: Counter updates on pickup
+  - feature: Checkpoint
+    requirement: Respawn at the last flag within 0.5 s
+    doneWhen: Falling never sends you back to the start after a flag
+  - feature: Coyote time
+    requirement: Jump still works 0.12 s after leaving a ledge
+    doneWhen: Tested by walking off and pressing jump late
+  subject: Math
+  educationalType: Puzzle
+  educationalPurpose: Players practise number bonds to 10 and simple fractions by
+    choosing platforms.
+  levelElementThatTeaches: Number platforms that build a bridge when right and drop
+    when wrong

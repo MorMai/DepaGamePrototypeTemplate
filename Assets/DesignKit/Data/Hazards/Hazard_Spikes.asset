@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a82bdf30ca54561a74a15142cbc6b9c, type: 3}
+  m_Name: Hazard_Spikes
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKHazardData
+  displayName: Spikes
+  effect: 0
+  damage: 1
+  hurtWhileInside: 1
+  feedback: {fileID: 11400000, guid: 2888505b5572a204cab42900f219d2dc, type: 2}
