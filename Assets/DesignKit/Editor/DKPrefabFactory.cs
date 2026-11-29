@@ -183,6 +183,39 @@ namespace DepaGame.DesignKit.Editor
             });
         }
 
+        /// <summary>
+        /// Prefabs are never rebuilt (designer edits survive), so kit updates to the HUD and screens
+        /// need this explicit step. It replaces the HUD/screens inside the Game Manager prefab with the current default layout.
+        /// </summary>
+        [MenuItem("Design Kit/Rebuild HUD & Screens (Game Manager prefab)", false, 4)]
+        public static void RebuildHud()
+        {
+            if (Load("DK Game Manager") == null)
+            {
+                EditorUtility.DisplayDialog("Design Kit", "No Game Manager prefab yet. Run Design Kit > Build Everything first.", "OK");
+                return;
+            }
+
+            if (!EditorUtility.DisplayDialog("Design Kit",
+                    "Replace the HUD and screens in the 'DK Game Manager' prefab with the kit's current default layout?\n\n" +
+                    "Changes you made to the HUD boxes are lost. Then run Build Everything (or Rebuild Current Learner Scene).",
+                    "Rebuild HUD", "Cancel")) return;
+
+            GameObject root = PrefabUtility.LoadPrefabContents(PathOf("DK Game Manager"));
+            try
+            {
+                DKScreens screens = root.GetComponentInChildren<DKScreens>(true);
+                if (screens != null) screens.BuildDefaultLayout();
+                PrefabUtility.SaveAsPrefabAsset(root, PathOf("DK Game Manager"));
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+
+            Debug.Log("[Design Kit] HUD & screens rebuilt in the Game Manager prefab.");
+        }
+
         public static GameObject GameManager(DKAssetFactory.Kit k)
         {
             return GetOrBuild("DK Game Manager", () =>

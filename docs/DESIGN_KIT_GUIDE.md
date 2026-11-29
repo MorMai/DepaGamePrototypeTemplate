@@ -9,7 +9,9 @@ Every component's Inspector shows its lesson, a one-line summary, **"What it doe
 
 1. **Design Kit ▸ Build Everything** (once, or after pulling changes).
 2. Open `Assets/Scenes/00_Title` and press **Play**. The hub (`00_StartHere`) has one door per lesson.
-3. To build your own level, open `99_Sandbox` and add pieces with **right-click in the Hierarchy ▸ Design Kit ▸ …**.
+3. To practise, open `99_Sandbox` and add pieces with **right-click in the Hierarchy ▸ Design Kit ▸ …**.
+4. To build **your own game** (the course outcome), use **Design Kit ▸ New Level for My Game…** and follow
+   [BUILD_YOUR_GAME.md](BUILD_YOUR_GAME.md).
 
 ---
 

@@ -17,6 +17,8 @@ It turns each lesson's ideas into **small, reusable Unity components** that a de
    - the **Animator Controllers** in `Assets/DesignKit/Animation`
    - the **learner scenes** in `Assets/Scenes`, already added to the build list
 3. Open `Assets/Scenes/00_Title` and press **Play**.
+4. **Build your own game** (the course outcome): **Design Kit ▸ New Level for My Game…** creates a playable level in
+   `Assets/MyGame`. Follow **[docs/BUILD_YOUR_GAME.md](docs/BUILD_YOUR_GAME.md)** step by step, lesson by lesson.
 
 | Control | Keyboard | Gamepad |
 |---|---|---|
@@ -26,6 +28,27 @@ It turns each lesson's ideas into **small, reusable Unity components** that a de
 | Pause | Esc | Start |
 | Teacher View | Tab | Select |
 | Camera | Mouse / scroll | Right stick |
+
+---
+
+## Course outcome: learners build their own game
+
+The lesson scenes teach the pieces. The goal is that every learner **ships their own game with this template**:
+
+| Step | Where | Lesson |
+|---|---|---|
+| Plan the concept, core loop and level sketch | *Design Kit ▸ Select Game Concept* | L1 |
+| Create your level (start, goal, player, camera, HUD ready) | *Design Kit ▸ New Level for My Game…* → `Assets/MyGame` | L3.1 |
+| Blockout and drop in pieces | *GameObject ▸ Design Kit* | L3.1–3.2 |
+| Puzzles with switches | Sensor → Switch → Reactor | L3.3 |
+| Tune the numbers in your own data assets | `Assets/MyGame/Data` | L3.4 |
+| Feedback, signifiers, forgiveness, HUD | Feedback Data, Signifier, Checkpoint | L2 |
+| Art and animation | *Check Selected Asset*, 5-state Animator | L4 |
+| Learning objective, challenge, Teacher View | Learning components | L5 |
+| Playtest, fix, make it standalone | Title ▸ Play Scene, Build Profiles | all |
+
+Full walkthrough and hand-in checklist: [docs/BUILD_YOUR_GAME.md](docs/BUILD_YOUR_GAME.md).
+`Build Everything` never touches `Assets/MyGame`, and it keeps your levels in the build list.
 
 ---
 

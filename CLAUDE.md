@@ -53,6 +53,8 @@ Audience: game-design learners and teachers, not programmers. Everything must be
 7. Update `docs/DESIGN_KIT_GUIDE.md` and `docs/LECTURE_ALIGNMENT.md`.
 
 ### Do not
+- Touch `Assets/MyGame/` from builders or scripts: it is the learner's own game (course outcome). `SetBuildScenes`
+  must keep MyGame scenes in the build list.
 - Edit anything in `Assets/_StarterKit` (reference copy of the Kenney kit; its scripts are not used by the Design Kit).
 - Hand-edit `.unity` / `.prefab` / `.asset` YAML. Change the builders and re-run **Design Kit ▸ Build Everything**.
 - Move `Assets/TextMesh Pro`, `Assets/Settings` or `Assets/InputSystem_Actions.inputactions` (GUID references).
@@ -63,6 +65,8 @@ Claude Code cannot run the Unity Editor. Before handing back:
 1. Re-read changed files for Unity API correctness (Unity 6000.3 APIs; `FindFirstObjectByType`, `linearVelocity`, `TextWrappingModes`).
 2. Optional syntax/type check with Mono if available: compile `Assets/DesignKit/Runtime/**/*.cs` against Unity stubs.
 3. Tell the user exactly what to test in the Editor: which menu to run, which scene to play, what to look for.
+4. Prefabs are never rebuilt once they exist. If you changed `DKScreens.BuildDefaultLayout` (HUD/screens), tell the user to run
+   **Design Kit ▸ Rebuild HUD & Screens** and then **Build Everything**. For other prefab builders, they delete that prefab first.
 
 ## Git
 - Commit with the repository's configured user. **Do not add `Co-Authored-By` or other AI attribution lines.**

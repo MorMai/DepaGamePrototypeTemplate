@@ -100,7 +100,127 @@ namespace DepaGame.DesignKit.Editor
                 scenes.Add(new EditorBuildSettingsScene(ScenePath(SceneOrder[i]), true));
             }
 
+            // Keep the learner's own scenes (Assets/MyGame) in the list after the kit scenes.
+            EditorBuildSettingsScene[] old = EditorBuildSettings.scenes;
+            for (int i = 0; old != null && i < old.Length; i++)
+            {
+                if (old[i] == null || string.IsNullOrEmpty(old[i].path) || !System.IO.File.Exists(old[i].path)) continue;
+                bool isKit = false;
+                for (int j = 0; j < SceneOrder.Length; j++) isKit |= old[i].path == ScenePath(SceneOrder[j]);
+                if (!isKit) scenes.Add(old[i]);
+            }
+
             EditorBuildSettings.scenes = scenes.ToArray();
+        }
+
+        // ---------------------------------------------------------------- the learner's own game (course outcome)
+
+        /// <summary>Where the learner's own game lives. Build Everything never touches this folder.</summary>
+        public const string MyGameRoot = "Assets/MyGame";
+
+        /// <summary>The last level of the learner's game in the build list, or null if they have none yet.</summary>
+        public static string LastMyGameScene()
+        {
+            string last = null;
+            EditorBuildSettingsScene[] list = EditorBuildSettings.scenes;
+            for (int i = 0; list != null && i < list.Length; i++)
+            {
+                if (list[i] != null && !string.IsNullOrEmpty(list[i].path) && list[i].path.StartsWith(MyGameRoot + "/Scenes/") &&
+                    System.IO.File.Exists(list[i].path))
+                {
+                    last = System.IO.Path.GetFileNameWithoutExtension(list[i].path);
+                }
+            }
+
+            return last;
+        }
+
+        /// <summary>
+        /// Course outcome: learners build their own game with this kit. Makes a ready-to-play level
+        /// (start, goal, player, camera, HUD, screens) in Assets/MyGame with its own Level Data asset,
+        /// links it after the previous MyGame level and adds it to the build list. Returns the scene path, or null.
+        /// </summary>
+        public static string CreateMyGameLevel(string levelName)
+        {
+            string safe = SafeFileName(levelName);
+            if (string.IsNullOrEmpty(safe))
+            {
+                EditorUtility.DisplayDialog("Design Kit", "Give the level a name first.", "OK");
+                return null;
+            }
+
+            string scenePath = MyGameRoot + "/Scenes/" + safe + ".unity";
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(scenePath) != null)
+            {
+                EditorUtility.DisplayDialog("Design Kit", "'" + scenePath + "' already exists. Pick another name.", "OK");
+                return null;
+            }
+
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return null;
+
+            DKAssetFactory.Kit k = DKAssetFactory.Get();
+            if (DKPrefabFactory.Load("DK Player") == null) DKPrefabFactory.BuildAll();
+            DKAssetFactory.EnsureFolder(MyGameRoot + "/Scenes");
+            DKAssetFactory.EnsureFolder(MyGameRoot + "/Data");
+
+            // L3.4: the level's numbers live in its own Level Data asset, next to the scene.
+            DKLevelData data = DKAssetFactory.GetOrCreate<DKLevelData>(MyGameRoot + "/Data/" + safe + "_LevelData.asset", d =>
+            {
+                d.levelName = levelName.Trim();
+                d.objective = "Reach the flag";
+            });
+
+            // Chain levels: reaching the flag in the previous level loads this one (Result screen > Next).
+            string previous = LastMyGameScene();
+            if (previous != null)
+            {
+                DKLevelData prevData = AssetDatabase.LoadAssetAtPath<DKLevelData>(MyGameRoot + "/Data/" + previous + "_LevelData.asset");
+                if (prevData != null && string.IsNullOrEmpty(prevData.nextScene))
+                {
+                    prevData.nextScene = safe;
+                    EditorUtility.SetDirty(prevData);
+                    AssetDatabase.SaveAssets();
+                }
+            }
+
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            Ctx c = Level(safe, data, new Vector3(-6f, 0f, 0f));
+            Transform ground = Group("Platforms (blockout: build your level here)", c.level);
+            Block(ground, "Start area", new Vector3(-1f, 0f, 0f), new Vector3(14f, 1f, 8f), k.ground);
+            Block(ground, "Goal area", new Vector3(34f, 0f, 0f), new Vector3(8f, 1f, 8f), k.ground);
+            Goal(c, new Vector3(36f, 0f, 0f), 0);
+            Sign(c, new Vector3(0f, 1.8f, 4.6f), "My game · " + levelName.Trim(), "Build your level here",
+                "1. Fill in your Game Concept (Design Kit > Select Game Concept).\n" +
+                "2. Blockout with cubes, add pieces: GameObject > Design Kit.\n" +
+                "3. Tune numbers in data assets (Assets/MyGame/Data).\n" +
+                "4. Play, watch a friend play, fix. Delete this sign when done.\nFull steps: docs/BUILD_YOUR_GAME.md", 5.5f);
+            Beat(c, new Vector3(-2f, 0f, -2.5f), DKBeat.Start, 1, "Start: safe area", DKJourneyStage.Start);
+            Beat(c, new Vector3(36f, 0f, -2.5f), DKBeat.Goal, 9, "Goal", DKJourneyStage.Finish);
+            EditorSceneManager.SaveScene(scene, scenePath);
+
+            List<EditorBuildSettingsScene> build = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+            build.Add(new EditorBuildSettingsScene(scenePath, true));
+            EditorBuildSettings.scenes = build.ToArray();
+
+            Selection.activeObject = data;
+            EditorUtility.DisplayDialog("Design Kit",
+                "Created " + scenePath + " and its Level Data (selected).\n\n" +
+                (previous != null ? "Reaching the flag in '" + previous + "' now loads '" + safe + "'.\n\n" : "") +
+                "Press Play to test it. Next steps: docs/BUILD_YOUR_GAME.md", "OK");
+            return scenePath;
+        }
+
+        private static string SafeFileName(string name)
+        {
+            if (name == null) return null;
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            foreach (char ch in name.Trim())
+            {
+                if (char.IsLetterOrDigit(ch) || ch == '_' || ch == '-') sb.Append(ch);
+                else if (ch == ' ') sb.Append('_');
+            }
+
+            return sb.ToString();
         }
 
         private static void BuildScene(string name)
@@ -343,14 +463,15 @@ namespace DepaGame.DesignKit.Editor
 
         private static void Hub()
         {
-            Ctx c = Level("00_StartHere", DKAssetFactory.Get().levelHub, new Vector3(-6f, 0f, 0f));
+            Ctx c = Level("00_StartHere", DKAssetFactory.Get().levelHub, new Vector3(-9f, 0f, 0f));
             Transform ground = Group("Ground (blockout)", c.level);
             Block(ground, "Hub Floor", new Vector3(6f, 0f, 0f), new Vector3(34f, 1f, 30f), c.k.ground);
-            Block(ground, "Path to the doors", new Vector3(6f, 0.01f, 0f), new Vector3(22f, 1f, 3f), c.k.path);
+            Block(ground, "Path to the doors", new Vector3(4.5f, 0.01f, 0f), new Vector3(25f, 1f, 3f), c.k.path);
 
-            Sign(c, new Vector3(-2f, 2.4f, 5f), "Game Designer Course · Prototype", "Welcome!",
-                "This is a playable 3D platformer built from small, reusable pieces.\nEach door leads to one lesson. Clear a lesson to light its star.");
-            Sign(c, new Vector3(-2f, 2.4f, -5f), "Controls", "Move · Jump · Use",
+            Sign(c, new Vector3(-2f, 1.6f, 5f), "Game Designer Course · Prototype", "Welcome!",
+                "This is a playable 3D platformer built from small, reusable pieces.\nEach door teaches one lesson. Clear a lesson to light its star.\n" +
+                "Course goal: build YOUR own game with these pieces (see the sign by the Sandbox door).");
+            Sign(c, new Vector3(-2f, 1.6f, -5f), "Controls", "Move · Jump · Use",
                 "WASD / left stick: move\nSpace / A: jump (twice for double jump)\nE / X: use levers\nEsc / Start: pause\nTab / Select: teacher view\nMouse / right stick: camera");
 
             // Live demo of the whole kit: Sensor → Switch → Reactor.
@@ -362,7 +483,7 @@ namespace DepaGame.DesignKit.Editor
             p.onExit.actions.Add(new DKAction { type = DKActionType.SwitchOff, switchAsset = demoSwitch });
             GameObject door = Place("DK Door", demo, new Vector3(8f, 0f, 6f), 0f);
             door.GetComponent<DKMover>().when.conditions.Add(IsOn(demoSwitch));
-            Sign(c, new Vector3(6f, 2.6f, 9.5f), "How the puzzle kit works", "Sensor → Switch → Reactor",
+            Sign(c, new Vector3(6f, 1.8f, 9.5f), "How the puzzle kit works", "Sensor → Switch → Reactor",
                 "Stand on the plate (SENSOR). It turns the Switch asset 'Hub_DemoPlate' ON. The door (REACTOR) slides up while it is ON.\n" +
                 "Turn on Design Kit > Show Wiring Lines to see the link.");
 
@@ -406,8 +527,14 @@ namespace DepaGame.DesignKit.Editor
                 }
             }
 
+            // Course outcome (L1–L5 → your game): tell the learner where the lessons lead.
+            Sign(c, new Vector3(12.5f, 1.8f, -13f), "Course goal", "Build YOUR game with this kit",
+                "Lessons 1–5 teach the pieces. Then make your own game:\n" +
+                "Design Kit > New Level for My Game… creates a playable level in Assets/MyGame.\n" +
+                "Practise first in the Sandbox door. Steps: docs/BUILD_YOUR_GAME.md", 5.5f);
+
             DKGameConcept concept = c.k.concept;
-            Sign(c, new Vector3(8f, 2.6f, -9.5f), "Your One-Page Concept (L1.1)", concept.title,
+            Sign(c, new Vector3(8f, 1.8f, -9.5f), "Your One-Page Concept (L1.1)", concept.title,
                 concept.genre + " · for " + concept.targetPlayer + "\nGoal: " + concept.goal + "\nCore loop: " + concept.CoreLoopText +
                 "\nEdit it: Assets/DesignKit/Data/Concept.", 5.5f);
             Clouds(c, 30f);
@@ -418,26 +545,26 @@ namespace DepaGame.DesignKit.Editor
         private static void L1()
         {
             DKAssetFactory.Kit k = DKAssetFactory.Get();
-            Ctx c = Level("L1_GameDesign", k.levelL1, new Vector3(-2f, 0f, 0f));
+            Ctx c = Level("L1_GameDesign", k.levelL1, new Vector3(-6f, 0f, 0f));
             Transform ground = Group("Platforms", c.level);
             Transform hazards = Group("Hazards", c.level);
             Transform pickups = Group("Collectibles", c.level);
             Transform moving = Group("Moving & Falling", c.level);
 
             // START (safe, teaches controls)
-            Block(ground, "A · Start area", new Vector3(1f, 0f, 0f), new Vector3(10f, 1f, 8f), k.ground);
+            Block(ground, "A · Start area", new Vector3(-1f, 0f, 0f), new Vector3(14f, 1f, 8f), k.ground);
             Coins(c, pickups, new Vector3(2f, 0f, 0f), new Vector3(1.2f, 0f, 0f), 3);
             Beat(c, new Vector3(0f, 0f, -2.5f), DKBeat.Start, 1, "Safe area: learn to move", DKJourneyStage.Start);
-            Sign(c, new Vector3(0f, 2.4f, 4.6f), "L1.1 · What makes a game", "6 Building Blocks",
+            Sign(c, new Vector3(0f, 1.6f, 4.6f), "L1.1 · What makes a game", "6 Building Blocks",
                 "Game · Player · Goal (the flag) · Rule (gravity, gaps) · Challenge (jumps, spikes) · Feedback (sounds, coins).\nRemove one and it becomes a toy.");
-            Sign(c, new Vector3(4f, 2.4f, -4.6f), "L1.1 · Core loop", "Action → Feedback → Reward → Progression",
+            Sign(c, new Vector3(4f, 1.6f, -4.6f), "L1.1 · Core loop", "Action → Feedback → Reward → Progression",
                 "Jump across platforms → landing sound + dust → coin +1 → unlock the next area.");
 
             // TEACH: small, safe gap
             Block(ground, "B · Teach platform", new Vector3(10f, 0f, 0f), new Vector3(4f, 1f, 4f), k.path);
             Place("DK Coin", pickups, new Vector3(7f, 1.6f, 0f)).name = "Coin (over the gap)";
             Beat(c, new Vector3(7f, 0f, 0f), DKBeat.Teach, 2, "Small gap: introduce jump safely", DKJourneyStage.GamePlay);
-            Sign(c, new Vector3(9f, 2.4f, 3.4f), "L1.3 · Level design", "Teach → Test → Twist",
+            Sign(c, new Vector3(9f, 1.6f, 3.4f), "L1.3 · Level design", "Teach → Test → Twist",
                 "Teach: a mechanic in a safe place.\nTest: use it again with real risk.\nTwist: combine it with something new.");
 
             // TEST: wider gap with danger below, spikes on the far platform
@@ -468,7 +595,7 @@ namespace DepaGame.DesignKit.Editor
             // Mechanics vs rules: bounce pad to the upper ledge
             Block(ground, "E · Bounce area", new Vector3(44f, 0f, 0f), new Vector3(4f, 1f, 5f), k.ground);
             Place("DK Bounce Pad", ground, new Vector3(44.5f, 0f, 0f)).name = "Bounce Pad";
-            Sign(c, new Vector3(43f, 2.4f, 4.4f), "L1.2 · Mechanics vs rules", "Same verb, different rules",
+            Sign(c, new Vector3(43f, 1.6f, 4.4f), "L1.2 · Mechanics vs rules", "Same verb, different rules",
                 "The jump is the same mechanic; the pad changes the rule (how high).\nNo limit = flying game · gravity = platformer · 1 jump per screen = puzzle.");
             Block(ground, "F · Upper ledge", new Vector3(51f, 4.5f, 0f), new Vector3(10f, 1f, 6f), k.path);
             Coins(c, pickups, new Vector3(47.5f, 4.5f, 1.5f), new Vector3(1f, 0f, 0f), 3);
@@ -485,7 +612,7 @@ namespace DepaGame.DesignKit.Editor
         private static void L2()
         {
             DKAssetFactory.Kit k = DKAssetFactory.Get();
-            Ctx c = Level("L2_UXUI", k.levelL2, new Vector3(-2f, 0f, 0f));
+            Ctx c = Level("L2_UXUI", k.levelL2, new Vector3(-6f, 0f, 0f));
             Transform ground = Group("Platforms", c.level);
             Transform stations = Group("Stations", c.level);
 
@@ -497,17 +624,17 @@ namespace DepaGame.DesignKit.Editor
                 screens.itemLabel = "Keys";
             }
 
-            Block(ground, "A · Start", new Vector3(2f, 0f, 0f), new Vector3(12f, 1f, 8f), k.ground);
-            Sign(c, new Vector3(-1f, 2.4f, 4.6f), "L2.1 · UX in games", "Good UX is invisible",
+            Block(ground, "A · Start", new Vector3(0f, 0f, 0f), new Vector3(16f, 1f, 8f), k.ground);
+            Sign(c, new Vector3(-1f, 1.6f, 4.6f), "L2.1 · UX in games", "Good UX is invisible",
                 "UX = how it feels to play. UI = what you see and touch.\nPlayers notice UX only when it fails.");
-            Sign(c, new Vector3(-1f, 2.4f, -4.6f), "L2.2 · Usability", "Clarity · Consistency · Feedback · Forgiveness",
+            Sign(c, new Vector3(-1f, 1.6f, -4.6f), "L2.2 · Usability", "Clarity · Consistency · Feedback · Forgiveness",
                 "One clear next step (objective at the top). Same button, same action. Every input answers. Mistakes aren't fatal.");
 
             // Station 1: positive vs negative feedback
             Transform s1 = Group("Station 1 · Feedback", stations);
             Coins(c, s1, new Vector3(3f, 0f, 2.2f), new Vector3(1.2f, 0f, 0f), 4);
             Place("DK Spikes", s1, new Vector3(6f, 0f, -2.2f));
-            Sign(c, new Vector3(4f, 2.6f, -5.2f), "L2.3 · Feedback design", "Positive vs Negative",
+            Sign(c, new Vector3(4f, 1.8f, -5.2f), "L2.3 · Feedback design", "Positive vs Negative",
                 "Coin: sparkle + '+1' + ding (positive).\nSpikes: red flash + low hit + short pause + rumble (negative).\n" +
                 "Each is a Feedback Data asset in Data/Feedback: one row of the template.", 5f);
 
@@ -516,7 +643,7 @@ namespace DepaGame.DesignKit.Editor
             Place("DK Checkpoint", ground, new Vector3(12f, 0f, 0f), 90f).name = "Checkpoint";
             Transform s2 = Group("Station 2 · Forgiveness", stations);
             for (int i = 0; i < 3; i++) Place("DK Falling Platform", s2, new Vector3(18.5f + i * 2.5f, 0f, 0f)).name = "Falling Platform " + (i + 1);
-            Sign(c, new Vector3(15f, 2.6f, 3.6f), "L2.2 · Forgiveness", "Mistakes aren't fatal",
+            Sign(c, new Vector3(15f, 1.8f, 3.6f), "L2.2 · Forgiveness", "Mistakes aren't fatal",
                 "Checkpoint saves progress. Falling platforms come back. Coyote time and jump buffer make jumps fair (Player Data).");
 
             // Station 3: affordance & signifier
@@ -533,7 +660,7 @@ namespace DepaGame.DesignKit.Editor
             DKMover gateMover = door.GetComponent<DKMover>();
             gateMover.points = new List<Vector3> { Vector3.zero, new Vector3(0f, 6.2f, 0f) };
             gateMover.when.conditions.Add(IsOn(gate));
-            Sign(c, new Vector3(28f, 2.8f, 3.6f), "L2.2 · Affordance & signifier", "Glow = you can use this",
+            Sign(c, new Vector3(28f, 2f, 3.6f), "L2.2 · Affordance & signifier", "Glow = you can use this",
                 "The lever pulses yellow with a ▼ marker (signifier). The plain crate has none, so players don't try it.\nThe look is shared in Game Feel Data.");
 
             // Station 4: HUD & screens, item slot
@@ -541,7 +668,7 @@ namespace DepaGame.DesignKit.Editor
             Transform s4 = Group("Station 4 · HUD & items", stations);
             GameObject key = Place("DK Key", s4, new Vector3(40f, 0f, -2f));
             key.GetComponent<DKCollectible>().counter = keys;
-            Sign(c, new Vector3(39f, 2.8f, 3.6f), "L2.4 · HUD & screens", "Corners for status, centre clear",
+            Sign(c, new Vector3(39f, 2f, 3.6f), "L2.4 · HUD & screens", "Corners for status, centre clear",
                 "Health top-left · coins/time top-right · objective top-centre · the KEY slot appears bottom-right only when you have one.\n" +
                 "Press Esc: Pause → Settings → Back (never trapped).");
             DKGoal goal = Goal(c, new Vector3(45.5f, 0f, 0f), 2);
@@ -555,16 +682,16 @@ namespace DepaGame.DesignKit.Editor
         private static void L3()
         {
             DKAssetFactory.Kit k = DKAssetFactory.Get();
-            Ctx c = Level("L3_Unity", k.levelL3, new Vector3(-2f, 0f, 0f));
+            Ctx c = Level("L3_Unity", k.levelL3, new Vector3(-6f, 0f, 0f));
             Transform ground = Group("Platforms (blockout cubes)", c.level);
             Transform pickups = Group("Collectibles", c.level);
             Transform puzzles = Group("Puzzles", c.level);
 
-            Block(ground, "A · Start", new Vector3(2f, 0f, 0f), new Vector3(12f, 1f, 8f), k.ground);
-            Sign(c, new Vector3(-1f, 2.4f, 4.6f), "L3.1 · Scene design", "Blockout first",
+            Block(ground, "A · Start", new Vector3(0f, 0f, 0f), new Vector3(16f, 1f, 8f), k.ground);
+            Sign(c, new Vector3(-1f, 1.6f, 4.6f), "L3.1 · Scene design", "Blockout first",
                 "Every platform here is a plain cube. Test the space and the jumps, replace with art later.\n" +
                 "Look at the Hierarchy: objects are grouped under empty parents.");
-            Sign(c, new Vector3(-1f, 2.4f, -4.6f), "L3.2 · Components & colliders", "One object, many small parts",
+            Sign(c, new Vector3(-1f, 1.6f, -4.6f), "L3.2 · Components & colliders", "One object, many small parts",
                 "Platform: Box Collider · Hazard: Box, Is Trigger · Coin: Sphere, Is Trigger · Player: Character Controller · " +
                 "Push box: Box + Rigidbody (only physics objects need one).", 5f);
             Coins(c, pickups, new Vector3(1f, 0f, -2f), new Vector3(1.2f, 0f, 0f), 2);
@@ -579,7 +706,7 @@ namespace DepaGame.DesignKit.Editor
             GameObject bridge = Place("DK Bridge", p1, new Vector3(8f, 0f, 0f));
             bridge.transform.localScale = new Vector3(8f / 6f, 1f, 1f);
             bridge.GetComponent<DKShowHide>().when.conditions.Add(IsOn(bridgeOn));
-            Sign(c, new Vector3(5f, 2.6f, 4.6f), "Puzzle 1 · Sensor → Switch → Reactor", "Plate builds the bridge",
+            Sign(c, new Vector3(5f, 1.8f, 4.6f), "Puzzle 1 · Sensor → Switch → Reactor", "Plate builds the bridge",
                 "Pressure Plate (sensor): Turn 'L3_BridgeOn' ON.\nBridge (Show/Hide reactor): appears while 'L3_BridgeOn' is ON.");
 
             // Puzzle 2: AND gate
@@ -606,7 +733,7 @@ namespace DepaGame.DesignKit.Editor
             DKMover dm = door.GetComponent<DKMover>();
             dm.points = new List<Vector3> { Vector3.zero, new Vector3(0f, 6.2f, 0f) };
             dm.when.conditions.Add(IsOn(gateOpen));
-            Sign(c, new Vector3(18f, 2.8f, 4.2f), "Puzzle 2 · Logic gate", "AND: both plates",
+            Sign(c, new Vector3(18f, 2f, 4.2f), "Puzzle 2 · Logic gate", "AND: both plates",
                 "Event (When → Do): WHEN 'L3_PlateA' is ON AND 'L3_PlateB' is ON → turn 'L3_GateOpen' ON.\nPush the boxes onto the plates.\n" +
                 "Try: change Match to ANY (OR), or a condition to OFF (NOT).", 5f);
 
@@ -633,7 +760,7 @@ namespace DepaGame.DesignKit.Editor
             em.data = k.moverElevator;
             em.points = new List<Vector3> { Vector3.zero, new Vector3(0f, 5f, 0f) };
             em.when.conditions.Add(AtLeast(gems, 3));
-            Sign(c, new Vector3(32f, 2.8f, 4.2f), "Puzzle 3 · Counter", "Collect 3 gems",
+            Sign(c, new Vector3(32f, 2f, 4.2f), "Puzzle 3 · Counter", "Collect 3 gems",
                 "Each gem adds 1 to the Variable 'L3_Gems'. The elevator (Mover) rises WHEN 'L3_Gems' ≥ 3.");
 
             Block(ground, "D · Upper ledge", new Vector3(45f, 5f, 0f), new Vector3(8f, 1f, 6f), k.path);
@@ -659,15 +786,15 @@ namespace DepaGame.DesignKit.Editor
         private static void L4()
         {
             DKAssetFactory.Kit k = DKAssetFactory.Get();
-            Ctx c = Level("L4_Animation", k.levelL4, new Vector3(-2f, 0f, 0f));
+            Ctx c = Level("L4_Animation", k.levelL4, new Vector3(-6f, 0f, 0f));
             Transform ground = Group("Platforms", c.level);
             Transform stations = Group("Stations", c.level);
 
-            Block(ground, "A · Start", new Vector3(2f, 0f, 0f), new Vector3(12f, 1f, 9f), k.ground);
-            Sign(c, new Vector3(-1f, 2.6f, 5f), "L4.4 · Animation state machine", "Idle → Run → Jump → Fall → Land",
+            Block(ground, "A · Start", new Vector3(0f, 0f, 0f), new Vector3(16f, 1f, 9f), k.ground);
+            Sign(c, new Vector3(-1f, 1.8f, 5f), "L4.4 · Animation state machine", "Idle → Run → Jump → Fall → Land",
                 "Open Assets/DesignKit/Animation/DK_PlatformerAnimator (Animator window).\n" +
                 "Idle→Run: Speed > 0.1 · Run→Idle: Speed < 0.1 · Any→Jump: Jump trigger · Jump→Fall: VelocityY < 0 · Fall→Land: IsGrounded = true", 5.5f);
-            Sign(c, new Vector3(-1f, 2.6f, -5f), "L4.4 · Parameters", "Sent by the Animator Bridge",
+            Sign(c, new Vector3(-1f, 1.8f, -5f), "L4.4 · Parameters", "Sent by the Animator Bridge",
                 "Player > Animator Bridge sends Speed (Float), IsGrounded (Bool), Jump (Trigger) and VelocityY (Float) every frame.\n" +
                 "Swap in your Mixamo character: keep the same parameter names.", 5f);
 
@@ -677,7 +804,7 @@ namespace DepaGame.DesignKit.Editor
                 .transform.position = new Vector3(4f, 0.9f, 3f);
             DKPrefabFactory.Cube("Reference cube 1 m", scale, Vector3.zero, Vector3.one, k.wall, false).transform.position = new Vector3(5.5f, 0.5f, 3f);
             Block(scale, "Pedestal · put your Meshy model here", new Vector3(7f, 0.3f, 3f), new Vector3(1.5f, 0.3f, 1.5f), k.interactive);
-            Sign(c, new Vector3(5.5f, 3.2f, 3.8f), "L4.1 · Asset requirements", "Set targets before you generate",
+            Sign(c, new Vector3(5.5f, 2.4f, 3.8f), "L4.1 · Asset requirements", "Set targets before you generate",
                 "Character 10–30k tris · props < 5k · textures 1024–2048 px · FBX for Unity · 1 unit = 1 m.\n" +
                 "Select your model, then Design Kit > Check Selected Asset.", 5f);
 
@@ -704,7 +831,7 @@ namespace DepaGame.DesignKit.Editor
             ar.parameterType = DKAnimatorReactor.ParameterType.Bool;
             ar.parameter = "IsOpen";
             ar.when.conditions.Add(IsOn(open));
-            Sign(c, new Vector3(9f, 3.2f, 4.2f), "L4.4 + puzzle kit", "Animator Reactor",
+            Sign(c, new Vector3(9f, 2.4f, 4.2f), "L4.4 + puzzle kit", "Animator Reactor",
                 "Lever (sensor) toggles 'L4_DrawbridgeOpen'. The Animator Reactor sets Bool 'IsOpen'. " +
                 "In DK_Drawbridge the arrow Closed → Open has the condition IsOpen = true.", 5f);
 
@@ -720,7 +847,7 @@ namespace DepaGame.DesignKit.Editor
         private static void L5()
         {
             DKAssetFactory.Kit k = DKAssetFactory.Get();
-            Ctx c = Level("L5_Learning", k.levelL5, new Vector3(-2f, 0f, 0f));
+            Ctx c = Level("L5_Learning", k.levelL5, new Vector3(-6f, 0f, 0f));
             c.game.score = k.points;
             Transform ground = Group("Platforms", c.level);
             Transform learning = Group("Learning", c.level);
@@ -732,11 +859,11 @@ namespace DepaGame.DesignKit.Editor
             t.wrongAnswers = k.wrongAnswers;
             t.points = k.points;
 
-            Block(ground, "A · Start", new Vector3(1f, 0f, 0f), new Vector3(10f, 1f, 8f), k.ground);
-            Sign(c, new Vector3(-1f, 2.6f, 4.6f), "L5.3 · The learning chain", "Objective → Action → Feedback",
+            Block(ground, "A · Start", new Vector3(-1f, 0f, 0f), new Vector3(14f, 1f, 8f), k.ground);
+            Sign(c, new Vector3(-1f, 1.8f, 4.6f), "L5.3 · The learning chain", "Objective → Action → Feedback",
                 "Objective: choose two numbers that add up to 10 in under 10 s.\nAction: jump on two platforms.\n" +
                 "Feedback: right = the bridge appears, wrong = the platform drops.", 5f);
-            Sign(c, new Vector3(-1f, 2.6f, -4.6f), "L5.4 · Stealth assessment", "Play is evidence",
+            Sign(c, new Vector3(-1f, 1.8f, -4.6f), "L5.4 · Stealth assessment", "Play is evidence",
                 "Every jump on an answer is recorded: accuracy, time, attempts. No quiz, no break in flow.\n" +
                 "Press Tab any time for the Teacher View.", 5f);
 
@@ -786,7 +913,7 @@ namespace DepaGame.DesignKit.Editor
             GameObject b2 = Place("DK Bridge", ch2, new Vector3(26f, 0f, 0f));
             b2.transform.localScale = new Vector3(2f, 1f, 1f);
             b2.GetComponent<DKShowHide>().when.conditions.Add(IsOn(bridge2));
-            Sign(c, new Vector3(22f, 2.8f, 4.6f), "L5.3 · Objective–mechanic mapping", "Weak vs strong objective",
+            Sign(c, new Vector3(22f, 2f, 4.6f), "L5.3 · Objective–mechanic mapping", "Weak vs strong objective",
                 "Weak: 'understand fractions'.\nStrong: 'choose the platform that equals ½ in under 5 seconds' (verb + content + measure).\n" +
                 "Both live in Learning Objective assets.", 5f);
 
@@ -799,7 +926,7 @@ namespace DepaGame.DesignKit.Editor
             ba.badge = k.badgeLearner;
             ba.mode = DKReactMode.OnceWhenTrue;
             ba.when.conditions.Add(AtLeast(k.correctAnswers, 2));
-            Sign(c, new Vector3(40f, 2.8f, 4.6f), "L5.2 · Gamification", "Points · Badges · Levels · Progression",
+            Sign(c, new Vector3(40f, 2f, 4.6f), "L5.2 · Gamification", "Points · Badges · Levels · Progression",
                 "SCORE = Points variable. Badges: First Try, Fast Thinker, Learner. The hub star shows progression.\n" +
                 "Careful: too many rewards can kill interest (overjustification). Keep the puzzle itself fun.", 5f);
             Goal(c, new Vector3(44.5f, 0f, 0f), 5);
@@ -823,15 +950,16 @@ namespace DepaGame.DesignKit.Editor
         private static void Sandbox()
         {
             DKAssetFactory.Kit k = DKAssetFactory.Get();
-            Ctx c = Level("99_Sandbox", k.levelSandbox, new Vector3(-2f, 0f, 0f));
+            Ctx c = Level("99_Sandbox", k.levelSandbox, new Vector3(-6f, 0f, 0f));
             Transform ground = Group("Platforms (your level goes here)", c.level);
-            Block(ground, "Start area", new Vector3(1f, 0f, 0f), new Vector3(10f, 1f, 8f), k.ground);
+            Block(ground, "Start area", new Vector3(-1f, 0f, 0f), new Vector3(14f, 1f, 8f), k.ground);
             Block(ground, "Goal area", new Vector3(34f, 0f, 0f), new Vector3(8f, 1f, 8f), k.ground);
             Goal(c, new Vector3(36f, 0f, 0f), 0);
-            Sign(c, new Vector3(0f, 2.6f, 4.6f), "Your turn", "Build the level from your sketch",
+            Sign(c, new Vector3(0f, 1.8f, 4.6f), "Your turn · practice", "Build the level from your sketch",
                 "1. Mark Start and Goal (done).\n2. Add 3 challenges and 1 checkpoint: GameObject > Design Kit.\n" +
-                "3. Place rewards. 4. Pick the mood colour and 2 key sounds (Feedback Data).", 5f);
-            Sign(c, new Vector3(0f, 2.6f, -4.6f), "Puzzle kit", "Sensor → Switch → Reactor",
+                "3. Place rewards. 4. Pick the mood colour and 2 key sounds (Feedback Data).\n" +
+                "Ready for your own game? Design Kit > New Level for My Game…", 5.5f);
+            Sign(c, new Vector3(0f, 1.8f, -4.6f), "Puzzle kit", "Sensor → Switch → Reactor",
                 "Create a Switch: Project > Create > Design Kit > Switch.\nA sensor turns it ON. A reactor watches it. " +
                 "Design Kit > Show Wiring Lines shows the links.", 5f);
             Beat(c, new Vector3(-2f, 0f, -2.5f), DKBeat.Start, 1, "Start", DKJourneyStage.Start);

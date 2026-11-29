@@ -456,9 +456,12 @@ namespace DepaGame.DesignKit
                     teacherText.text = tracker != null ? tracker.BuildReport() : "No learning data in this level.\nAdd a Learning Tracker and a Challenge (L5).";
                 }
 
-                SetActive(resultRoot, false);
-                teacherRoot.SetActive(true);
+                // Pause first: the pause state change hides every other screen, so the Teacher View opens after it.
                 if (Game.IsPlaying) Game.Pause();
+                SetActive(resultRoot, false);
+                SetActive(pauseRoot, false);
+                SetActive(settingsRoot, false);
+                teacherRoot.SetActive(true);
                 Select(teacherCloseButton);
             }
             else
@@ -510,7 +513,7 @@ namespace DepaGame.DesignKit
 
             RectTransform status = DKUIFactory.Rect(hud, "Status (top-left)", new Vector2(0f, 1f), new Vector2(0f, 1f),
                 new Vector2(0f, 1f), new Vector2(40f, -36f), new Vector2(420f, 92f));
-            DKUIFactory.Panel(status, new Color(DKPalette.Card.r, DKPalette.Card.g, DKPalette.Card.b, 0.9f));
+            DKUIFactory.Panel(status, DKPalette.Card);
             healthText = DKUIFactory.Text(status, "Health Text", "HP 3/3", 30f, Color.white, TextAlignmentOptions.TopLeft, true);
             DKUIFactory.Inset(healthText.rectTransform, 22f, 12f, 22f, 0f, 40f);
             RectTransform barBack = DKUIFactory.Rect(status, "Health Bar", new Vector2(0f, 0f), new Vector2(1f, 0f),
@@ -521,7 +524,7 @@ namespace DepaGame.DesignKit
 
             RectTransform score = DKUIFactory.Rect(hud, "Score (top-right)", new Vector2(1f, 1f), new Vector2(1f, 1f),
                 new Vector2(1f, 1f), new Vector2(-40f, -36f), new Vector2(420f, 140f));
-            DKUIFactory.Panel(score, new Color(DKPalette.Card.r, DKPalette.Card.g, DKPalette.Card.b, 0.9f));
+            DKUIFactory.Panel(score, DKPalette.Card);
             coinsText = DKUIFactory.Text(score, "Coins Text", "COINS  0", 34f, DKPalette.Yellow, TextAlignmentOptions.TopRight, true);
             DKUIFactory.Inset(coinsText.rectTransform, 22f, 12f, 22f, 0f, 44f);
             scoreText = DKUIFactory.Text(score, "Score Text", "SCORE  0", 26f, Color.white, TextAlignmentOptions.TopRight, true);
@@ -530,9 +533,14 @@ namespace DepaGame.DesignKit
             DKUIFactory.Inset(timerText.rectTransform, 22f, 94f, 22f, 0f, 34f);
 
             RectTransform objective = DKUIFactory.Rect(hud, "Objective (top-centre)", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                new Vector2(0.5f, 1f), new Vector2(0f, -36f), new Vector2(760f, 60f));
-            DKUIFactory.Panel(objective, new Color(DKPalette.Navy.r, DKPalette.Navy.g, DKPalette.Navy.b, 0.75f));
+                new Vector2(0.5f, 1f), new Vector2(0f, -36f), new Vector2(900f, 64f));
+            DKUIFactory.Panel(objective, new Color(DKPalette.Navy.r, DKPalette.Navy.g, DKPalette.Navy.b, 0.9f));
             objectiveText = DKUIFactory.Text(objective, "Objective Text", "Reach the goal", 28f, Color.white, TextAlignmentOptions.Center, true);
+            // Long objectives shrink to fit on one line instead of spilling out of the box (L2.2 clarity).
+            objectiveText.enableAutoSizing = true;
+            objectiveText.fontSizeMin = 18f;
+            objectiveText.fontSizeMax = 28f;
+            objectiveText.margin = new Vector4(20f, 0f, 20f, 0f);
 
             RectTransform item = DKUIFactory.Rect(hud, "Item (bottom-right)", new Vector2(1f, 0f), new Vector2(1f, 0f),
                 new Vector2(1f, 0f), new Vector2(-40f, 36f), new Vector2(300f, 70f));
