@@ -3,6 +3,8 @@
 A **3D platformer prototype template for the Game Designer Course** (การดีไซน์เกม · UX/UI · Unity · 3D Animation · Educational Game Design).
 It gives designers **small, reusable Unity components** to combine without writing code, and a **Component Gallery** that shows how each one works. It is not a finished game: learners build their own. Puzzle logic is built from **switches and variables** you connect in the Inspector.
 
+![The start room: one see-through door per gallery room, with the controls and course signs](docs/images/start-room.png)
+
 > Built on the unofficial Unity port of Kenney's *Starter Kit 3D Platformer* (see [Credits](#credits)).
 > Unity **6000.3 LTS** · URP · Input System · TextMesh Pro
 
