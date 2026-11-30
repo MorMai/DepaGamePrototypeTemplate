@@ -48,7 +48,7 @@ The Component Gallery shows the pieces. The goal is that every learner **ships t
 | Playtest, fix, make it standalone | `MyGame_Title` first in Build Profiles | all |
 
 Full walkthrough and hand-in checklist: [docs/BUILD_YOUR_GAME.md](docs/BUILD_YOUR_GAME.md).
-Learner guide slides (Canva, lecture deck style): [Learner Guide](https://www.canva.com/design/DAHcT8om9kg). It shows what learners should accomplish across the 5 lessons, ending with their own game.
+Prototype guide slides (Canva, lecture deck style): [Prototype Guide · Game Designer Course](https://www.canva.com/design/DAHcT8om9kg). It walks learners through the start room and the six gallery rooms, shows which room to look at for each lesson, and ends with the final checklist for their own game.
 `Build Everything` never touches `Assets/MyGame`, and it keeps your levels in the build list.
 
 ---
