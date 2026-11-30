@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ccaf608cd4cce14cbc85cf47083e3ab, type: 3}
+  m_Name: TrapTiming_Default
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKTrapTimingData
+  safeSeconds: 1.6
+  warnSeconds: 0.5
+  dangerSeconds: 1.2
+  raiseHeight: 0.5
+  upFeedback: {fileID: 11400000, guid: 450f0d6b4e6e06a49ba32773f094f999, type: 2}
+  warnFeedback: {fileID: 11400000, guid: 03eb8aab7c59e5e479e8b29ebadb32c3, type: 2}

@@ -16,15 +16,18 @@ It gives designers **small, reusable Unity components** to combine without writi
    - the **prefabs** in `Assets/DesignKit/Prefabs`
    - the **Animator Controllers** in `Assets/DesignKit/Animation`
    - the **learner scenes** in `Assets/Scenes`, already added to the build list
-3. Open `Assets/Scenes/00_Title` and press **Play**. Walk through the gallery doors to see every component.
+3. Open `Assets/Scenes/00_Title` and press **Play**. Each door in the start room shows the room behind it (a see-through doorway); walk through to see every component.
 4. **Build your own game** (the course outcome): **Design Kit ▸ New Level for My Game…** creates a playable level in
-   `Assets/MyGame`. Follow **[docs/BUILD_YOUR_GAME.md](docs/BUILD_YOUR_GAME.md)** step by step, lesson by lesson.
+   `Assets/MyGame`. Door 9 in the start room, **Build Your Game**, walks through the assignment in-game, and
+   **[docs/BUILD_YOUR_GAME.md](docs/BUILD_YOUR_GAME.md)** has every step, lesson by lesson.
+5. **Hand it in:** **Design Kit ▸ Prepare My Game for Submission…** checks the game, builds it and zips it with a `SUBMISSION.txt`.
 
 | Control | Keyboard | Gamepad |
 |---|---|---|
 | Move | WASD / arrows | Left stick |
 | Jump (press twice = double jump) | Space | A / Cross |
-| Use lever / sign | E | X / Square |
+| Use lever / sign, pick up / put down (bricks, rope end, number blocks) | E | X / Square |
+| Fire (after picking up the blaster) | Left mouse / F | Right trigger |
 | Pause | Esc | Start |
 | Teacher View | Tab | Select |
 | Camera | Mouse / scroll | Right stick |
@@ -45,10 +48,11 @@ The Component Gallery shows the pieces. The goal is that every learner **ships t
 | Feedback, signifiers, forgiveness, HUD | Feedback Data, Signifier, Checkpoint | L2 |
 | Art and animation | *Check Selected Asset*, 5-state Animator | L4 |
 | Learning objective, challenge, Teacher View | Learning components | L5 |
-| Playtest, fix, make it standalone | `MyGame_Title` first in Build Profiles | all |
+| Playtest, fix, make it standalone | Level Beat ▸ Pain Point, Teacher View | all |
+| Build and hand in one .zip | *Design Kit ▸ Prepare My Game for Submission…* → `Builds/` | all |
 
 Full walkthrough and hand-in checklist: [docs/BUILD_YOUR_GAME.md](docs/BUILD_YOUR_GAME.md).
-Prototype guide slides (Canva, lecture deck style): [Prototype Guide · Game Designer Course](https://www.canva.com/design/DAHcT8om9kg). It walks learners through the start room and the six gallery rooms, shows which room to look at for each lesson, and ends with the final checklist for their own game.
+Prototype guide slides (Canva, lecture deck style): [Prototype Guide · Game Designer Course](https://www.canva.com/design/DAHcT8om9kg). It walks learners through the start room and the gallery rooms, shows which room to look at for each lesson, and ends with the final checklist for their own game.
 `Build Everything` never touches `Assets/MyGame`, and it keeps your levels in the build list.
 
 ---
@@ -68,6 +72,8 @@ Every interactive thing is one of three roles:
 * **Sensors** run **actions**: *Switch ▸ Turn ON*, *Variable ▸ Add 1*, *Show Message*, *Play Feedback*, *Load Scene*…
 * **Reactors** read a **condition** written as a sentence: *"Switch `Gate` is ON AND `Gems` ≥ 3"*.
 * The **Event (When → Do)** block is a logic gate: **AND** (Match: ALL), **OR** (ANY), **NOT** (*is OFF*), **counter** (*Variable ≥ N*).
+* **Outlines (L2.2 signifier):** the Interactable that E will use gets a yellow outline (Linework Lite *Free Outline*).
+  Add **Feedback ▸ Outline** to outline anything else. Colour and width: `Assets/DesignKit/Rendering/DK_OutlineSettings`.
 * **Design Kit ▸ Show Wiring Lines** draws sensor → switch → reactor links in the Scene view.
 * Every component shows **"What it does now"** in the Inspector, as a plain-English sentence, plus warnings for missing setup.
 
@@ -83,8 +89,10 @@ Components hold only **scene wiring** (which switch, which objects, the path poi
 | Level Data | L3.4 | objective, time limit, coin target, lives, next level, music |
 | Feedback Data | L2.3 | one row of the feedback template: event, +/−, visual, audio, haptic, hit-stop, *player learns* |
 | Hazard / Mover / Falling Platform / Bounce Pad Data | L1.2–L3.2 | how each kind of object behaves |
+| Trap Timing · Conveyor · Rope · Blaster Data | L1.3–L3.4 | timed spike rhythm, belt speed, rope length and sag, blaster rate, range and aim help |
+| UI Skin | L2.4 | the game UI look: Kenney UI Pack panels and buttons, Kenney Future fonts, icons, UI sounds |
 | Challenge Data · Learning Objective · Badge | L5 | the learning chain, measures, points & badges |
-| Game Feel Data | L2.2 | project-wide timing, shake, signifier look (consistency) |
+| Game Feel Data | L2.2 | project-wide timing, shake, signifier look, outline on the focused interactable (consistency) |
 | Game Concept | L1.1/1.4/5.1 | One-Page Concept, core loop, mechanics map, Mini GDD requirements, educational purpose |
 | Asset Spec | L4.1 | polygon/texture budgets, scale, rig: used by *Design Kit ▸ Check Selected Asset* |
 
@@ -97,15 +105,17 @@ Every station has a sign with three lines: **Does** (what it does) · **Add** (w
 
 | Scene | Lectures | Stations |
 |---|---|---|
-| `00_Title` | L2.4 | an **example** Title → Main Menu (Play · Settings · Quit) → Settings (Back). Its title comes from the example Game Concept |
-| `00_StartHere` | — | start room: controls, a live *Sensor → Switch → Reactor* demo, one door per gallery room, the Sandbox, how to start *My Game* |
+| `00_Title` | L2.4 | an **example** Title → Main Menu (Play · Settings · Credits · Quit) → Settings / Credits (Back). Its title comes from the example Game Concept |
+| `00_StartHere` | — | start room: controls, a live *Sensor → Switch → Reactor* demo, one see-through door per gallery room (stencil portal with a ripple on the frame), Room 9 *Build Your Game*, a credits sign, how to start *My Game* |
 | `G1_LevelPieces` | L1 · L3 | Player + Player Data, Start Point + Checkpoint + Kill Zone, Moving Platform, Falling Platform, Bounce Pad, Push Box, Level Beat + Signpost, Goal Flag |
 | `G2_HazardsItems` | L1 · L2 | Spikes, Danger Pool (+ water), Enemy, Coin, Gem + Variable counter, Key + HUD item slot + locked Goal |
-| `G3_PuzzleKit` | L3.3 | Plate → Bridge, Lever → Door, Trigger Zone → Show Message, Timer → Show/Hide, Event AND gate, Variable counter → Elevator |
+| `G3_PuzzleKit` | L3.3 | Plate → Bridge, Lever → Door, Trigger Zone → Show Message, Timer → Show/Hide, Event AND gate, Variable counter → Elevator, physics Rope → Rope Socket → Sliding Door |
 | `G4_FeedbackUI` | L2 | Feedback Data (+/−), Camera Shake, Signifier vs plain crate, Screens and HUD (Level Data drives objective, time, coin target), Pause/Settings/Result/Game Over |
 | `G5_Animation` | L4 | Animator Bridge (5 states), scale check + *Check Selected Asset*, Animator Reactor drawbridge, enemy model swap |
-| `G6_Learning` | L5 | Challenge + Answer Platforms (sum, pick the right one), Learning Tracker + Teacher View (Tab, CSV), Badge Award + Points |
-| `99_Sandbox` | all | an empty level to practise in |
+| `G6_Learning` | L5 | Challenge + Answer Platforms (sum, pick the right one), puzzle answers (pull the right lever, carry the right number block onto an Answer Slot, plug the rope into the right socket), Learning Tracker + Teacher View (Tab, CSV), Badge Award + Points |
+| `G7_TrapsTools` | L1 · L3 | Timed Spike Trap (a wave), Saw, Conveyor Belt, Ladder, breakable Crate, Chest + Key |
+| `G8_BlastBuild` | L1 · L3 | Blaster (pick-up), Target → counter → Sliding Door, shooting gallery, Brick Pile + Build Grid (build stairs), Floor Button + Sliding Door |
+| `99_BuildYourGame` | all | **the assignment, step by step**: one-page concept, level sketch as beats, *New Level for My Game*, blockout Teach → Test, one switch puzzle, same prefab with two data assets, playtest + Pain Point, build & hand in; then an empty practice pad |
 
 A slide-by-slide map of every lecture topic to the prototype is in **[docs/LECTURE_ALIGNMENT.md](docs/LECTURE_ALIGNMENT.md)**.
 The designer manual is **[docs/DESIGN_KIT_GUIDE.md](docs/DESIGN_KIT_GUIDE.md)**.
@@ -115,14 +125,22 @@ The designer manual is **[docs/DESIGN_KIT_GUIDE.md](docs/DESIGN_KIT_GUIDE.md)**.
 ```
 Assets/
   _StarterKit/        Kenney kit (art, sounds, original scripts and scene). Reference only: don't edit.
+    3rdParty/KenneyNL/ Kenney packs used by the kit (CC0): Platformer, Prototype, Blaster, Brick, Factory kits,
+                       Mini Dungeon/Arena/Arcade/Characters, Cube Pets, UI Pack, Game Icons, Emotes, Particle Pack,
+                       and six audio packs. Every model is a .glb you can drag into your own levels.
   DesignKit/
     Runtime/          Core (Switch, Variable, Condition, Action, Sensor, Reactor), Game, Level, Sensors,
                       Reactors, Feedback, UI, Data, Animation, Learning
     Editor/           inspectors, drawers, wiring gizmos, GameObject ▸ Design Kit menu, asset checker, builders
+    Shaders/          Portal Mask / Portal Interior / Portal Ripple (the see-through doors)
+    Rendering/        DK_OutlineSettings (outline colour and width; made by Build Everything)
+    UI/               UI icons and the Kenney Future TMP fonts (made by Build Everything)
     Data/             sample data assets (created by Build Everything)
     Prefabs/  Materials/  Animation/   (created by Build Everything)
   Scenes/             Component Gallery scenes (created by Build Everything)
   MyGame/             the learner's own game (created by New Level for My Game; never touched by builders)
+Packages/dev.ameye.linework-lite/   Linework Lite (free outline renderer feature)
+Builds/               your hand-in builds and .zip (made by Prepare My Game for Submission; not in git)
   Settings/  TextMesh Pro/  UI Toolkit/  InputSystem_Actions.inputactions   (Unity standard locations)
 docs/
   DepaGameDesign1–5.pdf      the course lectures
@@ -136,6 +154,8 @@ CLAUDE.md                    instructions for Claude Code (conventions + ticket 
 ## Notes
 
 * **Unity version.** The kit was made in 6000.6; this project targets **6000.3 LTS**. The first open may log "serialized with a newer version" warnings for kit assets. They are harmless. If Package Manager rejects a version, use the version it offers.
+* **Before you publish the template:** run *Build Everything*, play every room, then **Design Kit ▸ Tools ▸ Test Build (ticked scenes)**.
+  It builds the kit into `Builds/KitTest` (not in git) and reports errors.
 * **Rebuild safely.** *Build Everything* never overwrites existing data assets or prefabs, so your tuning survives. Scenes **are** regenerated; use *Rebuild Current Learner Scene* for one scene.
 * **Settings** (volume, fullscreen) last while the game runs; there is no save file yet. See the ticket board.
 * **One harmless console warning** on load: *Missing types referenced from component UniversalRenderPipelineGlobalSettings … PathTracing*. It comes from the URP settings asset made in 6000.6 and does not affect play.
@@ -143,6 +163,14 @@ CLAUDE.md                    instructions for Claude Code (conventions + ticket 
 
 ## Credits
 
+The game itself credits Kenney too: the **Credits** button on the title screen (also on your own `MyGame_Title`; edit the
+text on its *Title and Main Menu* component) and a sign in the start room. Full list: [CREDITS.md](CREDITS.md).
+
 * Unity port of *Starter Kit 3D Platformer*: © 2026 Frédéric Batardy, MIT License ([original README](docs/starter-kit/ORIGINAL_README.md)).
 * Original kit, 3D models, sprites and sounds: [Kenney](https://kenney.nl), CC0.
+* Extra Kenney packs (all CC0, licence file in each folder under `Assets/_StarterKit/3rdParty/KenneyNL`): Platformer Kit,
+  Prototype Kit, Blaster Kit 2.1, Brick Kit, Factory Kit 3.0, Mini Dungeon, Mini Arena, Mini Arcade, Mini Characters,
+  Cube Pets, UI Pack, Game Icons, Emotes Pack, Board Game Info, Particle Pack, Yellow Paint Pack, and the Digital, Impact,
+  Interface, Music Jingles, RPG and UI audio packs.
+* Outlines: [Linework Lite](https://github.com/alexanderameye/linework-lite) by Alexander Ameye (see its licence in `Packages/dev.ameye.linework-lite`).
 * Design Kit and course integration: © 2026 MorMai, MIT License (see `LICENSE`).

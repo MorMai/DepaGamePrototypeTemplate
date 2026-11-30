@@ -11,7 +11,7 @@ namespace DepaGame.DesignKit.Editor
     ///   Push Box: Box + Rigidbody (only objects physics moves need a Rigidbody).
     /// Existing prefabs are kept, so designer edits survive a rebuild.
     /// </summary>
-    public static class DKPrefabFactory
+    public static partial class DKPrefabFactory
     {
         public static string PathOf(string name)
         {
@@ -23,16 +23,38 @@ namespace DepaGame.DesignKit.Editor
             return AssetDatabase.LoadAssetAtPath<GameObject>(PathOf(name));
         }
 
-        private static GameObject GetOrBuild(string name, Func<GameObject> build)
+        private const string VersionLabel = "DKv";
+
+        /// <summary>
+        /// Loads the prefab, or builds it. Prefabs are kept so designer edits survive a rebuild, EXCEPT when the kit
+        /// raises a prefab's version (e.g. v2 swapped the blockout lever for a Kenney model): then it is rebuilt once,
+        /// in place, so links to it keep working. The version is stored as an asset label ("DKv2").
+        /// </summary>
+        private static GameObject GetOrBuild(string name, Func<GameObject> build, int version = 1)
         {
             GameObject existing = Load(name);
-            if (existing != null) return existing;
+            if (existing != null && VersionOf(existing) >= version) return existing;
             DKAssetFactory.EnsureFolder(DKAssetFactory.PrefabRoot);
             GameObject go = build();
             go.name = name;
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(go, PathOf(name));
             UnityEngine.Object.DestroyImmediate(go);
+            if (prefab != null && version > 1) AssetDatabase.SetLabels(prefab, new[] { VersionLabel + version });
+            if (existing != null) Debug.Log("[Design Kit] Upgraded prefab '" + name + "' to kit version " + version + ".");
             return prefab;
+        }
+
+        private static int VersionOf(GameObject prefab)
+        {
+            string[] labels = AssetDatabase.GetLabels(prefab);
+            int v = 1;
+            for (int i = 0; i < labels.Length; i++)
+            {
+                int n;
+                if (labels[i].StartsWith(VersionLabel) && int.TryParse(labels[i].Substring(VersionLabel.Length), out n) && n > v) v = n;
+            }
+
+            return v;
         }
 
         // ---------------------------------------------------------------- primitives
@@ -115,6 +137,7 @@ namespace DepaGame.DesignKit.Editor
             StartPoint();
             Signpost(k);
             AnswerPlatform(k);
+            BuildKenneyPieces(k);
             Empty("DK Trigger Zone", go => { go.AddComponent<DKTriggerZone>(); });
             Empty("DK Event (When - Do)", go => { go.AddComponent<DKEvent>(); });
             Empty("DK Timer", go => { go.AddComponent<DKTimer>(); });
@@ -227,7 +250,7 @@ namespace DepaGame.DesignKit.Editor
                 screens.transform.SetParent(go.transform, false);
                 screens.AddComponent<DKScreens>().BuildDefaultLayout();
                 return go;
-            });
+            }, 2);
         }
 
         public static GameObject Coin(DKAssetFactory.Kit k)
@@ -266,35 +289,6 @@ namespace DepaGame.DesignKit.Editor
 
                 return go;
             });
-        }
-
-        private static GameObject Pickup(string name, DKItemData item, Material mat, Vector3 scale)
-        {
-            return GetOrBuild(name, () =>
-            {
-                GameObject go = new GameObject(name);
-                GameObject visual = Cube("Model", go.transform, new Vector3(0f, 0.6f, 0f), scale, mat, false);
-                visual.transform.localRotation = Quaternion.Euler(45f, 0f, 45f);
-                SphereCollider s = go.AddComponent<SphereCollider>();
-                s.radius = 0.6f;
-                s.center = new Vector3(0f, 0.6f, 0f);
-                s.isTrigger = true;
-                DKCollectible c = go.AddComponent<DKCollectible>();
-                c.item = item;
-                c.onlyOnce = true;
-                c.visual = visual.transform;
-                return go;
-            });
-        }
-
-        public static GameObject Gem(DKAssetFactory.Kit k)
-        {
-            return Pickup("DK Gem", k.gem, k.gemMat, new Vector3(0.45f, 0.45f, 0.45f));
-        }
-
-        public static GameObject Key(DKAssetFactory.Kit k)
-        {
-            return Pickup("DK Key", k.key, k.interactive, new Vector3(0.25f, 0.7f, 0.25f));
         }
 
         public static GameObject FallingPlatform(DKAssetFactory.Kit k)
@@ -336,49 +330,6 @@ namespace DepaGame.DesignKit.Editor
             });
         }
 
-        public static GameObject BouncePad(DKAssetFactory.Kit k)
-        {
-            return GetOrBuild("DK Bounce Pad", () =>
-            {
-                GameObject go = new GameObject("DK Bounce Pad");
-                BoxCollider box = go.AddComponent<BoxCollider>();
-                box.size = new Vector3(1.6f, 0.4f, 1.6f);
-                box.center = new Vector3(0f, 0.2f, 0f);
-                GameObject visual = new GameObject("Visual");
-                visual.transform.SetParent(go.transform, false);
-                Shape(PrimitiveType.Cylinder, "Base", visual.transform, new Vector3(0f, 0.1f, 0f), new Vector3(1.6f, 0.1f, 1.6f), k.wall, false);
-                Shape(PrimitiveType.Cylinder, "Top", visual.transform, new Vector3(0f, 0.3f, 0f), new Vector3(1.3f, 0.08f, 1.3f), k.gemMat, false);
-                DKBouncePad pad = go.AddComponent<DKBouncePad>();
-                pad.data = k.bounce;
-                pad.visual = visual.transform;
-                return go;
-            });
-        }
-
-        public static GameObject Spikes(DKAssetFactory.Kit k)
-        {
-            return GetOrBuild("DK Spikes", () =>
-            {
-                GameObject go = new GameObject("DK Spikes");
-                Cube("Base", go.transform, new Vector3(0f, 0.1f, 0f), new Vector3(2f, 0.2f, 2f), k.danger);
-                for (int x = 0; x < 3; x++)
-                {
-                    for (int z = 0; z < 3; z++)
-                    {
-                        GameObject spike = Cube("Spike", go.transform, new Vector3(-0.6f + x * 0.6f, 0.4f, -0.6f + z * 0.6f), new Vector3(0.3f, 0.3f, 0.3f), k.danger, false);
-                        spike.transform.localRotation = Quaternion.Euler(45f, 0f, 45f);
-                    }
-                }
-
-                BoxCollider trigger = go.AddComponent<BoxCollider>();
-                trigger.isTrigger = true;
-                trigger.size = new Vector3(2f, 0.8f, 2f);
-                trigger.center = new Vector3(0f, 0.45f, 0f);
-                go.AddComponent<DKHazard>().data = k.spikes;
-                return go;
-            });
-        }
-
         public static GameObject DangerPool(DKAssetFactory.Kit k)
         {
             return GetOrBuild("DK Danger Pool", () =>
@@ -407,77 +358,6 @@ namespace DepaGame.DesignKit.Editor
             });
         }
 
-        public static GameObject Enemy(DKAssetFactory.Kit k)
-        {
-            return GetOrBuild("DK Enemy (Slime)", () =>
-            {
-                GameObject go = new GameObject("DK Enemy (Slime)");
-                GameObject body = Shape(PrimitiveType.Sphere, "Body (swap for your Meshy model)", go.transform, new Vector3(0f, 0.45f, 0f), new Vector3(1f, 0.8f, 1f), k.enemy, false);
-                Shape(PrimitiveType.Sphere, "Eye L", body.transform, new Vector3(-0.2f, 0.15f, 0.42f), new Vector3(0.18f, 0.22f, 0.1f), k.white, false);
-                Shape(PrimitiveType.Sphere, "Eye R", body.transform, new Vector3(0.2f, 0.15f, 0.42f), new Vector3(0.18f, 0.22f, 0.1f), k.white, false);
-                BoxCollider trigger = go.AddComponent<BoxCollider>();
-                trigger.isTrigger = true;
-                trigger.size = new Vector3(1f, 0.9f, 1f);
-                trigger.center = new Vector3(0f, 0.45f, 0f);
-                DKPatrolEnemy e = go.AddComponent<DKPatrolEnemy>();
-                e.data = k.slime;
-                e.patrolDirection = Vector3.right;
-                return go;
-            });
-        }
-
-        public static GameObject PressurePlate(DKAssetFactory.Kit k)
-        {
-            return GetOrBuild("DK Pressure Plate", () =>
-            {
-                GameObject go = new GameObject("DK Pressure Plate");
-                Shape(PrimitiveType.Cylinder, "Base", go.transform, new Vector3(0f, 0.04f, 0f), new Vector3(1.8f, 0.04f, 1.8f), k.wall, false);
-                GameObject top = Shape(PrimitiveType.Cylinder, "Top", go.transform, new Vector3(0f, 0.12f, 0f), new Vector3(1.4f, 0.05f, 1.4f), k.interactive, false);
-                BoxCollider trigger = go.AddComponent<BoxCollider>();
-                trigger.isTrigger = true;
-                trigger.size = new Vector3(1.6f, 0.8f, 1.6f);
-                trigger.center = new Vector3(0f, 0.4f, 0f);
-                DKPressurePlate plate = go.AddComponent<DKPressurePlate>();
-                plate.who = DKWho.PlayerOrRigidbody;
-                plate.plateTop = top.transform;
-                plate.feedback = k.fbPress;
-                return go;
-            });
-        }
-
-        public static GameObject Lever(DKAssetFactory.Kit k)
-        {
-            return GetOrBuild("DK Lever", () =>
-            {
-                GameObject go = new GameObject("DK Lever");
-                Cube("Base", go.transform, new Vector3(0f, 0.2f, 0f), new Vector3(0.8f, 0.4f, 0.5f), k.wall);
-                GameObject pivot = new GameObject("Pivot");
-                pivot.transform.SetParent(go.transform, false);
-                pivot.transform.localPosition = new Vector3(0f, 0.4f, 0f);
-                Cube("Stick", pivot.transform, new Vector3(0f, 0.45f, 0f), new Vector3(0.12f, 0.9f, 0.12f), k.interactive, false);
-                Shape(PrimitiveType.Sphere, "Knob", pivot.transform, new Vector3(0f, 0.95f, 0f), new Vector3(0.25f, 0.25f, 0.25f), k.interactive, false);
-                DKInteractable it = go.AddComponent<DKInteractable>();
-                it.prompt = "Press E to pull the lever";
-                it.lever = pivot.transform;
-                it.feedback = k.fbPress;
-                go.AddComponent<DKSignifier>();
-                return go;
-            });
-        }
-
-        public static GameObject Door(DKAssetFactory.Kit k)
-        {
-            return GetOrBuild("DK Door", () =>
-            {
-                GameObject go = new GameObject("DK Door");
-                Cube("Panel", go.transform, new Vector3(0f, 1.5f, 0f), new Vector3(0.4f, 3f, 3f), k.wall);
-                DKMover m = go.AddComponent<DKMover>();
-                m.data = k.moverDoor;
-                m.points = new System.Collections.Generic.List<Vector3> { Vector3.zero, new Vector3(0f, 3.2f, 0f) };
-                return go;
-            });
-        }
-
         public static GameObject Bridge(DKAssetFactory.Kit k)
         {
             return GetOrBuild("DK Bridge", () =>
@@ -491,38 +371,6 @@ namespace DepaGame.DesignKit.Editor
                 DKShowHide sh = go.AddComponent<DKShowHide>();
                 sh.effect = DKShowHide.Effect.AppearWhenActive;
                 sh.feedback = k.fbUnlock;
-                return go;
-            });
-        }
-
-        public static GameObject PushBox(DKAssetFactory.Kit k)
-        {
-            return GetOrBuild("DK Push Box", () =>
-            {
-                GameObject go = Cube("DK Push Box", null, Vector3.zero, new Vector3(1f, 1f, 1f), k.box);
-                Rigidbody rb = go.AddComponent<Rigidbody>();
-                rb.mass = 2f;
-                rb.interpolation = RigidbodyInterpolation.Interpolate;
-                return go;
-            });
-        }
-
-        public static GameObject Checkpoint(DKAssetFactory.Kit k)
-        {
-            return GetOrBuild("DK Checkpoint", () =>
-            {
-                GameObject go = new GameObject("DK Checkpoint");
-                Cube("Pole", go.transform, new Vector3(0f, 1f, 0f), new Vector3(0.12f, 2f, 0.12f), k.white, false);
-                GameObject flag = Cube("Flag", go.transform, new Vector3(0.35f, 0.7f, 0f), new Vector3(0.6f, 0.4f, 0.05f), k.bridge, false);
-                Shape(PrimitiveType.Cylinder, "Pad", go.transform, new Vector3(0f, 0.03f, 0f), new Vector3(1.6f, 0.03f, 1.6f), k.bridge, false);
-                BoxCollider trigger = go.AddComponent<BoxCollider>();
-                trigger.isTrigger = true;
-                trigger.size = new Vector3(2f, 3f, 2f);
-                trigger.center = new Vector3(0f, 1.5f, 0f);
-                DKCheckpoint cp = go.AddComponent<DKCheckpoint>();
-                cp.flag = flag.transform;
-                cp.onlyOnce = true;
-                cp.feedback = k.fbCheckpoint;
                 return go;
             });
         }

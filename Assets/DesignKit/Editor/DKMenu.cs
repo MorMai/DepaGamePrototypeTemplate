@@ -56,10 +56,26 @@ namespace DepaGame.DesignKit.Editor
         [MenuItem(Base + "Level/Spikes (Hazard)", false, Order)] private static void Spikes() { Add("DK Spikes"); }
         [MenuItem(Base + "Level/Danger Pool (Hazard)", false, Order)] private static void Pool() { Add("DK Danger Pool"); }
         [MenuItem(Base + "Level/Kill Zone", false, Order)] private static void Kill() { Add("DK Kill Zone"); }
-        [MenuItem(Base + "Level/Enemy (Slime)", false, Order)] private static void Enemy() { Add("DK Enemy (Slime)"); }
+        [MenuItem(Base + "Level/Enemy (Patrol)", false, Order)] private static void Enemy() { Add("DK Enemy"); }
         [MenuItem(Base + "Level/Push Box (Rigidbody)", false, Order)] private static void Box() { Add("DK Push Box"); }
         [MenuItem(Base + "Level/Level Beat (sketch label)", false, Order)] private static void Beat() { Add("DK Level Beat"); }
         [MenuItem(Base + "Level/Signpost", false, Order)] private static void Sign() { Add("DK Signpost"); }
+
+        // Traps & Tools (Kenney Platformer Kit)
+        [MenuItem(Base + "Traps & Tools/Spike Trap (timed)", false, Order)] private static void SpikeTrap() { Add("DK Spike Trap (timed)"); }
+        [MenuItem(Base + "Traps & Tools/Saw (moving hazard)", false, Order)] private static void Saw() { Add("DK Saw"); }
+        [MenuItem(Base + "Traps & Tools/Conveyor Belt", false, Order)] private static void Conveyor() { Add("DK Conveyor Belt"); }
+        [MenuItem(Base + "Traps & Tools/Ladder", false, Order)] private static void Ladder() { Add("DK Ladder"); }
+        [MenuItem(Base + "Traps & Tools/Crate (breakable)", false, Order)] private static void Crate() { Add("DK Crate (breakable)"); }
+        [MenuItem(Base + "Traps & Tools/Chest (needs a key)", false, Order)] private static void Chest() { Add("DK Chest"); }
+
+        // Gameplay: blaster, bricks, rope
+        [MenuItem(Base + "Gameplay/Blaster (pick-up)", false, Order)] private static void Blaster() { Add("DK Blaster"); }
+        [MenuItem(Base + "Gameplay/Target", false, Order)] private static void Target() { Add("DK Target"); }
+        [MenuItem(Base + "Gameplay/Brick Pile", false, Order)] private static void BrickPile() { Add("DK Brick Pile"); }
+        [MenuItem(Base + "Gameplay/Build Grid", false, Order)] private static void BuildGrid() { Add("DK Build Grid"); }
+        [MenuItem(Base + "Gameplay/Rope (carry the end)", false, Order)] private static void Rope() { Add("DK Rope"); }
+        [MenuItem(Base + "Gameplay/Rope Socket", false, Order)] private static void RopeSocket() { Add("DK Rope Socket"); }
 
         // Collectibles
         [MenuItem(Base + "Collectibles/Coin", false, Order)] private static void Coin() { Add("DK Coin"); }
@@ -72,7 +88,10 @@ namespace DepaGame.DesignKit.Editor
         [MenuItem(Base + "Puzzle · Sensors/Trigger Zone", false, Order)] private static void Zone() { Add("DK Trigger Zone"); }
         [MenuItem(Base + "Puzzle · Sensors/Timer", false, Order)] private static void Timer() { Add("DK Timer"); }
 
+        [MenuItem(Base + "Puzzle · Sensors/Floor Button", false, Order)] private static void FloorButton() { Add("DK Floor Button"); }
+
         // Puzzle kit: reactors
+        [MenuItem(Base + "Puzzle · Reactors/Sliding Door", false, Order)] private static void SlidingDoor() { Add("DK Sliding Door"); }
         [MenuItem(Base + "Puzzle · Reactors/Door (Mover)", false, Order)] private static void Door() { Add("DK Door"); }
         [MenuItem(Base + "Puzzle · Reactors/Bridge (Show-Hide)", false, Order)] private static void Bridge() { Add("DK Bridge"); }
         [MenuItem(Base + "Puzzle · Reactors/Event (When - Do, logic gate)", false, Order)] private static void Event() { Add("DK Event (When - Do)"); }
@@ -84,6 +103,8 @@ namespace DepaGame.DesignKit.Editor
         // Learning (L5)
         [MenuItem(Base + "Learning/Challenge", false, Order)] private static void Challenge() { Add("DK Challenge"); }
         [MenuItem(Base + "Learning/Answer Platform", false, Order)] private static void Answer() { Add("DK Answer Platform"); }
+        [MenuItem(Base + "Learning/Number Block (carry to a slot)", false, Order)] private static void NumberBlock() { Add("DK Number Block (answer)"); }
+        [MenuItem(Base + "Learning/Answer Slot", false, Order)] private static void AnswerSlot() { Add("DK Answer Slot"); }
         [MenuItem(Base + "Learning/Learning Tracker", false, Order)] private static void Tracker() { Add("DK Learning Tracker"); }
 
         [MenuItem("Design Kit/Open Guide (docs)", false, 200)]

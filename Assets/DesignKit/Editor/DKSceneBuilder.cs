@@ -9,10 +9,11 @@ namespace DepaGame.DesignKit.Editor
     /// <summary>
     /// Design Kit ▸ Build Everything: creates data assets, prefabs, animators and the learner scenes:
     ///   00_Title          example Title → Main Menu → Settings screens (a component, L2.4)
-    ///   00_StartHere      start room: one door per gallery room, the Sandbox, and how to start My Game
-    ///   G1–G6             the Component Gallery (DKSceneBuilder.Gallery.cs): one station per component,
+    ///   00_StartHere      start room: one see-through door per room, credits, and how to start My Game
+    ///   G1–G8             the Component Gallery (DKSceneBuilder.Gallery.cs, .Gallery2.cs): one station per component,
     ///                     each with a sign saying what it does, where to add it and which data asset tunes it
-    ///   99_Sandbox        empty level to practise in
+    ///   99_BuildYourGame  the assignment as a walk-through (plan → level → puzzle → data → playtest → build &amp; hand in)
+    ///                     plus an empty practice pad (DKSceneBuilder.BuildYourGame.cs)
     /// The prototype is a kit, not a finished game: it shows the components; learners build their own game
     /// in Assets/MyGame. The path runs along +X (the camera looks that way). Every level is grouped under
     /// "--- SETUP ---", "--- LEVEL ---" and "--- GUIDE ---" (L3.1: group objects under empty parents).
@@ -22,7 +23,16 @@ namespace DepaGame.DesignKit.Editor
         public static readonly string[] SceneOrder =
         {
             "00_Title", "00_StartHere", "G1_LevelPieces", "G2_HazardsItems", "G3_PuzzleKit", "G4_FeedbackUI", "G5_Animation", "G6_Learning",
-            "99_Sandbox"
+            "G7_TrapsTools", "G8_BlastBuild", BuildYourGameScene
+        };
+
+        /// <summary>Scenes and assets from older kit versions that Build Everything removes.</summary>
+        private static readonly string[] LegacyAssets =
+        {
+            "Assets/Scenes/99_Sandbox.unity",
+            "Assets/DesignKit/Data/Levels/Level_Sandbox.asset",
+            "Assets/DesignKit/Prefabs/DK Enemy (Slime).prefab",
+            "Assets/DesignKit/Data/Enemies/Enemy_Slime.asset",
         };
 
         private class Ctx
@@ -43,6 +53,7 @@ namespace DepaGame.DesignKit.Editor
             try
             {
                 EditorUtility.DisplayProgressBar("Design Kit", "Creating data assets…", 0.05f);
+                RemoveLegacyAssets();
                 DKAssetFactory.Get();
                 EditorUtility.DisplayProgressBar("Design Kit", "Building animators…", 0.15f);
                 DKAnimatorFactory.PlayerController();
@@ -50,11 +61,16 @@ namespace DepaGame.DesignKit.Editor
                 EditorUtility.DisplayProgressBar("Design Kit", "Building prefabs…", 0.25f);
                 DKPrefabFactory.BuildAll();
 
+                // The start room is built last: its doors show look-only copies of the finished rooms.
                 for (int i = 0; i < SceneOrder.Length; i++)
                 {
-                    EditorUtility.DisplayProgressBar("Design Kit", "Building scene " + SceneOrder[i] + "…", 0.3f + 0.65f * i / SceneOrder.Length);
+                    if (SceneOrder[i] == HubScene) continue;
+                    EditorUtility.DisplayProgressBar("Design Kit", "Building scene " + SceneOrder[i] + "…", 0.3f + 0.6f * i / SceneOrder.Length);
                     BuildScene(SceneOrder[i]);
                 }
+
+                EditorUtility.DisplayProgressBar("Design Kit", "Building the start room and its see-through doors…", 0.93f);
+                BuildScene(HubScene);
 
                 SetBuildScenes();
             }
@@ -86,9 +102,23 @@ namespace DepaGame.DesignKit.Editor
             BuildScene(name);
         }
 
+        private const string HubScene = "00_StartHere";
+
         public static string ScenePath(string name)
         {
             return DKAssetFactory.SceneRoot + "/" + name + ".unity";
+        }
+
+        private static void RemoveLegacyAssets()
+        {
+            for (int i = 0; i < LegacyAssets.Length; i++)
+            {
+                if (!string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(LegacyAssets[i])) && System.IO.File.Exists(LegacyAssets[i]))
+                {
+                    AssetDatabase.DeleteAsset(LegacyAssets[i]);
+                    Debug.Log("[Design Kit] Removed old kit asset " + LegacyAssets[i]);
+                }
+            }
         }
 
         private static void SetBuildScenes()
@@ -104,6 +134,7 @@ namespace DepaGame.DesignKit.Editor
             for (int i = 0; old != null && i < old.Length; i++)
             {
                 if (old[i] == null || string.IsNullOrEmpty(old[i].path) || !System.IO.File.Exists(old[i].path)) continue;
+                if (System.Array.IndexOf(LegacyAssets, old[i].path) >= 0) continue;
                 bool isKit = false;
                 for (int j = 0; j < SceneOrder.Length; j++) isKit |= old[i].path == ScenePath(SceneOrder[j]);
                 if (!isKit) scenes.Add(old[i]);
@@ -279,7 +310,9 @@ namespace DepaGame.DesignKit.Editor
                 case "G4_FeedbackUI": G4(); break;
                 case "G5_Animation": G5(); break;
                 case "G6_Learning": G6(); break;
-                case "99_Sandbox": Sandbox(); break;
+                case "G7_TrapsTools": G7(); break;
+                case "G8_BlastBuild": G8(); break;
+                case BuildYourGameScene: BuildYourGame(); break;
             }
 
             EditorSceneManager.SaveScene(scene, ScenePath(name));
@@ -508,14 +541,15 @@ namespace DepaGame.DesignKit.Editor
         {
             Ctx c = Level("00_StartHere", DKAssetFactory.Get().levelHub, new Vector3(-9f, 0f, 0f));
             Transform ground = Group("Ground (blockout)", c.level);
-            Block(ground, "Start Room Floor", new Vector3(6f, 0f, 0f), new Vector3(34f, 1f, 32f), c.k.ground);
+            Block(ground, "Start Room Floor", new Vector3(6f, 0f, 0f), new Vector3(34f, 1f, 40f), c.k.ground);
             Block(ground, "Path to the doors", new Vector3(4.5f, 0.01f, 0f), new Vector3(25f, 1f, 3f), c.k.path);
 
             Sign(c, new Vector3(-4f, 1f, 3.5f), "Game Designer Course · Design Kit", "A kit, not a game",
                 "Each door opens a gallery room. Every station shows ONE component:\nwhat it does · where to add it · which data asset tunes it.\n" +
                 "Your assignment: build YOUR own game with these pieces.");
             Sign(c, new Vector3(-4f, 1f, -3.5f), "Controls", "Move · Jump · Use",
-                "WASD / left stick: move\nSpace / A: jump (twice for double jump)\nE / X: use levers\nEsc / Start: pause\nTab / Select: teacher view\nMouse / right stick: camera");
+                "WASD / left stick: move\nSpace / A: jump (twice for double jump)\nE / X: use levers, pick up / put down\nLeft mouse / F / RT: fire (blaster)\n" +
+                "Esc / Start: pause\nTab / Select: teacher view\nMouse / right stick: camera");
 
             // The whole kit in one picture: Sensor → Switch → Reactor.
             Transform demo = Group("Demo · Sensor → Switch → Reactor", c.level);
@@ -530,20 +564,22 @@ namespace DepaGame.DesignKit.Editor
                 "Stand on the plate (SENSOR). It turns the Switch asset 'Hub_DemoPlate' ON. The door (REACTOR) slides up while it is ON.\n" +
                 "Turn on Design Kit > Show Wiring Lines to see the link.");
 
-            // One door per gallery room, plus the Sandbox.
-            string[] scenes = { "G1_LevelPieces", "G2_HazardsItems", "G3_PuzzleKit", "G4_FeedbackUI", "G5_Animation", "G6_Learning", "99_Sandbox" };
-            string[] titles = { "Level Pieces", "Hazards & Items", "Puzzle Kit", "Feedback & UI", "Animation & Art", "Learning Tools", "Sandbox" };
+            // One door per gallery room, plus Room 9 · Build Your Game (the assignment). Each doorway shows a look-only copy of its room (stencil portal).
+            string[] scenes = { "G1_LevelPieces", "G2_HazardsItems", "G3_PuzzleKit", "G4_FeedbackUI", "G5_Animation", "G6_Learning", "G7_TrapsTools", "G8_BlastBuild", BuildYourGameScene };
+            string[] titles = { "Level Pieces", "Hazards & Items", "Puzzle Kit", "Feedback & UI", "Animation & Art", "Learning Tools", "Traps & Tools", "Blaster & Bricks", "Build Your Game" };
             string[] bodies =
             {
                 "Player, checkpoints, platforms, bounce pad, push box, goal", "Spikes, pools, enemy, coins, gems, keys",
-                "Plates, levers, zones, timers, logic gates, counters", "Feedback Data, signifiers, HUD, screens",
-                "Animator Bridge, Animator Reactor, model scale", "Challenges, answers, tracker, badges", "An empty level to practise in"
+                "Plates, levers, zones, timers, logic gates, counters, rope", "Feedback Data, signifiers, HUD, screens",
+                "Animator Bridge, Animator Reactor, model scale", "Challenges, puzzle answers, tracker, badges",
+                "Timed spikes, saw, conveyor, ladder, crates, chest", "Blaster, targets, bricks, floor button, sliding door",
+                "Your assignment step by step: plan, build, playtest, build & hand in. Practice pad at the end"
             };
-            string[] lessons = { "L1 · L3", "L1 · L2", "L3", "L2", "L4", "L5", "all" };
-            Transform doors = Group("Gallery Doors", c.level);
+            string[] lessons = { "L1 · L3", "L1 · L2", "L3", "L2", "L4", "L5", "L1 · L3", "L1 · L3", "all" };
+            Transform doors = Group("Gallery Doors (see-through)", c.level);
             for (int i = 0; i < scenes.Length; i++)
             {
-                float z = 12f - i * 4f;
+                float z = 16f - i * 4f;
                 Transform portal = Group("Door · " + titles[i], doors);
                 portal.position = new Vector3(18f, 0f, z);
                 Block(portal, "Post L", new Vector3(18f, 3f, z + 1.4f), new Vector3(0.5f, 3f, 0.4f), c.k.path);
@@ -558,40 +594,26 @@ namespace DepaGame.DesignKit.Editor
                 box.center = new Vector3(0f, 1.5f, 0f);
                 DKTriggerZone tz = zone.GetComponent<DKTriggerZone>();
                 tz.onActivate.actions.Add(new DKAction { type = DKActionType.LoadScene, text = scenes[i] });
-                Sign(c, new Vector3(16.6f, 4.6f, z), i < 6 ? "Room " + (i + 1) + " · " + lessons[i] : "Practice", titles[i], bodies[i], 3.2f);
+                Sign(c, new Vector3(16.6f, 4.6f, z), i < 8 ? "Room " + (i + 1) + " · " + lessons[i] : "Room 9 · Assignment", titles[i], bodies[i], 3.2f);
+                PortalDoorway(c, portal, scenes[i], new Vector3(18f, 0f, z), i + 1);
             }
 
             // Course outcome: the learner's job is their own game.
-            Sign(c, new Vector3(12.5f, 1f, -15f), "Your assignment", "Build YOUR game with this kit",
-                "Design Kit > New Level for My Game… creates your first level, your own title screen and a blank Game Concept " +
-                "in Assets/MyGame.\nSteps: docs/BUILD_YOUR_GAME.md", 5.5f);
+            Sign(c, new Vector3(12.5f, 1f, -18f), "Your assignment", "Build YOUR game with this kit",
+                "Door 9 (Build Your Game) walks you through it, from the one-page concept to the .zip you hand in.\n" +
+                "Start: Design Kit > New Level for My Game…  Guide: docs/BUILD_YOUR_GAME.md", 5.5f);
+
+            // Credits: the kit stands on Kenney's free (CC0) packs.
+            Sign(c, new Vector3(-4f, 1f, -10.5f), "Credits", "Assets by Kenney · kenney.nl",
+                "Models, UI, icons, sounds and music: Kenney (CC0). Thank you, Kenney!\n" +
+                "Starter Kit 3D Platformer port: Frédéric Batardy · Outlines: Linework Lite by Alexander Ameye.\n" +
+                "Full list: Title > Credits, and CREDITS.md", 5f);
 
             DKGameConcept concept = c.k.concept;
-            Sign(c, new Vector3(6f, 1f, -11f), "Example One-Page Concept (L1.1)", concept.title,
+            Sign(c, new Vector3(6f, 1f, -14f), "Example One-Page Concept (L1.1)", concept.title,
                 concept.genre + " · for " + concept.targetPlayer + "\nGoal: " + concept.goal + "\nCore loop: " + concept.CoreLoopText +
                 "\nThis is an example. Write your own in Assets/MyGame.", 5.5f);
             Clouds(c, 30f);
-        }
-
-        // ---------------------------------------------------------------- 99 Sandbox
-
-        private static void Sandbox()
-        {
-            DKAssetFactory.Kit k = DKAssetFactory.Get();
-            Ctx c = Level("99_Sandbox", k.levelSandbox, new Vector3(-6f, 0f, 0f));
-            Transform ground = Group("Platforms (your level goes here)", c.level);
-            Block(ground, "Start area", new Vector3(-1f, 0f, 0f), new Vector3(14f, 1f, 8f), k.ground);
-            Block(ground, "Goal area", new Vector3(34f, 0f, 0f), new Vector3(8f, 1f, 8f), k.ground);
-            Goal(c, new Vector3(36f, 0f, 0f));
-            Sign(c, new Vector3(0f, 1f, 4.6f), "Your turn · practice", "Build the level from your sketch",
-                "1. Mark Start and Goal (done).\n2. Add 3 challenges and 1 checkpoint: GameObject > Design Kit.\n" +
-                "3. Place rewards. 4. Pick the mood colour and 2 key sounds (Feedback Data).\n" +
-                "Ready for your own game? Design Kit > New Level for My Game…", 5.5f);
-            Sign(c, new Vector3(0f, 1f, -4.6f), "Puzzle kit", "Sensor → Switch → Reactor",
-                "Create a Switch: Project > Create > Design Kit > Switch.\nA sensor turns it ON. A reactor watches it. " +
-                "Design Kit > Show Wiring Lines shows the links.", 5f);
-            Beat(c, new Vector3(-2f, 0f, -2.5f), DKBeat.Start, 1, "Start", DKJourneyStage.Start);
-            Beat(c, new Vector3(36f, 0f, -2.5f), DKBeat.Goal, 9, "Goal", DKJourneyStage.Finish);
         }
     }
 }

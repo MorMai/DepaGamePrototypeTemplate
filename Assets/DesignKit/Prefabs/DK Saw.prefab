@@ -1,0 +1,190 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4410853668762568337
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1231336526600171854}
+  - component: {fileID: 272633573184290540}
+  - component: {fileID: 8574260477267384041}
+  - component: {fileID: 2311186966606128}
+  m_Layer: 0
+  m_Name: DK Saw
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1231336526600171854
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4410853668762568337}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8062324543535769609}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &272633573184290540
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4410853668762568337}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.5, y: 1.5, z: 0.5}
+  m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &8574260477267384041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4410853668762568337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dca634203bd49038821e53ebd9a9cd8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKHazard
+  data: {fileID: 11400000, guid: b00c65235a94f624a90b1b5fe163df85, type: 2}
+  activeWhen:
+    match: 0
+    conditions: []
+--- !u!114 &2311186966606128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4410853668762568337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37fdb7329c284ae9a867bbf5297051dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKMover
+  when:
+    match: 0
+    conditions: []
+  mode: 0
+  data: {fileID: 11400000, guid: ea5b2095e9084334ebcc3c7798973369, type: 2}
+  points:
+  - {x: 0, y: 0, z: 0}
+  - {x: 4, y: 0, z: 0}
+--- !u!1001 &2918786212047066634
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1231336526600171854}
+    m_Modifications:
+    - target: {fileID: -5425027083192580980, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_Name
+      value: "Model \xB7 saw"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -5425027083192580980, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1396735835958932048}
+  m_SourcePrefab: {fileID: -10913207490638211, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+--- !u!1 &2033359856063304326 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5425027083192580980, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+  m_PrefabInstance: {fileID: 2918786212047066634}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1396735835958932048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2033359856063304326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc6997cb4b4c44b44bee9ed025548bd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKSpin
+  axis: {x: 0, y: 0, z: 1}
+  degreesPerSecond: 540
+--- !u!4 &8062324543535769609 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5143882548421819907, guid: 9a4777bc5dd946a59971ed2e3af09356, type: 3}
+  m_PrefabInstance: {fileID: 2918786212047066634}
+  m_PrefabAsset: {fileID: 0}

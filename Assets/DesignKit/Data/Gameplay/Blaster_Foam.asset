@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19f54cec28e2900439beafee68d1accf, type: 3}
+  m_Name: Blaster_Foam
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKBlasterData
+  shotsPerSecond: 4
+  dartSpeed: 24
+  range: 22
+  aimAssistAngle: 20
+  ammo: 0
+  defeatsEnemies: 1
+  dartPrefab: {fileID: 3689920958735955020, guid: 732c48e0eece19a45a7affe9c82fd092, type: 3}
+  fireFeedback: {fileID: 11400000, guid: d78148e5b9b780548844ee958faf5991, type: 2}
+  hitFeedback: {fileID: 11400000, guid: 2ac36ef3d4226674aa7061b4b664c7c4, type: 2}
+  pickupFeedback: {fileID: 11400000, guid: 1a8ed61fac26dd24b8b06e67f48b9cef, type: 2}

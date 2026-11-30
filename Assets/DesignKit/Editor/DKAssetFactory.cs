@@ -24,6 +24,8 @@ namespace DepaGame.DesignKit.Editor
         public const string KitPrefabs = KitRoot + "/Prefabs/";
         public const string KitParticles = KitRoot + "/Art/Particles/";
         public const string KitSkybox = KitRoot + "/Art/Materials/Skybox.mat";
+        /// <summary>Kenney asset packs (models, audio, UI, particles), one folder per pack.</summary>
+        public const string Kenney = KitRoot + "/3rdParty/KenneyNL/";
 
         // ---------------------------------------------------------------- generic helpers
 
@@ -51,6 +53,10 @@ namespace DepaGame.DesignKit.Editor
         public static string DefaultFolderFor(Type type)
         {
             if (typeof(DKSwitch).IsAssignableFrom(type) || typeof(DKVariable).IsAssignableFrom(type)) return DataRoot + "/Switches & Variables";
+            if (type == typeof(DKRopeData)) return DataRoot + "/Puzzle";
+            if (type == typeof(DKTrapTimingData)) return DataRoot + "/Hazards";
+            if (type == typeof(DKConveyorData)) return DataRoot + "/Platforms";
+            if (type == typeof(DKBlasterData)) return DataRoot + "/Gameplay";
             if (type == typeof(DKFeedbackData)) return DataRoot + "/Feedback";
             if (type == typeof(DKPlayerData)) return DataRoot + "/Player";
             if (type == typeof(DKItemData)) return DataRoot + "/Items";
@@ -82,6 +88,33 @@ namespace DepaGame.DesignKit.Editor
         public static AudioClip Sound(string file)
         {
             return AssetDatabase.LoadAssetAtPath<AudioClip>(KitSounds + file);
+        }
+
+        /// <summary>A clip from one of the Kenney audio packs, e.g. KSound("Audio-rpg-audio/doorOpen_1").</summary>
+        public static AudioClip KSound(string pathInKenney)
+        {
+            AudioClip clip = AssetDatabase.LoadAssetAtPath<AudioClip>(Kenney + pathInKenney + ".ogg");
+            if (clip == null) Debug.LogWarning("[Design Kit] Sound not found: " + pathInKenney);
+            return clip;
+        }
+
+        /// <summary>Several clips that differ only by number, e.g. KSounds("Audio-impact-sounds/impactPunch_medium_00", 0, 3).</summary>
+        public static AudioClip[] KSounds(string prefix, int from, int to)
+        {
+            System.Collections.Generic.List<AudioClip> list = new System.Collections.Generic.List<AudioClip>();
+            for (int i = from; i <= to; i++)
+            {
+                AudioClip c = AssetDatabase.LoadAssetAtPath<AudioClip>(Kenney + prefix + i + ".ogg");
+                if (c != null) list.Add(c);
+            }
+
+            return list.ToArray();
+        }
+
+        /// <summary>A Kenney model (glb), e.g. KModel("Platformer-Kit", "lever").</summary>
+        public static GameObject KModel(string pack, string model)
+        {
+            return AssetDatabase.LoadAssetAtPath<GameObject>(Kenney + pack + "/Models/" + model + ".glb");
         }
 
         public static GameObject Particles(string prefabName)
@@ -126,6 +159,26 @@ namespace DepaGame.DesignKit.Editor
             return m;
         }
 
+        /// <summary>A material asset that uses one of the kit's own shaders (Assets/DesignKit/Shaders).</summary>
+        public static Material ShaderMat(string name, string shaderName)
+        {
+            string path = MaterialRoot + "/" + name + ".mat";
+            Material m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m != null) return m;
+            Shader shader = Shader.Find(shaderName);
+            if (shader == null)
+            {
+                Debug.LogWarning("[Design Kit] Shader not found: " + shaderName);
+                return null;
+            }
+
+            EnsureFolder(MaterialRoot);
+            m = new Material(shader);
+            m.name = name;
+            AssetDatabase.CreateAsset(m, path);
+            return m;
+        }
+
         // ---------------------------------------------------------------- the sample asset set
 
         /// <summary>All sample assets, created on first use.</summary>
@@ -138,22 +191,36 @@ namespace DepaGame.DesignKit.Editor
             public DKFeedbackData fbCoin, fbDamage, fbCheckpoint, fbJump, fbLand, fbGoal, fbUnlock, fbBounce, fbPlatformShake,
                 fbEnemyDefeat, fbCorrect, fbWrong, fbKey, fbPress;
 
+            // Feedback added with the Kenney packs (one sound per kind of object)
+            public DKFeedbackData fbGem, fbLever, fbChest, fbCrateBreak, fbFire, fbDartHit, fbTargetBreak, fbBrickPlace, fbPickUp, fbPutDown,
+                fbRopePlug, fbTrapUp, fbTrapWarn, fbBlasterPickup;
+
+            // Materials and data for the gameplay pieces
+            public Material rope, portalMask, portalRipple;
+            public DKRopeData ropeData;
+            public DKTrapTimingData trapTiming;
+            public DKConveyorData conveyor;
+            public DKBlasterData blaster;
+            public DKHazardData saw;
+            public DKUISkin uiSkin;
+
             // Data (L3.4)
             public DKGameFeelData feel;
             public DKPlayerData player;
             public DKItemData coin, gem, key;
-            public DKEnemyData slime;
+            public DKEnemyData orc;
             public DKHazardData spikes, dangerPool, water;
             public DKMoverData moverPlatform, moverDoor, moverElevator, moverLoop;
             public DKFallingPlatformData falling;
             public DKBouncePadData bounce, bounceHigh;
-            public DKLevelData levelHub, levelSandbox;
-            public DKLevelData[] gallery = new DKLevelData[6];
+            public DKLevelData levelHub, levelBuild;
+            public DKLevelData[] gallery = new DKLevelData[8];
 
             // Learning (L5)
             public DKLearningObjective objSum10, objHalf;
             public DKBadge badgeFirstTry, badgeSpeedy, badgeLearner;
-            public DKChallengeData challengeSum10, challengeHalf;
+            public DKChallengeData challengeSum10, challengeHalf, challengeLever, challengeBlock, challengeRope;
+            public DKLearningObjective objTimes, objMissing, objEven;
             public DKVariable correctAnswers, wrongAnswers, points;
 
             // Concept & specs
@@ -182,6 +249,8 @@ namespace DepaGame.DesignKit.Editor
             k.white = Mat("Blockout_White", Color.white);
             k.goal = Mat("Blockout_Goal", DKPalette.Yellow);
 
+            FixMeshParticleMaterial();
+            DKOutlineSetup.Ensure();
             string fb = DataRoot + "/Feedback/";
             GameObject coinFx = Particles("CoinParticles");
             GameObject dustFx = Particles("DustParticles");
@@ -217,6 +286,38 @@ namespace DepaGame.DesignKit.Editor
             k.fbPress = GetOrCreate<DKFeedbackData>(fb + "Feedback_Press.asset", f => Fb(f, "Plate / lever pressed", DKFeedbackKind.Neutral, "That clicked: something happened.",
                 null, "", sLand, 1.5f, 1.6f, 0.1f, 0.4f, 0f, false, 0f));
 
+            // One sound per kind of object (Kenney audio packs). New in kit v2.
+            k.fbGem = GetOrCreate<DKFeedbackData>(fb + "Feedback_Gem.asset", f => Fb(f, "Gem collected", DKFeedbackKind.Positive, "Gems are special: they count toward something.",
+                coinFx, "+{value}", KSound("Audio-interface-sounds/glass_003"), 1f, 1.1f, 0.1f, 0.15f, 0f, false, 0f));
+            k.fbLever = GetOrCreate<DKFeedbackData>(fb + "Feedback_Lever.asset", f => Fb(f, "Lever pulled", DKFeedbackKind.Neutral, "The lever moved: something changed.",
+                null, "", KSound("Audio-interface-sounds/switch_002"), 0.9f, 1f, 0.1f, 0.3f, 0f, false, 0f));
+            k.fbChest = GetOrCreate<DKFeedbackData>(fb + "Feedback_ChestOpen.asset", f => Fb(f, "Chest opened", DKFeedbackKind.Positive, "My key opened something good.",
+                coinFx, "", KSound("Audio-rpg-audio/creak3"), 0.95f, 1.05f, 0.2f, 0.2f, 0.1f, false, 0f));
+            k.fbCrateBreak = GetOrCreate<DKFeedbackData>(fb + "Feedback_CrateBreak.asset", f => Fb(f, "Crate broken", DKFeedbackKind.Positive, "Crates break: look inside.",
+                brickFx, "", sBreak, 0.95f, 1.1f, 0.3f, 0.2f, 0.2f, false, 0.03f));
+            k.fbFire = GetOrCreate<DKFeedbackData>(fb + "Feedback_BlasterFire.asset", f => Fb(f, "Blaster fired", DKFeedbackKind.Neutral, "I shot a dart.",
+                null, "", KSound("Audio-digital-audio/pepSound2"), 0.95f, 1.1f, 0f, 0.15f, 0f, false, 0f));
+            k.fbDartHit = GetOrCreate<DKFeedbackData>(fb + "Feedback_DartHit.asset", f => Fb(f, "Dart hit", DKFeedbackKind.Neutral, "My dart hit something.",
+                null, "", KSound("Audio-impact-sounds/impactSoft_medium_000"), 1.1f, 1.3f, 0f, 0f, 0f, false, 0f));
+            k.fbTargetBreak = GetOrCreate<DKFeedbackData>(fb + "Feedback_TargetHit.asset", f => Fb(f, "Target hit", DKFeedbackKind.Positive, "Good shot!",
+                coinFx, "HIT!", KSound("Audio-impact-sounds/impactPlank_medium_001"), 1f, 1.15f, 0.2f, 0.2f, 0.1f, false, 0.02f));
+            k.fbBrickPlace = GetOrCreate<DKFeedbackData>(fb + "Feedback_BrickPlace.asset", f => Fb(f, "Brick placed", DKFeedbackKind.Positive, "The brick snapped in.",
+                dustFx, "", KSound("Audio-impact-sounds/impactGeneric_light_000"), 0.95f, 1.1f, 0.1f, 0.2f, 0f, false, 0f));
+            k.fbPickUp = GetOrCreate<DKFeedbackData>(fb + "Feedback_PickUp.asset", f => Fb(f, "Picked up", DKFeedbackKind.Neutral, "I am carrying it.",
+                null, "", KSound("Audio-rpg-audio/cloth1"), 0.95f, 1.05f, 0f, 0f, 0f, false, 0f));
+            k.fbPutDown = GetOrCreate<DKFeedbackData>(fb + "Feedback_PutDown.asset", f => Fb(f, "Put down", DKFeedbackKind.Neutral, "I put it down.",
+                dustFx, "", KSound("Audio-impact-sounds/impactSoft_medium_001"), 0.95f, 1.05f, 0f, 0f, 0f, false, 0f));
+            k.fbRopePlug = GetOrCreate<DKFeedbackData>(fb + "Feedback_RopePlug.asset", f => Fb(f, "Rope plugged in", DKFeedbackKind.Positive, "The rope is connected.",
+                coinFx, "", KSound("Audio-rpg-audio/metalLatch"), 0.95f, 1.05f, 0.2f, 0.3f, 0.05f, false, 0f));
+            k.fbTrapUp = GetOrCreate<DKFeedbackData>(fb + "Feedback_TrapUp.asset", f => Fb(f, "Spikes up", DKFeedbackKind.Negative, "The spikes are out: wait.",
+                null, "", KSound("Audio-impact-sounds/impactMetal_light_000"), 0.95f, 1.05f, 0f, 0f, 0f, false, 0f));
+            k.fbTrapWarn = GetOrCreate<DKFeedbackData>(fb + "Feedback_TrapWarn.asset", f => Fb(f, "Spikes about to rise", DKFeedbackKind.Negative, "Warning: get off now.",
+                null, "", KSound("Audio-interface-sounds/tick_002"), 0.95f, 1.05f, 0f, 0f, 0f, false, 0f));
+            k.fbBlasterPickup = GetOrCreate<DKFeedbackData>(fb + "Feedback_BlasterPickup.asset", f => Fb(f, "Blaster picked up", DKFeedbackKind.Positive, "I can shoot now.",
+                coinFx, "BLASTER!", KSound("Audio-digital-audio/powerUp1"), 1f, 1f, 0.2f, 0.2f, 0f, true, 0f));
+            UpgradeFeedbackSounds(k, sCoin, sLand, sBreak, sFall, sJump);
+
+            k.uiSkin = BuildUISkin();
             k.feel = GetOrCreate<DKGameFeelData>(DataRoot + "/Resources/" + DKGameFeelData.ResourceName + ".asset", null);
 
             k.player = GetOrCreate<DKPlayerData>(DataRoot + "/Player/PlayerData_Default.asset", p =>
@@ -241,7 +342,6 @@ namespace DepaGame.DesignKit.Editor
             k.gem = GetOrCreate<DKItemData>(DataRoot + "/Items/Item_Gem.asset", i => { i.displayName = "Gem"; i.value = 1; i.pickupFeedback = k.fbCoin; i.spinSpeed = 90f; i.bobHeight = 0.25f; });
             k.key = GetOrCreate<DKItemData>(DataRoot + "/Items/Item_Key.asset", i => { i.displayName = "Key"; i.value = 1; i.pickupFeedback = k.fbKey; i.spinSpeed = 120f; });
 
-            k.slime = GetOrCreate<DKEnemyData>(DataRoot + "/Enemies/Enemy_Slime.asset", e => { e.displayName = "Slime"; e.defeatFeedback = k.fbEnemyDefeat; });
 
             k.spikes = GetOrCreate<DKHazardData>(DataRoot + "/Hazards/Hazard_Spikes.asset", h => { h.displayName = "Spikes"; h.effect = DKHazardEffect.Damage; h.feedback = k.fbDamage; });
             k.dangerPool = GetOrCreate<DKHazardData>(DataRoot + "/Hazards/Hazard_DangerPool.asset", h => { h.displayName = "Danger pool"; h.effect = DKHazardEffect.DamageAndRespawn; h.feedback = k.fbDamage; });
@@ -255,6 +355,27 @@ namespace DepaGame.DesignKit.Editor
             k.bounce = GetOrCreate<DKBouncePadData>(DataRoot + "/Platforms/BouncePad_Default.asset", b => { b.bounceHeight = 6f; b.feedback = k.fbBounce; });
             k.bounceHigh = GetOrCreate<DKBouncePadData>(DataRoot + "/Platforms/BouncePad_High.asset", b => { b.bounceHeight = 10f; b.feedback = k.fbBounce; });
 
+            if (k.moverDoor.moveSound == sFall)
+            {
+                k.moverDoor.moveSound = KSound("Audio-rpg-audio/doorOpen_2");
+                EditorUtility.SetDirty(k.moverDoor);
+            }
+
+            k.blaster = GetOrCreate<DKBlasterData>(DataRoot + "/Gameplay/Blaster_Foam.asset", b =>
+            {
+                b.fireFeedback = k.fbFire;
+                b.hitFeedback = k.fbDartHit;
+                b.pickupFeedback = k.fbBlasterPickup;
+            });
+            k.ropeData = GetOrCreate<DKRopeData>(DataRoot + "/Puzzle/Rope_Default.asset", r => { r.length = 9f; });
+            k.trapTiming = GetOrCreate<DKTrapTimingData>(DataRoot + "/Hazards/TrapTiming_Default.asset", t => { t.upFeedback = k.fbTrapUp; t.warnFeedback = k.fbTrapWarn; });
+            k.conveyor = GetOrCreate<DKConveyorData>(DataRoot + "/Platforms/Conveyor_Default.asset", c => { c.speed = 2.5f; });
+            k.saw = GetOrCreate<DKHazardData>(DataRoot + "/Hazards/Hazard_Saw.asset", h => { h.displayName = "Saw"; h.effect = DKHazardEffect.Damage; h.feedback = k.fbDamage; });
+            k.orc = GetOrCreate<DKEnemyData>(DataRoot + "/Enemies/Enemy_Orc.asset", e => { e.displayName = "Orc"; e.defeatFeedback = k.fbEnemyDefeat; });
+            k.rope = Mat("Rope (brown)", new Color(0.62f, 0.42f, 0.25f));
+            k.portalMask = ShaderMat("Portal_Mask (invisible, stencil)", "Design Kit/Portal Mask");
+            k.portalRipple = ShaderMat("Portal_Ripple (doorway rings)", "Design Kit/Portal Ripple");
+
             string lv = DataRoot + "/Levels/";
             k.levelHub = GetOrCreate<DKLevelData>(lv + "Level_Hub.asset", l => { l.levelName = "Start Here"; l.objective = "Walk into a door to open a gallery room"; l.fallCostsHealth = false; });
             k.gallery[0] = GetOrCreate<DKLevelData>(lv + "Level_G1_LevelPieces.asset", l => { l.levelName = "Gallery 1 · Level Pieces"; l.objective = "Try each station, then touch the flag"; l.fallCostsHealth = false; });
@@ -263,7 +384,9 @@ namespace DepaGame.DesignKit.Editor
             k.gallery[3] = GetOrCreate<DKLevelData>(lv + "Level_G4_FeedbackUI.asset", l => { l.levelName = "Gallery 4 · Feedback & UI"; l.objective = "Watch the HUD: coins, time and this objective come from Level Data"; l.coinTarget = 6; l.timeLimit = 300f; });
             k.gallery[4] = GetOrCreate<DKLevelData>(lv + "Level_G5_Animation.asset", l => { l.levelName = "Gallery 5 · Animation & Art"; l.objective = "Pull the lever to lower the drawbridge"; l.fallCostsHealth = false; });
             k.gallery[5] = GetOrCreate<DKLevelData>(lv + "Level_G6_Learning.asset", l => { l.levelName = "Gallery 6 · Learning Tools"; l.objective = "Answer the challenges; press Tab for the Teacher View"; l.fallCostsHealth = false; });
-            k.levelSandbox = GetOrCreate<DKLevelData>(lv + "Level_Sandbox.asset", l => { l.levelName = "Sandbox"; l.objective = "Build your own level here"; });
+            k.gallery[6] = GetOrCreate<DKLevelData>(lv + "Level_G7_TrapsTools.asset", l => { l.levelName = "Gallery 7 · Traps & Tools"; l.objective = "Try each trap and tool, then touch the flag"; l.fallCostsHealth = false; });
+            k.gallery[7] = GetOrCreate<DKLevelData>(lv + "Level_G8_BlastBuild.asset", l => { l.levelName = "Gallery 8 · Blaster, Bricks & Rope"; l.objective = "Shoot, build and connect, then touch the flag"; l.fallCostsHealth = false; });
+            k.levelBuild = GetOrCreate<DKLevelData>(lv + "Level_BuildYourGame.asset", l => { l.levelName = "Room 9 · Build Your Game"; l.objective = "Walk the assignment steps, then touch the flag"; l.fallCostsHealth = false; });
 
             string le = DataRoot + "/Learning/";
             k.objSum10 = GetOrCreate<DKLearningObjective>(le + "Objective_NumberBondsTo10.asset", o => { o.actionVerb = "Choose"; o.content = "two numbers that add up to 10"; o.measure = "in under 10 seconds"; o.targetAccuracy = 80; o.targetSeconds = 10f; });
@@ -290,6 +413,40 @@ namespace DepaGame.DesignKit.Editor
                 c.hint = "Hint: ½ means the top number is half of the bottom number.";
                 c.correctFeedback = k.fbCorrect; c.wrongFeedback = k.fbWrong;
                 c.firstTryBadge = k.badgeFirstTry; c.fastBadge = k.badgeSpeedy; c.fastSeconds = 5f;
+            });
+            // Puzzle-mechanic answers (L5.3): pull a lever, carry a block onto a slot, plug a rope.
+            k.objTimes = GetOrCreate<DKLearningObjective>(le + "Objective_TimesTable.asset", o => { o.actionVerb = "Choose"; o.content = "the answer to 3 × 4"; o.measure = "in under 10 seconds"; o.targetAccuracy = 80; o.targetSeconds = 10f; });
+            k.objMissing = GetOrCreate<DKLearningObjective>(le + "Objective_MissingNumber.asset", o => { o.actionVerb = "Find"; o.content = "the missing number in 5 + ? = 9"; o.measure = "in under 20 seconds"; o.targetAccuracy = 80; o.targetSeconds = 20f; });
+            k.objEven = GetOrCreate<DKLearningObjective>(le + "Objective_EvenNumber.asset", o => { o.actionVerb = "Identify"; o.content = "the even number"; o.measure = "in under 20 seconds"; o.targetAccuracy = 80; o.targetSeconds = 20f; });
+            k.challengeLever = GetOrCreate<DKChallengeData>(le + "Challenge_LeverTimesTable.asset", c =>
+            {
+                c.objective = k.objTimes; c.mode = DKChallengeMode.PickCorrect;
+                c.question = "Pull the lever that shows 3 × 4.";
+                c.correctMessage = "Yes! 3 × 4 = {answer}. The door opens!";
+                c.wrongMessage = "{answer} is not 3 × 4. The lever springs back: try another!";
+                c.hint = "Hint: 3 × 4 is four groups of 3: 3, 6, 9, …";
+                c.correctFeedback = k.fbCorrect; c.wrongFeedback = k.fbWrong;
+                c.firstTryBadge = k.badgeFirstTry; c.fastBadge = k.badgeSpeedy; c.fastSeconds = 10f;
+            });
+            k.challengeBlock = GetOrCreate<DKChallengeData>(le + "Challenge_BlockMissingNumber.asset", c =>
+            {
+                c.objective = k.objMissing; c.mode = DKChallengeMode.PickCorrect;
+                c.question = "5 + ? = 9. Carry the right number block onto the slot (E to pick up).";
+                c.correctMessage = "Right! 5 + {answer} = 9. The door opens!";
+                c.wrongMessage = "5 + {answer} is not 9. Take it off and try another block.";
+                c.hint = "Hint: count up from 5 to 9 on your fingers.";
+                c.correctFeedback = k.fbCorrect; c.wrongFeedback = k.fbWrong;
+                c.firstTryBadge = k.badgeFirstTry; c.fastBadge = k.badgeSpeedy; c.fastSeconds = 20f;
+            });
+            k.challengeRope = GetOrCreate<DKChallengeData>(le + "Challenge_RopeEvenNumber.asset", c =>
+            {
+                c.objective = k.objEven; c.mode = DKChallengeMode.PickCorrect;
+                c.question = "Plug the rope into the EVEN number (E to carry the rope end).";
+                c.correctMessage = "Yes! {answer} is even. Power on: the door opens!";
+                c.wrongMessage = "{answer} is odd. Unplug it and try another socket.";
+                c.hint = "Hint: even numbers end in 0, 2, 4, 6 or 8.";
+                c.correctFeedback = k.fbCorrect; c.wrongFeedback = k.fbWrong;
+                c.firstTryBadge = k.badgeFirstTry; c.fastBadge = k.badgeSpeedy; c.fastSeconds = 20f;
             });
             k.correctAnswers = Variable("Learning", "CorrectAnswers", "Correct answers this session (written by the Learning Tracker).", false);
             k.wrongAnswers = Variable("Learning", "WrongAnswers", "Wrong answers this session.", false);
@@ -326,6 +483,184 @@ namespace DepaGame.DesignKit.Editor
             AssetDatabase.SaveAssets();
             s_Kit = k;
             return k;
+        }
+
+        // ---------------------------------------------------------------- UI skin (Kenney UI Pack)
+
+        private const string KitIcons = Root + "/UI/Icons/";
+
+        /// <summary>Imports a PNG as a UI sprite (9-slice border in pixels: left, bottom, right, top).</summary>
+        public static Sprite UISprite(string path, Vector4 border, bool pixelArt = false)
+        {
+            TextureImporter ti = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (ti == null)
+            {
+                Debug.LogWarning("[Design Kit] UI sprite not found: " + path);
+                return null;
+            }
+
+            FilterMode filter = pixelArt ? FilterMode.Point : FilterMode.Bilinear;
+            if (ti.textureType != TextureImporterType.Sprite || ti.spriteBorder != border || ti.filterMode != filter)
+            {
+                ti.textureType = TextureImporterType.Sprite;
+                ti.spriteImportMode = SpriteImportMode.Single;
+                ti.mipmapEnabled = false;
+                ti.alphaIsTransparency = true;
+                ti.spriteBorder = border;
+                ti.filterMode = filter;
+                ti.textureCompression = TextureImporterCompression.Uncompressed;
+                ti.SaveAndReimport();
+            }
+
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
+        /// <summary>A TextMesh Pro font asset made once from a .ttf (dynamic: characters are added as they are used).</summary>
+        public static TMPro.TMP_FontAsset UIFont(string ttfPath, string name)
+        {
+            string path = Root + "/UI/Fonts/" + name + ".asset";
+            TMPro.TMP_FontAsset existing = AssetDatabase.LoadAssetAtPath<TMPro.TMP_FontAsset>(path);
+            if (existing != null) return existing;
+            Font font = AssetDatabase.LoadAssetAtPath<Font>(ttfPath);
+            if (font == null)
+            {
+                Debug.LogWarning("[Design Kit] Font not found: " + ttfPath);
+                return null;
+            }
+
+            TMPro.TMP_FontAsset fa = TMPro.TMP_FontAsset.CreateFontAsset(font);
+            if (fa == null) return null;
+            EnsureFolder(Root + "/UI/Fonts");
+            fa.name = name;
+            AssetDatabase.CreateAsset(fa, path);
+            if (fa.material != null)
+            {
+                fa.material.name = name + " Material";
+                AssetDatabase.AddObjectToAsset(fa.material, fa);
+            }
+
+            if (fa.atlasTextures != null)
+            {
+                for (int i = 0; i < fa.atlasTextures.Length; i++)
+                {
+                    if (fa.atlasTextures[i] == null) continue;
+                    fa.atlasTextures[i].name = name + " Atlas " + i;
+                    AssetDatabase.AddObjectToAsset(fa.atlasTextures[i], fa);
+                }
+            }
+
+            AssetDatabase.SaveAssets();
+            return fa;
+        }
+
+        /// <summary>
+        /// The game UI look (HUD, messages, prompt, menus) from the Kenney UI Pack + Kenney Future fonts.
+        /// Lives in Data/Resources so screens built at runtime find it too. Existing skins are kept (re-skin them freely).
+        /// </summary>
+        public static DKUISkin BuildUISkin()
+        {
+            string ui = Kenney + "UI-Pack/PNG/";
+            Vector4 rect = new Vector4(14f, 16f, 14f, 12f);
+            Vector4 square = new Vector4(14f, 16f, 14f, 12f);
+            DKUISkin skin = GetOrCreate<DKUISkin>(DataRoot + "/Resources/" + DKUISkin.ResourceName + ".asset", s =>
+            {
+                s.panel = UISprite(ui + "Blue/button_rectangle_depth_flat.png", rect);
+                s.panelLight = UISprite(ui + "Grey/button_rectangle_flat.png", new Vector4(14f, 14f, 14f, 14f));
+                s.panelAccent = UISprite(ui + "Yellow/button_rectangle_depth_flat.png", rect);
+                s.buttonPrimary = UISprite(ui + "Yellow/button_rectangle_depth_gradient.png", rect);
+                s.buttonSecondary = UISprite(ui + "Grey/button_rectangle_depth_gradient.png", rect);
+                s.keyCap = UISprite(ui + "Yellow/button_square_depth_flat.png", square);
+                s.heart = UISprite(KitIcons + "dk_heart.png", Vector4.zero);
+                s.coin = UISprite(Kenney + "Starter-Kit-3D-Platformer/sprites/coin.png", Vector4.zero);
+                s.timer = UISprite(KitIcons + "dk_clock.png", Vector4.zero);
+                s.star = UISprite(Kenney + "Game-Icons/White/star.png", Vector4.zero);
+                s.item = UISprite(KitIcons + "dk_key.png", Vector4.zero);
+                s.speech = UISprite(Kenney + "Emotes/emote_dots3.png", Vector4.zero, true);
+                s.titleFont = UIFont(Kenney + "UI-Pack/Font/Kenney Future.ttf", "Kenney Future SDF");
+                s.bodyFont = UIFont(Kenney + "UI-Pack/Font/Kenney Future Narrow.ttf", "Kenney Future Narrow SDF");
+                s.buttonClick = KSound("Audio-ui-audio/click3");
+                s.buttonHover = KSound("Audio-ui-audio/rollover2");
+                s.messagePop = KSound("Audio-interface-sounds/pluck_002");
+            });
+            DKUISkin.Active = skin;
+            return skin;
+        }
+
+        /// <summary>
+        /// The starter kit's dust and brick puffs are little 3D meshes drawn with a TRANSPARENT material, so their faces were
+        /// sorted wrongly and showed through each other. They never fade (they shrink), so an opaque lit material is correct.
+        /// </summary>
+        private static void FixMeshParticleMaterial()
+        {
+            Material m = AssetDatabase.LoadAssetAtPath<Material>(KitRoot + "/Art/Materials/MeshParticle.mat");
+            Shader lit = Shader.Find("Universal Render Pipeline/Particles/Lit");
+            if (m == null || lit == null) return;
+            if (m.shader == lit && m.GetFloat("_Surface") == 0f) return;
+            Texture baseMap = m.HasProperty("_BaseMap") ? m.GetTexture("_BaseMap") : null;
+            m.shader = lit;
+            if (baseMap != null) m.SetTexture("_BaseMap", baseMap);
+            m.SetColor("_BaseColor", Color.white);
+            m.SetFloat("_Surface", 0f);
+            m.SetFloat("_Blend", 0f);
+            m.SetFloat("_SrcBlend", 1f);
+            m.SetFloat("_DstBlend", 0f);
+            m.SetFloat("_ZWrite", 1f);
+            m.SetFloat("_Cull", 2f);
+            m.SetFloat("_Smoothness", 0.1f);
+            m.SetFloat("_Metallic", 0f);
+            m.SetColor("_EmissionColor", Color.black);
+            m.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+            m.DisableKeyword("_EMISSION");
+            m.SetOverrideTag("RenderType", "Opaque");
+            m.renderQueue = -1;
+            m.SetShaderPassEnabled("DepthOnly", true);
+            m.SetShaderPassEnabled("ShadowCaster", true);
+            EditorUtility.SetDirty(m);
+            Debug.Log("[Design Kit] Dust/brick particle material switched to opaque Particles/Lit.");
+        }
+
+        /// <summary>
+        /// Kit v2: older kits played the same few starter sounds everywhere (the checkpoint used the coin ding).
+        /// This gives each event its own Kenney sound, but only where the asset still has the old default,
+        /// so sounds a designer picked are kept.
+        /// </summary>
+        private static void UpgradeFeedbackSounds(Kit k, AudioClip oldCoin, AudioClip oldLand, AudioClip oldBreak, AudioClip oldFall, AudioClip oldJump)
+        {
+            Swap(k.fbCheckpoint, oldCoin, KSound("Audio-interface-sounds/confirmation_002"), 1f, 1f);
+            Swap(k.fbGoal, oldCoin, KSound("Audio-music-jingles/8-Bit jingles/jingles_NES00"), 1f, 1f);
+            Swap(k.fbUnlock, oldCoin, KSound("Audio-rpg-audio/doorOpen_1"), 0.95f, 1.05f);
+            Swap(k.fbCorrect, oldCoin, KSound("Audio-interface-sounds/confirmation_001"), 1f, 1f);
+            Swap(k.fbKey, oldCoin, KSound("Audio-rpg-audio/metalClick"), 1f, 1.1f);
+            Swap(k.fbWrong, oldBreak, KSound("Audio-interface-sounds/error_006"), 1f, 1f);
+            Swap(k.fbDamage, oldBreak, KSound("Audio-impact-sounds/impactPunch_medium_000"), 0.9f, 1.05f);
+            Swap(k.fbEnemyDefeat, oldBreak, KSound("Audio-impact-sounds/impactSoft_heavy_000"), 0.95f, 1.1f);
+            Swap(k.fbPress, oldLand, KSound("Audio-impact-sounds/impactPlate_light_000"), 0.95f, 1.05f);
+            Swap(k.fbPlatformShake, oldFall, KSound("Audio-rpg-audio/creak2"), 0.95f, 1.05f);
+            Swap(k.fbBounce, oldJump, KSound("Audio-digital-audio/phaseJump1"), 0.95f, 1.05f);
+            AddVariations(k.fbDamage, KSounds("Audio-impact-sounds/impactPunch_medium_00", 1, 3));
+            AddVariations(k.fbEnemyDefeat, KSounds("Audio-impact-sounds/impactSoft_heavy_00", 1, 3));
+            AddVariations(k.fbPress, KSounds("Audio-impact-sounds/impactPlate_light_00", 1, 3));
+            AddVariations(k.fbBrickPlace, KSounds("Audio-impact-sounds/impactGeneric_light_00", 1, 4));
+            AddVariations(k.fbDartHit, KSounds("Audio-impact-sounds/impactSoft_medium_00", 2, 4));
+            AddVariations(k.fbLand, KSounds("Audio-impact-sounds/footstep_grass_00", 0, 4));
+        }
+
+        private static void Swap(DKFeedbackData f, AudioClip oldClip, AudioClip newClip, float pitchMin, float pitchMax)
+        {
+            if (f == null || newClip == null) return;
+            if (f.sound != null && f.sound != oldClip) return;
+            f.sound = newClip;
+            f.pitchRange = new Vector2(pitchMin, pitchMax);
+            EditorUtility.SetDirty(f);
+        }
+
+        private static void AddVariations(DKFeedbackData f, AudioClip[] clips)
+        {
+            if (f == null || clips == null || clips.Length == 0) return;
+            if (f.variations != null && f.variations.Length > 0) return;
+            f.variations = clips;
+            EditorUtility.SetDirty(f);
         }
 
         private static void Fb(DKFeedbackData f, string eventName, DKFeedbackKind kind, string learns, GameObject particles, string pop,

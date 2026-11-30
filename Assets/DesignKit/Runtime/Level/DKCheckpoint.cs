@@ -13,10 +13,20 @@ namespace DepaGame.DesignKit
         [Header("Checkpoint")]
         [Tooltip("Part of this prefab that rises when activated (e.g. a flag). Rise height is in Game Feel Data.")]
         public Transform flag;
+        [Tooltip("Rise: the flag slides up. Pop: the flag starts hidden and pops up (good for one-piece models).")]
+        public FlagStyle flagStyle = FlagStyle.Rise;
         [Tooltip("Placement: where the player respawns, relative to this object.")]
         public Vector3 respawnOffset = new Vector3(0f, 0.2f, 0f);
 
+        public enum FlagStyle
+        {
+            Rise,
+            Pop
+        }
+
         private Vector3 m_FlagStart;
+        private Vector3 m_FlagScale = Vector3.one;
+        private float m_PopTime;
         private bool m_Active;
 
         private void Reset()
@@ -30,16 +40,27 @@ namespace DepaGame.DesignKit
             if (flag != null)
             {
                 m_FlagStart = flag.localPosition;
+                m_FlagScale = flag.localScale;
+                if (flagStyle == FlagStyle.Pop) flag.localScale = Vector3.zero;
             }
         }
 
         private void Update()
         {
-            if (flag != null)
+            if (flag == null) return;
+            if (flagStyle == FlagStyle.Pop)
             {
-                Vector3 target = m_FlagStart + (m_Active ? Vector3.up * DKGameFeelData.Active.checkpointFlagRise : Vector3.zero);
-                flag.localPosition = Vector3.Lerp(flag.localPosition, target, Time.deltaTime * 6f);
+                if (!m_Active) return;
+                // Overshoot a little, then settle (squash & stretch, L2.3).
+                m_PopTime += Time.deltaTime;
+                float t = Mathf.Clamp01(m_PopTime / 0.45f);
+                float k = 1f + Mathf.Sin(t * Mathf.PI) * 0.35f * (1f - t);
+                flag.localScale = m_FlagScale * (t < 1f ? Mathf.SmoothStep(0f, 1f, t * 2f) * k : 1f);
+                return;
             }
+
+            Vector3 target = m_FlagStart + (m_Active ? Vector3.up * DKGameFeelData.Active.checkpointFlagRise : Vector3.zero);
+            flag.localPosition = Vector3.Lerp(flag.localPosition, target, Time.deltaTime * 6f);
         }
 
         private void OnTriggerEnter(Collider other)

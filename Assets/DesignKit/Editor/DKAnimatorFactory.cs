@@ -98,6 +98,40 @@ namespace DepaGame.DesignKit.Editor
             return c;
         }
 
+        /// <summary>
+        /// Idle ⇄ Walk on the float 'Speed' (what Patrol Enemy sends), using the clips inside a Kenney character model.
+        /// One controller per model: DK_Enemy_[model].controller.
+        /// </summary>
+        public static AnimatorController EnemyController(string modelPath)
+        {
+            string name = System.IO.Path.GetFileNameWithoutExtension(modelPath);
+            string path = DKAssetFactory.AnimationRoot + "/DK_Enemy_" + name + ".controller";
+            AnimatorController existing = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
+            if (existing != null) return existing;
+
+            List<AnimationClip> clips = new List<AnimationClip>();
+            foreach (Object o in AssetDatabase.LoadAllAssetsAtPath(modelPath))
+            {
+                AnimationClip clip = o as AnimationClip;
+                if (clip != null && !clip.name.StartsWith("__preview__")) clips.Add(clip);
+            }
+
+            if (clips.Count == 0) return null;
+            DKAssetFactory.EnsureFolder(DKAssetFactory.AnimationRoot);
+            AnimatorController c = AnimatorController.CreateAnimatorControllerAtPath(path);
+            c.AddParameter("Speed", AnimatorControllerParameterType.Float);
+            AnimatorStateMachine sm = c.layers[0].stateMachine;
+            AnimatorState sIdle = sm.AddState("Idle", new Vector3(300f, 0f, 0f));
+            AnimatorState sWalk = sm.AddState("Walk", new Vector3(560f, 0f, 0f));
+            sIdle.motion = FindClip(clips, "idle");
+            sWalk.motion = FindClip(clips, "walk", "run");
+            sm.defaultState = sIdle;
+            Transition(sIdle, sWalk, AnimatorConditionMode.Greater, 0.1f, "Speed");
+            Transition(sWalk, sIdle, AnimatorConditionMode.Less, 0.1f, "Speed");
+            AssetDatabase.SaveAssets();
+            return c;
+        }
+
         private static AnimatorStateTransition Transition(AnimatorState from, AnimatorState to, AnimatorConditionMode mode, float threshold, string parameter)
         {
             AnimatorStateTransition t = from.AddTransition(to);

@@ -222,9 +222,9 @@ namespace DepaGame.DesignKit.Editor
             Place("DK Danger Pool", Group("2 · Danger Pool", demos), new Vector3(x, 0f, 3f)).name = "Danger Pool";
 
             x = Station(c, 3, "L1.1 · L4.2", "Enemy (Patrol)",
-                "Does: walks back and forth. Jump on it to defeat it; touching it hurts.\nAdd: Level > Enemy (Slime)\n" +
-                "Tune: Enemy Data ('Enemy_Slime'): Move Speed, Patrol Range, Damage. Swap the Body child for your own model.");
-            Place("DK Enemy (Slime)", Group("3 · Enemy", demos), new Vector3(x - 1.5f, 0f, 3f)).name = "Enemy";
+                "Does: walks back and forth. Jump on it to defeat it; touching it hurts.\nAdd: Level > Enemy (Patrol)\n" +
+                "Tune: Enemy Data ('Enemy_Orc'): Move Speed, Patrol Range, Damage. Swap the Body child for your own model.");
+            Place("DK Enemy", Group("3 · Enemy", demos), new Vector3(x - 1.5f, 0f, 3f)).name = "Enemy";
 
             x = Station(c, 4, "L1.1 · L2.3", "Coin (Collectible)",
                 "Does: +1 coin on the HUD with a sparkle, '+1' and a ding.\nAdd: Collectibles > Coin\n" +
@@ -264,7 +264,7 @@ namespace DepaGame.DesignKit.Editor
         private static void G3()
         {
             DKAssetFactory.Kit k = DKAssetFactory.Get();
-            const int stations = 6;
+            const int stations = 7;
             Ctx c = Room("G3_PuzzleKit", k.gallery[2], "Room 3 · Puzzle Kit",
                 "SENSOR notices something → turns a SWITCH (ON/OFF) or VARIABLE (number) asset → a REACTOR does something.\n" +
                 "Turn on Design Kit > Show Wiring Lines to see every link in the Scene view.", stations);
@@ -385,7 +385,32 @@ namespace DepaGame.DesignKit.Editor
             Block(s6, "Upper ledge 5 m", new Vector3(x + 2f, 5f, 5.6f), new Vector3(4f, 5f, 2.4f), k.path);
             Coins(c, s6, new Vector3(x + 1f, 5f, 5.6f), new Vector3(1f, 0f, 0f), 3);
 
+            // 7 · Rope → Socket → Sliding Door
+            x = Station(c, 7, "L3.3", "Rope → Rope Socket (physics rope)",
+                "Rope End (press E): carry it; the rope drapes over things and pulls you back when tight.\nRope Socket (sensor): plugged in → Turn 'G3_Power' ON; " +
+                "unplugged → OFF.\nSliding Door (reactor) opens while 'G3_Power' is ON.\nAdd: Gameplay > Rope / Rope Socket. Tune: Rope Data.");
+            Transform s7 = Group("7 · Rope → Socket", demos);
+            DKSwitch power = Sw(scene, "G3_Power", "ON while the rope is plugged into the socket.");
+            Place("DK Rope", s7, new Vector3(x - 4f, 0f, 0f), 0f).name = "Rope (carry the yellow end)";
+            GameObject socket = Place("DK Rope Socket", s7, new Vector3(x - 1f, 0f, 5.5f));
+            DKRopeSocket rs = socket.GetComponent<DKRopeSocket>();
+            rs.onActivate.actions.Add(new DKAction { type = DKActionType.SwitchOn, switchAsset = power });
+            rs.onUnplugged.actions.Add(new DKAction { type = DKActionType.SwitchOff, switchAsset = power });
+            SlideAlcove(c, s7, x + 3.5f, 2.5f, IsOn(power));
+
             Exit(c, stations, "Does: ends the level and opens the Result screen.\nNext takes you back to the start room.");
+        }
+
+        /// <summary>Like Alcove, but closed by a Sliding Door (Kenney prototype doors) that opens while the condition is true.</summary>
+        private static void SlideAlcove(Ctx c, Transform parent, float x, float z, DKCondition open)
+        {
+            Transform alcove = Group("Alcove (Sliding Door reactor)", parent);
+            Block(alcove, "Back wall", new Vector3(x - 1.9f, 3f, z + 3.5f), new Vector3(4f, 3f, 0.4f), c.k.wall);
+            Block(alcove, "Side wall L", new Vector3(x - 3.7f, 3f, z + 2f), new Vector3(0.4f, 3f, 3.4f), c.k.wall);
+            Block(alcove, "Side wall R", new Vector3(x - 0.1f, 3f, z + 2f), new Vector3(0.4f, 3f, 3.4f), c.k.wall);
+            Place("DK Coin", alcove, new Vector3(x - 1.9f, 0f, z + 2f)).name = "Coin (behind the door)";
+            GameObject door = Place("DK Sliding Door", alcove, new Vector3(x - 1.9f, 0f, z + 0.4f), 90f);
+            door.GetComponent<DKSlidingDoor>().when.conditions.Add(open);
         }
 
         // ---------------------------------------------------------------- G4 Feedback & UI
@@ -487,9 +512,9 @@ namespace DepaGame.DesignKit.Editor
             Place("DK Coin", s3, new Vector3(x + 1f, 0f, 11f)).name = "Coin";
 
             x = Station(c, 4, "L4.2 · L4.4", "Enemy model swap",
-                "Keep the Enemy component; replace the 'Body' child with your model.\nGive it an Animator with Idle and Walk " +
-                "(see 'AssetSpec_Enemy'), then link it in Patrol Enemy > Animator.");
-            Place("DK Enemy (Slime)", Group("4 · Enemy", demos), new Vector3(x - 1.5f, 0f, 3f)).name = "Enemy (swap the Body for your model)";
+                "Keep the Enemy component; replace the 'Body' child (a Kenney orc) with your model.\nGive it an Animator with Idle and Walk " +
+                "(see 'AssetSpec_Enemy' and 'DK_Enemy_character-orc'), then link it in Patrol Enemy > Animator.");
+            Place("DK Enemy", Group("4 · Enemy", demos), new Vector3(x - 1.5f, 0f, 3f)).name = "Enemy (swap the Body for your model)";
 
             Exit(c, stations, "Does: ends the level and opens the Result screen.\nNext takes you back to the start room.");
         }
@@ -499,7 +524,7 @@ namespace DepaGame.DesignKit.Editor
         private static void G6()
         {
             DKAssetFactory.Kit k = DKAssetFactory.Get();
-            const int stations = 4;
+            const int stations = 7;
             Ctx c = Room("G6_Learning", k.gallery[5], "Room 6 · Learning Tools",
                 "Tools for educational games: the player shows a skill by playing, and the game records it.\n" +
                 "Add them from GameObject > Design Kit > Learning.", stations);
@@ -565,11 +590,93 @@ namespace DepaGame.DesignKit.Editor
             Block(s2, "Island", new Vector3(x + 3.5f, 0f, 9f), new Vector3(3f, 1f, 3f), k.ground);
             Place("DK Coin", s2, new Vector3(x + 3.5f, 0f, 9f)).name = "Coin";
 
-            Station(c, 3, "L5.4", "Learning Tracker + Teacher View",
+            // 3 · Puzzle answer: levers
+            x = Station(c, 3, "L5.3 · L3.3", "Puzzle answer: Levers",
+                "'Pull the lever that shows 3 × 4.' Each lever has an Answer component: when the lever fires, it answers the Challenge.\n" +
+                "Wrong = the lever springs back. Right = the door opens.\nAdd: Learning > Challenge, then Lever + Component > Design Kit > Learning > Answer.");
+            Transform s3 = Group("3 · Challenge (levers)", demos);
+            GameObject c3 = Place("DK Challenge", s3, new Vector3(x - 2f, 0f, 2f));
+            c3.name = "Challenge · Lever 3 × 4";
+            DKChallenge ch3 = c3.GetComponent<DKChallenge>();
+            ch3.data = k.challengeLever;
+            DKSwitch door3 = Sw("G6_Learning", "G6_Door3", "ON when the lever challenge is answered correctly.");
+            ch3.onCorrect.actions.Add(new DKAction { type = DKActionType.SwitchOn, switchAsset = door3 });
+            string[] leverLabels = { "7", "12", "15" };
+            for (int i = 0; i < leverLabels.Length; i++)
+            {
+                GameObject lever = Place("DK Lever", c3.transform, new Vector3(x - 4f + i * 2f, 0f, 1f), 90f);
+                lever.name = "Lever answer " + leverLabels[i];
+                lever.GetComponent<DKInteractable>().prompt = "Press E to choose " + leverLabels[i];
+                DKAnswer a = lever.AddComponent<DKAnswer>();
+                a.label = leverLabels[i];
+                a.isCorrect = leverLabels[i] == "12";
+                a.challenge = ch3;
+                a.BuildLabel();
+            }
+
+            SlideAlcove(c, s3, x + 3.5f, 2.5f, IsOn(door3));
+
+            // 4 · Puzzle answer: number blocks onto a slot
+            x = Station(c, 4, "L5.3 · L3.2", "Puzzle answer: Number Blocks + Answer Slot",
+                "'5 + ? = 9': carry (E) or push the right block onto the slot. The Answer Slot reads the block's Answer.\n" +
+                "Right = the door opens. Wrong = take it off and try again.\nAdd: Learning > Number Block / Answer Slot.");
+            Transform s4 = Group("4 · Challenge (number blocks)", demos);
+            GameObject c4 = Place("DK Challenge", s4, new Vector3(x - 2f, 0f, 2f));
+            c4.name = "Challenge · Missing number";
+            DKChallenge ch4 = c4.GetComponent<DKChallenge>();
+            ch4.data = k.challengeBlock;
+            DKSwitch door4 = Sw("G6_Learning", "G6_Door4", "ON when the number block challenge is answered correctly.");
+            ch4.onCorrect.actions.Add(new DKAction { type = DKActionType.SwitchOn, switchAsset = door4 });
+            string[] blockLabels = { "3", "4", "6" };
+            for (int i = 0; i < blockLabels.Length; i++)
+            {
+                GameObject b = Place("DK Number Block (answer)", c4.transform, new Vector3(x - 4.2f + i * 1.5f, 0.5f, 5f));
+                b.name = "Number block " + blockLabels[i];
+                DKAnswer a = b.GetComponent<DKAnswer>();
+                a.label = blockLabels[i];
+                a.value = float.Parse(blockLabels[i]);
+                a.isCorrect = blockLabels[i] == "4";
+                a.challenge = ch4;
+                a.BuildLabel();
+            }
+
+            GameObject slot = Place("DK Answer Slot", c4.transform, new Vector3(x - 1.5f, 0f, 1f));
+            slot.name = "Answer Slot (put a block here)";
+            slot.GetComponent<DKAnswerSlot>().challenge = ch4;
+            SlideAlcove(c, s4, x + 3.5f, 2.5f, IsOn(door4));
+
+            // 5 · Puzzle answer: rope sockets
+            x = Station(c, 5, "L5.3 · L3.3", "Puzzle answer: Rope + Sockets",
+                "'Plug the rope into the EVEN number.' Each Rope Socket has an Answer: plugging in answers the Challenge.\n" +
+                "Unplug (E) and try again if it is wrong.\nAdd: Gameplay > Rope / Rope Socket + an Answer component on each socket.");
+            Transform s5 = Group("5 · Challenge (rope sockets)", demos);
+            GameObject c5 = Place("DK Challenge", s5, new Vector3(x - 1f, 0f, 3f));
+            c5.name = "Challenge · Even number";
+            DKChallenge ch5 = c5.GetComponent<DKChallenge>();
+            ch5.data = k.challengeRope;
+            DKSwitch door5 = Sw("G6_Learning", "G6_Door5", "ON when the rope challenge is answered correctly.");
+            ch5.onCorrect.actions.Add(new DKAction { type = DKActionType.SwitchOn, switchAsset = door5 });
+            Place("DK Rope", s5, new Vector3(x - 4f, 0f, 0f)).name = "Rope (carry the yellow end)";
+            string[] socketLabels = { "7", "9", "8" };
+            for (int i = 0; i < socketLabels.Length; i++)
+            {
+                GameObject sock = Place("DK Rope Socket", c5.transform, new Vector3(x - 4.8f + i * 1.8f, 0f, 5.5f));
+                sock.name = "Socket answer " + socketLabels[i];
+                DKAnswer a = sock.AddComponent<DKAnswer>();
+                a.label = socketLabels[i];
+                a.value = float.Parse(socketLabels[i]);
+                a.isCorrect = socketLabels[i] == "8";
+                a.challenge = ch5;
+                a.BuildLabel();
+            }
+
+            SlideAlcove(c, s5, x + 3.5f, 2.5f, IsOn(door5));
+
+            Station(c, 6, "L5.4", "Learning Tracker + Teacher View",
                 "The Learning Tracker records every answer: accuracy, time, attempts. No quiz, no break in play.\n" +
                 "Press Tab for the Teacher View; it can export a CSV.\nAdd: Learning > Learning Tracker (one per level).");
 
-            x = Station(c, 4, "L5.2", "Badge Award + Points",
+            x = Station(c, 7, "L5.2", "Badge Award + Points",
                 "Badge Award gives a Badge asset WHEN its condition is true (here: 'CorrectAnswers' ≥ 2).\n" +
                 "The 'Points' Variable is the SCORE on the HUD. Badges live in Data/Learning.\nReward the learning, not only the clicking.");
             GameObject award = new GameObject("Badge Award · Learner (2 correct)");

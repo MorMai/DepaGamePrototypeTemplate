@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 10f058f35820acc4482455ac964584fa
+labels:
+- DKv2
 PrefabImporter:
   externalObjects: {}
   userData: 

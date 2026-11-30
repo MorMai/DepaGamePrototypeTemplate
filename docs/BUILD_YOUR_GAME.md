@@ -10,9 +10,10 @@ Each step names the lesson it comes from. If a step feels unclear, replay that l
 
 ## 0. Before you start
 
-- Walk through the six **gallery rooms** from the start room at least once. Each station's sign says what the piece does,
+- Walk through the eight **gallery rooms** from the start room at least once. Each station's sign says what the piece does,
   where to add it (*GameObject > Design Kit*) and which data asset tunes it.
-- Try the **Sandbox** door: it is a practice level you can break freely.
+- Walk through **door 9, Build Your Game**: it shows every step on this page as a station in the game, and its last pad
+  is an empty practice area you can break freely.
 - Your game lives in **`Assets/MyGame/`**. *Build Everything* never touches this folder, so your work is safe.
   Do not build your game inside the gallery scenes: *Rebuild* resets them.
 
@@ -70,7 +71,8 @@ Every number lives in a data asset, never in the scene.
 
 - **Feedback:** each event has a Feedback Data asset (sound, particles, pop text, shake, hit-stop).
   Positive events should feel good, negative ones clear but fair.
-- **Signifiers:** things you can use glow (Signifier component). Keep that rule in your whole game.
+- **Signifiers:** things you can use glow (Signifier component), and the one E will use gets a yellow **outline**.
+  Add *Feedback ▸ Outline* to point out anything else (a key item, the exit). Keep these rules in your whole game.
 - **Forgiveness:** place checkpoints before hard parts. Use coyote time and jump buffer (Player Data).
 - **HUD:** status in the corners, objective at the top, centre clear. The objective text comes from Level Data.
 
@@ -101,10 +103,26 @@ Every number lives in a data asset, never in the scene.
 
 1. Your levels already return to **your** title screen: each MyGame Level Data has **Hub Scene** = `MyGame_Title`,
    so *Quit* goes there, and *Next* on the last level (empty **Next Scene**) goes there too.
-2. *File > Build Profiles*: drag `MyGame_Title` to the **top** of the scene list, tick your levels,
-   and untick the kit scenes (`00_Title`, `00_StartHere`, the `G…` gallery rooms, `99_Sandbox`).
-3. Press **Build**, then run the build outside Unity and play it from the title screen.
-4. Share the build folder.
+2. Put **your name and your team** on the title screen: select *Title & Main Menu* in `MyGame_Title` and edit
+   **Credits** (keep the Kenney line if you use Kenney assets).
+3. The next step builds it for you. To do it by hand instead: *File > Build Profiles*, drag `MyGame_Title` to the **top**,
+   tick your levels and untick the kit scenes (`00_Title`, `00_StartHere`, the `G…` rooms, `99_BuildYourGame`).
+
+## 11. Hand in your assignment
+
+Run **Design Kit ▸ Prepare My Game for Submission…** (Room 9, station 8):
+
+1. Type your **name / student ID**. The window checks your game for you: concept filled in, title screen, your levels,
+   a Goal Flag in every level, a checkpoint, a Switch of your own, your own data assets. Tick the things only you can
+   check (playtest, feedback, hazards visible, learning objective).
+2. **1 · Use my game's build list** puts `MyGame_Title` first, then your levels. The kit scenes stay in the list, unticked.
+3. **2 · Build and zip for hand-in** builds the game for the current platform into `Builds/<your title>/`, writes
+   `SUBMISSION.txt` (your concept, scenes and checklist) next to it, and zips the folder as
+   `Builds/<your name>_<your title>.zip`. The folder opens when it is done.
+4. Run the game from the build folder once, outside Unity, from the title screen to the last level.
+5. **Hand in the .zip** (and anything else your teacher asks for, e.g. your one-page concept and playtest notes).
+
+If the build fails, open the Console, fix the first red error and press the button again.
 
 ---
 
@@ -119,4 +137,6 @@ Every number lives in a data asset, never in the scene.
 - [ ] Models checked with *Check Selected Asset*
 - [ ] (Educational) learning objective, challenge, Teacher View report
 - [ ] Playtested by someone else, pain points fixed
+- [ ] Your name in the Credits on `MyGame_Title`
 - [ ] `MyGame_Title` → Play loads your game; a build runs outside Unity
+- [ ] The .zip from *Prepare My Game for Submission* handed in

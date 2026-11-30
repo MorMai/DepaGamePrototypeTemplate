@@ -1,0 +1,189 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3823046579497673694
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4485408281076191981}
+  - component: {fileID: 7379769054296563226}
+  - component: {fileID: 2974437770714730395}
+  - component: {fileID: 2202245493855374302}
+  m_Layer: 0
+  m_Name: DK Chest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4485408281076191981
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3823046579497673694}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8636765244544235240}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &7379769054296563226
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3823046579497673694}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.3, y: 0.8, z: 1.3}
+  m_Center: {x: 0, y: 0.4, z: 0}
+--- !u!114 &2974437770714730395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3823046579497673694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f7fa14163eebed488798e78ea27c51c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKChest
+  requires:
+    match: 0
+    conditions: []
+  onActivate:
+    actions: []
+    extra:
+      m_PersistentCalls:
+        m_Calls: []
+  feedback: {fileID: 11400000, guid: 2d727620175ebdb4fabb24d6b39ce928, type: 2}
+  onlyOnce: 0
+  cooldown: 0
+  lockedMessage: 'Locked: you need a key.'
+  prompt: Press E to use
+  lever: {fileID: 0}
+  leverOffAngles: {x: 0, y: 0, z: 35}
+  leverOnAngles: {x: 0, y: 0, z: -35}
+  mirrorSwitch: {fileID: 0}
+  lid: {fileID: 5354981749677853133}
+  openAngle: -110
+  useUpKey: {fileID: 0}
+  reward: {fileID: 8698707710662257552, guid: c4002e6ffac05b148aa74a37c4ab6cd8, type: 3}
+  rewardCount: 3
+--- !u!114 &2202245493855374302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3823046579497673694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e4f05abaf6e4e779bd67d59b5335970, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKSignifier
+  renderers: []
+  showMarker: 1
+  markerHeight: 2.2
+  showWhen:
+    match: 0
+    conditions: []
+--- !u!1001 &3515719283411087902
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4485408281076191981}
+    m_Modifications:
+    - target: {fileID: -6399387781660903837, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_Name
+      value: "Model \xB7 chest"
+      objectReference: {fileID: 0}
+    - target: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: -7234752266394113537, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+--- !u!4 &5354981749677853133 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8834636986997996499, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+  m_PrefabInstance: {fileID: 3515719283411087902}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8636765244544235240 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4102308440569101066, guid: 7524fe08d8c74c3c922bb2225ab69430, type: 3}
+  m_PrefabInstance: {fileID: 3515719283411087902}
+  m_PrefabAsset: {fileID: 0}

@@ -1,0 +1,317 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8260146378026279467
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8808267025242547899}
+  - component: {fileID: 862619831993131588}
+  - component: {fileID: 2775493289882311076}
+  m_Layer: 0
+  m_Name: DK Conveyor Belt
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8808267025242547899
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8260146378026279467}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1966409415801932835}
+  - {fileID: 3159999522140089186}
+  - {fileID: 1113086967359599936}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &862619831993131588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8260146378026279467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe690e8147a45f4478964ccb7dc7b3c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKConveyor
+  data: {fileID: 11400000, guid: ea987a9ca6a2841418e8771377c3bb13, type: 2}
+  runsWhile:
+    match: 0
+    conditions: []
+  arrows:
+  - {fileID: 8605585207156361773}
+  - {fileID: 5187489286745927020}
+  - {fileID: 7157700180956361550}
+  length: 4.5
+--- !u!65 &2775493289882311076
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8260146378026279467}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.5, y: 0.45, z: 4.5}
+  m_Center: {x: 0, y: 0.225, z: 0}
+--- !u!1001 &5292307698518654967
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8808267025242547899}
+    m_Modifications:
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133329121053161522, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_Name
+      value: "Model \xB7 conveyor-belt"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 7103364216496587395, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+--- !u!4 &1966409415801932835 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+  m_PrefabInstance: {fileID: 5292307698518654967}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8605585207156361773 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4747035998311041574, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+  m_PrefabInstance: {fileID: 5292307698518654967}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6722292652660393620
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8808267025242547899}
+    m_Modifications:
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133329121053161522, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_Name
+      value: "Model \xB7 conveyor-belt"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 7103364216496587395, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+--- !u!4 &1113086967359599936 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+  m_PrefabInstance: {fileID: 6722292652660393620}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7157700180956361550 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4747035998311041574, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+  m_PrefabInstance: {fileID: 6722292652660393620}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8782733872246757558
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8808267025242547899}
+    m_Modifications:
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 133329121053161522, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+      propertyPath: m_Name
+      value: "Model \xB7 conveyor-belt"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 7103364216496587395, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+--- !u!4 &3159999522140089186 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3298856773215095852, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+  m_PrefabInstance: {fileID: 8782733872246757558}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5187489286745927020 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4747035998311041574, guid: be40133bf608481ba28d6b1a96e6cd73, type: 3}
+  m_PrefabInstance: {fileID: 8782733872246757558}
+  m_PrefabAsset: {fileID: 0}

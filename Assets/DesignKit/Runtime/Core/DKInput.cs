@@ -15,6 +15,7 @@ namespace DepaGame.DesignKit
         private static InputAction s_Interact;
         private static InputAction s_Pause;
         private static InputAction s_TeacherView;
+        private static InputAction s_Fire;
 
         public static InputAction Move
         {
@@ -61,6 +62,24 @@ namespace DepaGame.DesignKit
             get { return Button(ref s_TeacherView, "DK Teacher View", "<Keyboard>/tab", "<Gamepad>/select"); }
         }
 
+        /// <summary>Fire (blaster): left mouse button or F; gamepad right trigger.</summary>
+        public static InputAction Fire
+        {
+            get
+            {
+                if (s_Fire == null)
+                {
+                    s_Fire = new InputAction("DK Fire", InputActionType.Button);
+                    s_Fire.AddBinding("<Mouse>/leftButton");
+                    s_Fire.AddBinding("<Keyboard>/f");
+                    s_Fire.AddBinding("<Gamepad>/rightTrigger");
+                    s_Fire.Enable();
+                }
+
+                return s_Fire;
+            }
+        }
+
         public static Vector2 MoveValue
         {
             get { return Move.ReadValue<Vector2>(); }
@@ -87,6 +106,7 @@ namespace DepaGame.DesignKit
             DisposeAction(ref s_Interact);
             DisposeAction(ref s_Pause);
             DisposeAction(ref s_TeacherView);
+            DisposeAction(ref s_Fire);
         }
 
         private static void DisposeAction(ref InputAction action)

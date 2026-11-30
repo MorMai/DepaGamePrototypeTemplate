@@ -41,6 +41,8 @@ namespace DepaGame.DesignKit
 
         [Header("Audio")]
         public AudioClip sound;
+        [Tooltip("Optional: more clips. Each time one of Sound + these is picked at random, so repeats sound natural (footsteps, hits).")]
+        public AudioClip[] variations = new AudioClip[0];
         [Range(0f, 1f)] public float volume = 0.9f;
         public Vector2 pitchRange = new Vector2(0.95f, 1.05f);
 
@@ -66,7 +68,7 @@ namespace DepaGame.DesignKit
             {
                 int n = 0;
                 if (particles != null || !string.IsNullOrEmpty(popText) || screenFlash || cameraShake > 0f) n++;
-                if (sound != null) n++;
+                if (sound != null || HasVariations) n++;
                 if (rumbleLow > 0f || rumbleHigh > 0f) n++;
                 return n;
             }
@@ -110,10 +112,39 @@ namespace DepaGame.DesignKit
             }
 
             if (screenFlash) DKScreens.Flash(EffectiveColor);
-            if (sound != null) DKRuntime.PlaySound(sound, volume, pitchRange.x, pitchRange.y);
+            AudioClip clip = PickClip();
+            if (clip != null) DKRuntime.PlaySound(clip, volume, pitchRange.x, pitchRange.y);
             if (rumbleLow > 0f || rumbleHigh > 0f) DKRuntime.Rumble(rumbleLow, rumbleHigh, rumbleSeconds);
             if (cameraShake > 0f) DKCameraShake.Shake(cameraShake);
             if (hitStopSeconds > 0f) DKRuntime.HitStop(hitStopSeconds);
+        }
+
+        private bool HasVariations
+        {
+            get
+            {
+                if (variations == null) return false;
+                for (int i = 0; i < variations.Length; i++) if (variations[i] != null) return true;
+                return false;
+            }
+        }
+
+        /// <summary>Sound or one of the variations, at random.</summary>
+        public AudioClip PickClip()
+        {
+            if (!HasVariations) return sound;
+            int extra = 0;
+            for (int i = 0; i < variations.Length; i++) if (variations[i] != null) extra++;
+            int pick = Random.Range(sound != null ? -1 : 0, extra);
+            if (pick < 0) return sound;
+            for (int i = 0; i < variations.Length; i++)
+            {
+                if (variations[i] == null) continue;
+                if (pick == 0) return variations[i];
+                pick--;
+            }
+
+            return sound;
         }
 
         private static IEnumerator Punch(Transform target, float amount)
@@ -141,7 +172,7 @@ namespace DepaGame.DesignKit
             if (screenFlash) parts.Add("screen flash");
             if (cameraShake > 0f) parts.Add("shake");
             if (hitStopSeconds > 0f) parts.Add("hit-stop");
-            if (sound != null) parts.Add("sound");
+            if (sound != null || HasVariations) parts.Add(HasVariations ? "sound (random from several)" : "sound");
             if (rumbleLow > 0f || rumbleHigh > 0f) parts.Add("rumble");
             return parts.Count == 0 ? "nothing" : string.Join(" + ", parts.ToArray());
         }

@@ -30,7 +30,13 @@ EditorBuildSettings:
     path: Assets/Scenes/G6_Learning.unity
     guid: 05d7a6c682de41946baa3d9b05efa89a
   - enabled: 1
-    path: Assets/Scenes/99_Sandbox.unity
-    guid: ff4895ea091d3994282003c2cca2a8d2
+    path: Assets/Scenes/G7_TrapsTools.unity
+    guid: 8859958a19a14ca4c9f83784861dc905
+  - enabled: 1
+    path: Assets/Scenes/G8_BlastBuild.unity
+    guid: 78db2d75f5fe1c942a8c8cd3d18dabb5
+  - enabled: 1
+    path: Assets/Scenes/99_BuildYourGame.unity
+    guid: 402e07dc1d6ec554e8ef5dd6df2ef3b2
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

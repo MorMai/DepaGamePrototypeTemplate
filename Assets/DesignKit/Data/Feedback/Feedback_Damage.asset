@@ -20,9 +20,13 @@ MonoBehaviour:
   punchAmount: 0
   screenFlash: 1
   color: {r: 0, g: 0, b: 0, a: 0}
-  sound: {fileID: 8300000, guid: 68f524762c3e2bf429c3d7c079228bae, type: 3}
+  sound: {fileID: 8300000, guid: 5e65ee851a77af84a90223753a8b7910, type: 3}
+  variations:
+  - {fileID: 8300000, guid: 7d0d41ca6eeb8d6418f2e6cbff39a895, type: 3}
+  - {fileID: 8300000, guid: c614f59cc0f71704fb1e2067713566f9, type: 3}
+  - {fileID: 8300000, guid: 1e462033c7033b74ba56b982046eb675, type: 3}
   volume: 0.9
-  pitchRange: {x: 0.55, y: 0.65}
+  pitchRange: {x: 0.9, y: 1.05}
   rumbleLow: 0.6
   rumbleHigh: 0.3
   rumbleSeconds: 0.15

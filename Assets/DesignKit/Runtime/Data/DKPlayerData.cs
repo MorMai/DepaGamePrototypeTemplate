@@ -60,6 +60,10 @@ namespace DepaGame.DesignKit
         [Tooltip("How hard the player pushes objects that have a Rigidbody (boxes).")]
         [Min(0f)] public float pushStrength = 2.5f;
 
+        [Header("Ladders")]
+        [Tooltip("Metres per second up and down a ladder.")]
+        [Min(0.5f)] public float climbSpeed = 3.5f;
+
         [Header("Juice: squash & stretch (L2.3)")]
         [Tooltip("Stretch when jumping. 0.4 = 40% taller and thinner.")]
         [Range(0f, 0.8f)] public float jumpStretch = 0.4f;

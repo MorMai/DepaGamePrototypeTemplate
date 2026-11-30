@@ -35,22 +35,23 @@ namespace DepaGame.DesignKit
             get { return s_Focused; }
         }
 
-        private void OnEnable()
+        protected virtual void OnEnable()
         {
             s_All.Add(this);
         }
 
-        private void OnDisable()
+        protected virtual void OnDisable()
         {
             s_All.Remove(this);
             if (s_Focused == this)
             {
                 s_Focused = null;
                 DKScreens.HidePrompt(this);
+                SetFocusOutline(this, false);
             }
         }
 
-        private void Update()
+        protected virtual void Update()
         {
             if (m_Player == null)
             {
@@ -81,13 +82,26 @@ namespace DepaGame.DesignKit
         {
             // Only the closest interactable in range shows its prompt.
             DKInteractable best = null;
+            // Hands full: E puts the held object down, so nothing else takes focus.
+            if (DKCarryable.Held != null)
+            {
+                if (s_Focused != null)
+                {
+                    DKScreens.HidePrompt(s_Focused);
+                    SetFocusOutline(s_Focused, false);
+                }
+
+                s_Focused = null;
+                return;
+            }
+
             float bestDist = float.MaxValue;
             float range = DKGameFeelData.Active.interactRange;
             Vector3 p = m_Player.transform.position;
             for (int i = 0; i < s_All.Count; i++)
             {
                 DKInteractable it = s_All[i];
-                if (it == null || (it.onlyOnce && it.HasFired)) continue;
+                if (it == null || (it.onlyOnce && it.HasFired) || !it.CanFocus()) continue;
                 float d = Vector3.Distance(p, it.transform.position);
                 if (d <= range && d < bestDist)
                 {
@@ -98,10 +112,46 @@ namespace DepaGame.DesignKit
 
             if (best != s_Focused)
             {
-                if (s_Focused != null) DKScreens.HidePrompt(s_Focused);
+                if (s_Focused != null)
+                {
+                    DKScreens.HidePrompt(s_Focused);
+                    SetFocusOutline(s_Focused, false);
+                }
+
                 s_Focused = best;
-                if (s_Focused != null) DKScreens.ShowPrompt(s_Focused, s_Focused.prompt);
+                if (s_Focused != null)
+                {
+                    DKScreens.ShowPrompt(s_Focused, s_Focused.PromptText);
+                    SetFocusOutline(s_Focused, true);
+                }
             }
+        }
+
+        /// <summary>L2.2: the one E will use gets an outline (Game Feel Data → Outline Focused). A DKOutline on the same object keeps its own setting.</summary>
+        private static void SetFocusOutline(DKInteractable it, bool on)
+        {
+            if (it == null || !DKGameFeelData.Active.outlineFocused) return;
+            DKOutline own = it.GetComponent<DKOutline>();
+            if (!on && own != null && own.isActiveAndEnabled) return;
+            DKOutline.Set(it.gameObject, on);
+        }
+
+        /// <summary>Flips the lever back to Off (used after a wrong answer). Does nothing with a Mirror Switch.</summary>
+        public void ResetLever()
+        {
+            if (mirrorSwitch == null) m_LeverOn = false;
+        }
+
+        /// <summary>False while this object cannot be used right now (e.g. it is being carried).</summary>
+        protected virtual bool CanFocus()
+        {
+            return true;
+        }
+
+        /// <summary>Text shown in the prompt. Override to change it with the object's state.</summary>
+        public virtual string PromptText
+        {
+            get { return prompt; }
         }
 
         public override string Explain()

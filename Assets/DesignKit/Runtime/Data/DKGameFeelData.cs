@@ -48,6 +48,8 @@ namespace DepaGame.DesignKit
         [Tooltip("Signifiers show when the player is this close. 0 = always.")]
         [Min(0f)] public float signifierDistance = 8f;
         public string signifierMarker = "▼";
+        [Tooltip("Outline the Interactable that E will use (lever, chest, rope end, block...). Colour and width: Assets/DesignKit/Rendering/DK_OutlineSettings.")]
+        public bool outlineFocused = true;
 
         [Header("Interaction")]
         [Tooltip("How close the player must be to press E on an Interactable.")]

@@ -9,7 +9,8 @@ Every component's Inspector shows its lesson, a one-line summary, **"What it doe
 
 1. **Design Kit ▸ Build Everything** (once, or after pulling changes).
 2. Open `Assets/Scenes/00_Title` and press **Play**. The start room (`00_StartHere`) has one door per gallery room.
-3. To practise, open `99_Sandbox` and add pieces with **right-click in the Hierarchy ▸ Design Kit ▸ …**.
+3. Door 9, **Build Your Game** (`99_BuildYourGame`), walks through the assignment; its last pad is empty for practice.
+   Add pieces with **right-click in the Hierarchy ▸ Design Kit ▸ …**.
 4. To build **your own game** (the course outcome), use **Design Kit ▸ New Level for My Game…** and follow
    [BUILD_YOUR_GAME.md](BUILD_YOUR_GAME.md).
 
@@ -133,15 +134,42 @@ then select it in the Hierarchy to see its Inspector explanation.
 
 | Scene | Look for |
 |---|---|
-| `00_Title` | an example Title → Main Menu → Settings → Back (title from the example Game Concept) |
-| `00_StartHere` | the demo plate and door (turn on Wiring Lines), one door per gallery room, how to start My Game |
+| `00_Title` | an example Title → Main Menu → Settings / Credits → Back (title from the example Game Concept) |
+| `00_StartHere` | the demo plate and door (turn on Wiring Lines), one see-through door per gallery room (stencil portal, Play mode only), a credits sign, how to start My Game |
 | `G1_LevelPieces` | jump steps (try *PlayerData_Floaty*), checkpoint on the path, moving and falling platforms, bounce pad, push boxes, Level Beats (Scene view), Goal Flag + Level Data |
 | `G2_HazardsItems` | spikes, danger pool, enemy, coins, gems → Variable → reward coins, key → HUD item slot → locked flag |
-| `G3_PuzzleKit` | six Sensor → Switch → Reactor setups: plate → bridge, lever → door, zone → message, timer → blinking block, AND gate, counter → elevator |
+| `G3_PuzzleKit` | seven Sensor → Switch → Reactor setups: plate → bridge, lever → door, zone → message, timer → blinking block, AND gate, counter → elevator, rope → socket → sliding door |
 | `G4_FeedbackUI` | coin vs spikes feedback, lever signifier vs plain crate, the HUD driven by Level Data, Esc → Settings, Result |
 | `G5_Animation` | the Animator window while playing, the scale station, the Animator Reactor drawbridge, the enemy body to swap |
-| `G6_Learning` | the two challenges, Tab → Teacher View, Result → Teacher View → Export CSV, the badge at 2 correct answers |
-| `99_Sandbox` | yours to practise in |
+| `G6_Learning` | the two platform challenges, the three puzzle-answer challenges (levers, number blocks on a slot, rope sockets), Tab → Teacher View, Result → Teacher View → Export CSV, the badge at 2 correct answers |
+| `G7_TrapsTools` | a wave of timed spike traps, a saw, a conveyor to ride, a ladder to climb, crates to break, a chest that needs the key |
+| `G8_BlastBuild` | the blaster, targets that open a sliding door, a shooting gallery, a brick pile + build grid to build stairs, a floor button + sliding door |
+| `99_BuildYourGame` | the assignment, one station per step: concept, level sketch (beats), New Level for My Game, Teach → Test blockout, one switch puzzle, one prefab with two data assets, playtest + Pain Point, *Prepare My Game for Submission*; then an empty practice pad |
+
+
+### Kit v2 pieces (Kenney packs)
+
+| Piece | Menu (GameObject ▸ Design Kit) | Tune in |
+|---|---|---|
+| Spike Trap (timed) | Traps & Tools | Trap Timing Data (safe · warning · danger seconds), Hazard Data |
+| Saw | Traps & Tools | Hazard Data (`Hazard_Saw`), Mover Data |
+| Conveyor Belt | Traps & Tools | Conveyor Data (speed, carries boxes); optional *Runs while* condition |
+| Ladder | Traps & Tools | Player Data ▸ Climb Speed. Blue arrow points away from the wall |
+| Crate (breakable) | Traps & Tools | Hits To Break, Reward + Count, Feedback |
+| Chest | Traps & Tools | *Only works when* (e.g. Keys ≥ 1), Use Up Key, Reward |
+| Blaster · Target | Gameplay | Blaster Data (rate, dart speed, range, aim help, ammo, defeats enemies); Target: Hits To Break, Reset After |
+| Brick Pile · Build Grid | Gameplay | Grid: cells, stack height, Counter Variable, Target + *When complete* |
+| Rope · Rope Socket | Gameplay | Rope Data (length, sag, stiffness, pull-back); Socket: *Then do…* on plug, *When unplugged* |
+| Floor Button · Sliding Door | Puzzle · Sensors / Reactors | Sliding Door: panels + open offset, speed, *When…* |
+| Number Block · Answer Slot | Learning | Answer (label, value, is correct) on the block; the slot sends it to the Challenge |
+| Answer (any sensor) | Component ▸ Design Kit ▸ Learning | add to a Lever, Rope Socket or Target to make it a challenge answer |
+| Carryable (Pick Up) | Component ▸ Design Kit ▸ Sensors | make any Rigidbody object something the player can carry with E |
+| Outline | Feedback (Component ▸ Design Kit ▸ Feedback ▸ Outline) | *Always* or *Player is near*; colour and width in `Rendering/DK_OutlineSettings`. Interactables outline themselves while E would use them (Game Feel Data ▸ Outline Focused) |
+| UI Skin | `Data/Resources/DK_UISkin` | the HUD/menu look (Kenney UI Pack sprites, Kenney Future fonts, UI sounds). Then *Rebuild HUD & Screens* |
+
+Prefabs built from Blockout shapes in older kits are upgraded once (label `DKv2`) by Build Everything; your own prefabs and data assets are kept.
+Every Kenney model is a `.glb` in `Assets/_StarterKit/3rdParty/KenneyNL/<pack>/Models`: drag one into your level for decoration,
+or replace a prefab's `Model · …` child with another one.
 
 Your own game goes in `Assets/MyGame`: **Design Kit ▸ New Level for My Game…** (see [BUILD_YOUR_GAME.md](BUILD_YOUR_GAME.md)).
 
@@ -156,4 +184,5 @@ Your own game goes in `Assets/MyGame`: **Design Kit ▸ New Level for My Game…
 | Nothing happens when I press E | are you within the interact range (Game Feel Data)? Is "Only works when" true? |
 | Pink materials | URP is not active: check *Project Settings ▸ Graphics* uses `PC_RPAsset` |
 | Thai text shows boxes | known limitation, see ticket T-004 |
+| No outline on levers | the free *Linework Lite* package must be in the project; then **Design Kit ▸ Tools ▸ Set Up Outlines** |
 | I changed a prefab and Build Everything didn't overwrite it | by design; delete the prefab/asset to regenerate it |

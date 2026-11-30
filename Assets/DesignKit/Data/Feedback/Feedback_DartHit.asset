@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 947fc63b83af40859ae79f340c11bd86, type: 3}
+  m_Name: Feedback_DartHit
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKFeedbackData
+  eventName: Dart hit
+  kind: 2
+  playerLearns: My dart hit something.
+  particles: {fileID: 0}
+  popText: 
+  punchAmount: 0
+  screenFlash: 0
+  color: {r: 0, g: 0, b: 0, a: 0}
+  sound: {fileID: 8300000, guid: 53ab9cc6955a6f84d977c0995b5bb5d8, type: 3}
+  variations:
+  - {fileID: 8300000, guid: 3c2064de73be8df45b4020af46de996e, type: 3}
+  - {fileID: 8300000, guid: 06429f06b69b24b4eb61e963af80937b, type: 3}
+  - {fileID: 8300000, guid: daabd1b4521e77049913f2e566b9374b, type: 3}
+  volume: 0.9
+  pitchRange: {x: 1.1, y: 1.3}
+  rumbleLow: 0
+  rumbleHigh: 0
+  rumbleSeconds: 0.15
+  cameraShake: 0
+  hitStopSeconds: 0

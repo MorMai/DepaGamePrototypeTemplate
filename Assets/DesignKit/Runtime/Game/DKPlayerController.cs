@@ -140,12 +140,18 @@ namespace DepaGame.DesignKit
 
             bool grounded = m_Controller.isGrounded;
 
+            if (UpdateClimb(dt, grounded))
+            {
+                return;
+            }
+
             HandleHorizontal(dt, grounded);
             HandleJump(dt, grounded);
             HandleGravity(dt, grounded);
 
             Vector3 platformDelta = PlatformDelta();
-            Vector3 motion = (m_Horizontal + m_Knockback) * dt + Vector3.up * (m_Vertical * dt) + platformDelta;
+            Vector3 motion = (m_Horizontal + m_Knockback) * dt + Vector3.up * (m_Vertical * dt) + platformDelta + m_ExternalMotion;
+            m_ExternalMotion = Vector3.zero;
             if (!grounded && m_Vertical < 0f)
             {
                 m_FallSpeedBeforeLanding = -m_Vertical;
@@ -164,6 +170,89 @@ namespace DepaGame.DesignKit
             {
                 DKGame.Instance.PlayerFell(this);
             }
+        }
+
+        // ---------------------------------------------------------------- ladders
+
+        private DKLadder m_Ladder;
+        private bool m_Climbing;
+
+        public bool IsClimbing
+        {
+            get { return m_Climbing; }
+        }
+
+        /// <summary>Called by a Ladder while the player is inside its zone.</summary>
+        public void EnterLadder(DKLadder ladder)
+        {
+            m_Ladder = ladder;
+        }
+
+        public void ExitLadder(DKLadder ladder)
+        {
+            if (m_Ladder != ladder) return;
+            m_Ladder = null;
+            m_Climbing = false;
+        }
+
+        /// <summary>Push toward the ladder to climb, away to go down, Jump to let go. Returns true while climbing.</summary>
+        private bool UpdateClimb(float dt, bool grounded)
+        {
+            if (m_Ladder == null || m_Dead)
+            {
+                m_Climbing = false;
+                return false;
+            }
+
+            Vector2 raw = m_ControlLocked ? Vector2.zero : DKInput.MoveValue;
+            Vector3 input = new Vector3(raw.x, 0f, raw.y);
+            if (m_View != null) input = Quaternion.Euler(0f, m_View.eulerAngles.y, 0f) * input;
+            Vector3 into = m_Ladder.ClimbDirection;
+            float climb = Vector3.Dot(input, into);
+
+            if (!m_Climbing)
+            {
+                if (climb < 0.5f) return false;
+                m_Climbing = true;
+                m_Vertical = 0f;
+                m_Horizontal = Vector3.zero;
+            }
+
+            if (!m_ControlLocked && DKInput.Jump.WasPressedThisFrame())
+            {
+                m_Climbing = false;
+                m_Horizontal = -into * D.moveSpeed * 0.6f;
+                DoJump(0.6f);
+                return false;
+            }
+
+            Vector3 motion = Vector3.up * (Mathf.Clamp(climb, -1f, 1f) * D.climbSpeed * dt);
+
+            // Stay lined up with the ladder.
+            Vector3 toLine = m_Ladder.ClosestPointOnLine(transform.position) - transform.position;
+            toLine.y = 0f;
+            motion += toLine * Mathf.Clamp01(dt * 8f);
+
+            // Top: step over onto the ledge. Bottom: let go when standing on the ground.
+            if (climb > 0f && transform.position.y >= m_Ladder.TopY - 0.15f)
+            {
+                motion += into * 1.2f + Vector3.up * 0.3f;
+                m_Climbing = false;
+            }
+            else if (climb < 0f && grounded)
+            {
+                m_Climbing = false;
+            }
+
+            motion += m_ExternalMotion;
+            m_ExternalMotion = Vector3.zero;
+            m_Controller.Move(motion);
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(into), dt * 12f);
+            m_Vertical = 0f;
+            m_FallSpeedBeforeLanding = 0f;
+            HandleEffects(dt);
+            HandleInvulnerability(dt);
+            return true;
         }
 
         private void HandleHorizontal(float dt, bool grounded)
@@ -438,6 +527,14 @@ namespace DepaGame.DesignKit
         }
 
         // ---------------------------------------------------------------- public API
+
+        private Vector3 m_ExternalMotion;
+
+        /// <summary>Moves the player this frame on top of its own movement (conveyor belts, a taut rope pulling back).</summary>
+        public void AddExternalMotion(Vector3 delta)
+        {
+            m_ExternalMotion += delta;
+        }
 
         /// <summary>Hurts the player. Returns true if the hit counted (not invulnerable).</summary>
         public bool Damage(int amount, Vector3 fromPosition)

@@ -1,7 +1,9 @@
 # Lecture → Prototype alignment
 
 Every topic in `DepaGameDesign1–5.pdf`, and which component supports it. The lectures teach the ideas; the prototype only shows
-the components (in the **Component Gallery**, rooms `G1`–`G6`) that learners use to build their own game.
+the components (in the **Component Gallery**, rooms `G1`–`G8`) that learners use to build their own game.
+Room 9 (`99_BuildYourGame`) turns the assignment into stations: concept → level sketch → first level → blockout → puzzle →
+own data → playtest → *Prepare My Game for Submission* (build + zip).
 **✓** = a component for it, shown in a gallery room · **◐** = supported by a tool or asset, the learner does the work · **—** = not in the prototype (lecture theory, or done outside Unity: Canva, Meshy, Mixamo…).
 
 ## Design rules derived from the lectures
@@ -12,7 +14,7 @@ These rules came out of the audit. They are enforced in code reviews (see `CLAUD
 |---|---|---|
 | Every tunable number or sound lives in a data asset, not in code or on a component | L3.4 *Keep your game's numbers out of the code* | `DKDataAsset` subclasses; components hold wiring only; no fallback literals (`XData.Default`) |
 | Many objects share one asset | L3.4 *Many objects can share one asset* | Feedback/Item/Hazard/Mover data are referenced, never copied; the Inspector shows *Used by N objects* |
-| Same hint, same behaviour everywhere | L2.2 *Consistency* | Signifier look, interact range, plate colours, message timing live in one `Game Feel Data` |
+| Same hint, same behaviour everywhere | L2.2 *Consistency* | Signifier look, interact range, plate colours, message timing, the outline on the focused interactable live in one `Game Feel Data` + one outline settings asset |
 | Every event answers back | L1.3 *Every event needs a sound*, L2.3 | Components warn when feedback is missing; `Feedback Data` warns with fewer than 2 channels |
 | Mistakes aren't fatal | L2.2 *Forgiveness* | checkpoints, coyote time, jump buffer, returning platforms, safety water (G6) |
 | Requirements are testable | L1.4 | numbers in Player Data mirror the slide (2.5 m peak, 0.4 s, 70% air jump); Game Concept warns about requirements without numbers |
@@ -26,12 +28,12 @@ These rules came out of the audit. They are enforced in code reviews (see `CLAUD
 | 1.1 Toy vs game: goal + rules | lecture; Goal Flag + Level Data give a level its goal and rules | ◐ |
 | 1.1 Idea → concept; a concept answers 3 questions | `Game Concept` asset: an example (start room, example Title) and the learner's own `MyGame_Concept` (their Title screen) | ◐ |
 | 1.1 Core loop Action → Feedback → Reward → Progression | Jump → land sound + dust (Feedback Data) → coin +1 (Item Data) → next area / next level (Level Data) | ✓ |
-| 1.1 One-Page Concept template | `Game Concept` asset fields match the template | ◐ |
+| 1.1 One-Page Concept template | `Game Concept` asset fields match the template; Room 9 station 1 shows the example | ◐ |
 | 1.2 Story elements; mechanics fit the story | `Game Concept ▸ Mechanics Mapping` (mechanic · serves goal · story reason) | ◐ |
 | 1.2 Mechanics vs rules; one mechanic, different rules | Bounce pad station (Bounce Pad Data changes the rule); Player Data `maxJumps` | ✓ |
 | 1.2 Common mechanics: jump, run, collect, attack, avoid, puzzle | Player, Collectible, stomp an enemy, Hazard, switch puzzles | ✓ |
 | 1.3 Level structure Start → Challenge → Reward → Goal | `Level Beat` labels (G1); the learner builds the structure in their own level | ◐ |
-| 1.3 Teach → Test → Twist | lecture; `Level Beat` labels Teach / Test / Twist; the platform pieces in G1 | ◐ |
+| 1.3 Teach → Test → Twist | `Level Beat` labels Teach / Test / Twist; Room 9 stations 2 (sketch as beats) and 4 (a Teach → Test pair) | ◐ |
 | 1.3 Visual direction: warm = safe, cool/dark = danger, contrast shows the path | blockout materials: warm ground and path, dark violet danger | ✓ |
 | 1.3 BGM / SFX / feedback; every event needs a sound | `Level Data ▸ music`; Feedback Data per event; warnings | ✓ |
 | 1.3 Damage = low hit + short pause | `Feedback_Damage`: low-pitch hit, red flash, rumble, **hit-stop 0.08 s** | ✓ |
@@ -46,13 +48,13 @@ These rules came out of the audit. They are enforced in code reviews (see `CLAUD
 | 2.1 Goal / motivation / expectation | objective text on the HUD from Level Data (G4); Signpost | ✓ |
 | 2.1 Player journey Start → Game Play → Challenge → Reward → Finish, emotions, pain point | `Level Beat ▸ Journey stage` + `Pain point` flag (red label) | ✓ |
 | 2.2 Clarity · Consistency · Feedback · Forgiveness | HUD objective · Game Feel Data · Feedback Data · checkpoints, coyote time, returning platforms | ✓ |
-| 2.2 Affordance & signifier | `Signifier` (pulse + ▼ marker) on the lever vs a plain crate (G4) | ✓ |
+| 2.2 Affordance & signifier | `Signifier` (pulse + ▼ marker) on the lever vs a plain crate (G4); every interactable gets an outline while E would use it; `Outline` component for anything else | ✓ |
 | 2.2 Common problems (complex menus, lost players, overload) | max-2-press screen flow; objective always visible; item slot only when needed | ✓ |
 | 2.3 Input → feedback → decision; game feel / juice | squash & stretch, particles, number pop, camera shake, hit-stop | ✓ |
 | 2.3 Visual / audio / haptic channels | Feedback Data channels (gamepad rumble) | ✓ |
 | 2.3 Positive vs negative; negative should teach | `kind` + *player learns* field; red flash + clear message | ✓ |
 | 2.3 Feedback design template (event, +/−, visual, audio, haptic, player learns) | one `Feedback Data` asset = one template row | ✓ |
-| 2.4 Screens: Title, Main Menu, Gameplay (HUD), Pause, Settings, Game Over, Result | example `00_Title` (Title → Main Menu → Settings) + `Screens & HUD` (G4); learners get their own `MyGame_Title` | ✓ |
+| 2.4 Screens: Title, Main Menu, Gameplay (HUD), Pause, Settings, Game Over, Result | example `00_Title` (Title → Main Menu → Settings / Credits) + `Screens & HUD` (G4); learners get their own `MyGame_Title` | ✓ |
 | 2.4 Diegetic vs non-diegetic UI | world signposts (diegetic-style) vs HUD overlay | ✓ |
 | 2.4 HUD: health, score, objective, item; corners for status; centre clear | `Screens & HUD` default layout | ✓ |
 | 2.4 Every screen needs a way back; max 2 presses to play | Pause → Resume / Settings / Restart / Quit; Settings → Back; Game Over → Retry / Hub | ✓ |
@@ -129,3 +131,6 @@ Problems found while checking the design against the lectures, and how they were
     The prototype's job is narrower: show each component and how to use it, so learners build their own game.
     Fix: the **Component Gallery** (G1–G6), one station per component with *Does · Add · Tune*; the start room has no
     progression stars; the Title scene is labelled as an example; learners get their own title screen and blank concept.
+13. **(2026-11-30) The assignment had no in-game path and no hand-in step.** The Sandbox door only offered an empty level.
+    Fix: Room 9 *Build Your Game* (one station per assignment step + a practice pad) and *Design Kit ▸ Prepare My Game for
+    Submission…* (checks, build list, build, `SUBMISSION.txt`, zip). Kenney credits on the title screen and in the start room.

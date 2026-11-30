@@ -28,7 +28,7 @@ namespace DepaGame.DesignKit
             DKUtil.EnsureTrigger(gameObject, Vector3.one, Vector3.zero);
         }
 
-        private void Awake()
+        protected virtual void Awake()
         {
             DKUtil.EnsureTrigger(gameObject, Vector3.one, Vector3.zero);
         }
@@ -46,10 +46,16 @@ namespace DepaGame.DesignKit
             }
         }
 
+        /// <summary>True while it hurts. Timed traps override this (spikes down = safe).</summary>
+        public virtual bool IsDangerousNow()
+        {
+            return activeWhen.Evaluate();
+        }
+
         private void Hit(Collider other)
         {
             DKPlayerController player = PlayerOf(other);
-            if (player == null || !activeWhen.Evaluate())
+            if (player == null || !IsDangerousNow())
             {
                 return;
             }

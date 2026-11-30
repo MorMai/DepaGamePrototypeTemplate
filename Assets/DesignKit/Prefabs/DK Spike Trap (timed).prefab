@@ -1,0 +1,159 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6026649437630368395
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2777525932541993224}
+  - component: {fileID: 7445250550733543902}
+  - component: {fileID: 2034139913922249815}
+  m_Layer: 0
+  m_Name: DK Spike Trap (timed)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2777525932541993224
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6026649437630368395}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6597813191098828119}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &7445250550733543902
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6026649437630368395}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 0.8, z: 2}
+  m_Center: {x: 0, y: 0.45, z: 0}
+--- !u!114 &2034139913922249815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6026649437630368395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa6c677d445656e4bb9822802a6361dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKTimedTrap
+  data: {fileID: 11400000, guid: 1e6eced847101324f8382375ed440b8f, type: 2}
+  activeWhen:
+    match: 0
+    conditions: []
+  timing: {fileID: 11400000, guid: a6dfafe1517188348b84d785ebc95b46, type: 2}
+  startDelay: 0
+  spikes: {fileID: 1704725752647842826}
+--- !u!1001 &1111157211293677551
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2777525932541993224}
+    m_Modifications:
+    - target: {fileID: -7438828851208320027, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: -7296141103649640454, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_Name
+      value: "Model \xB7 trap-spikes-large"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: -5233185484395129875, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+--- !u!4 &1704725752647842826 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7438828851208320027, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+  m_PrefabInstance: {fileID: 1111157211293677551}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6597813191098828119 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6123694531399447224, guid: af6fa8bfbe83407c92e2922e4fe30e8c, type: 3}
+  m_PrefabInstance: {fileID: 1111157211293677551}
+  m_PrefabAsset: {fileID: 0}

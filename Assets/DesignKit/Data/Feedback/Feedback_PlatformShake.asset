@@ -20,7 +20,8 @@ MonoBehaviour:
   punchAmount: 0
   screenFlash: 0
   color: {r: 0, g: 0, b: 0, a: 0}
-  sound: {fileID: 8300000, guid: 69bbcc124d99d52498b6af989824ac2d, type: 3}
+  sound: {fileID: 8300000, guid: 01a1fc1d6ee3f9446bc8877ffb85760c, type: 3}
+  variations: []
   volume: 0.9
   pitchRange: {x: 0.95, y: 1.05}
   rumbleLow: 0

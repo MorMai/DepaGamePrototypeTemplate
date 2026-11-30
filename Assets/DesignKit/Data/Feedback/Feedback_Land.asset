@@ -21,6 +21,12 @@ MonoBehaviour:
   screenFlash: 0
   color: {r: 0, g: 0, b: 0, a: 0}
   sound: {fileID: 8300000, guid: 49563ac4187de8140ab65dea4ac6f951, type: 3}
+  variations:
+  - {fileID: 8300000, guid: cfbd0c504419b264fae23df0ace9fdbb, type: 3}
+  - {fileID: 8300000, guid: 05a9e21b47b5cc14299a0e906763a0cd, type: 3}
+  - {fileID: 8300000, guid: 3b9dfc8f050418e4f96715088d040f51, type: 3}
+  - {fileID: 8300000, guid: 4478c5b53ff90c54090a7483e6ceb00c, type: 3}
+  - {fileID: 8300000, guid: b030f2df7bdb3024b9ab2ed9dd73d748, type: 3}
   volume: 0.9
   pitchRange: {x: 0.95, y: 1.05}
   rumbleLow: 0

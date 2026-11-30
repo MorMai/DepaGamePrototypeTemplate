@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3016320b69414ea3a4670b34b64aa4bc, type: 3}
+  m_Name: Challenge_RopeEvenNumber
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKChallengeData
+  objective: {fileID: 11400000, guid: dc6f3c10378802648a10fcffd42d1a9b, type: 2}
+  question: Plug the rope into the EVEN number (E to carry the rope end).
+  mode: 0
+  target: 10
+  picksPerAnswer: 2
+  startDistance: 8
+  correctMessage: 'Yes! {answer} is even. Power on: the door opens!'
+  wrongMessage: '{answer} is odd. Unplug it and try another socket.'
+  hint: 'Hint: even numbers end in 0, 2, 4, 6 or 8.'
+  hintAfterWrong: 2
+  correctFeedback: {fileID: 11400000, guid: a8d42541d62149d42a15f04b6f942472, type: 2}
+  wrongFeedback: {fileID: 11400000, guid: 1dd333c0cdef733408ee7be02e65e290, type: 2}
+  dropWrongPlatforms: 1
+  wrongPlatformReturnSeconds: 3
+  pointsForCorrect: 10
+  firstTryBadge: {fileID: 11400000, guid: 9b9e549964c5ac840a27cded6add40af, type: 2}
+  fastBadge: {fileID: 11400000, guid: a0dece07234f39b44a3612111fa15af0, type: 2}
+  fastSeconds: 20

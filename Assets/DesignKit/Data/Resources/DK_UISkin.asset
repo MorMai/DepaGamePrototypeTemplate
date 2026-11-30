@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b626bcd33e4616c49b7dcbe9b93f99df, type: 3}
+  m_Name: DK_UISkin
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKUISkin
+  panel: {fileID: 21300000, guid: fc290c6354e90884c8a5a72e45066f50, type: 3}
+  panelLight: {fileID: 21300000, guid: d32a5a27737f2eb4182a207782f3c23b, type: 3}
+  panelAccent: {fileID: 21300000, guid: ff0507a3b5005f7458483ad813f9cbcb, type: 3}
+  buttonPrimary: {fileID: 21300000, guid: b30061f1dbca2bc4c92c0532a4931697, type: 3}
+  buttonSecondary: {fileID: 21300000, guid: b1a35460f5294aa4abd58e5e1a4a03ad, type: 3}
+  keyCap: {fileID: 21300000, guid: 11223c7b5cfdbe74eae7e86d1f8084c1, type: 3}
+  heart: {fileID: 21300000, guid: 58c9e51460e70e64fae1ec9705559860, type: 3}
+  coin: {fileID: 21300000, guid: f4b3cb7a92ee4eb4c85986008311713e, type: 3}
+  timer: {fileID: 21300000, guid: 2d820f0c0ccbe544faa612290dae244e, type: 3}
+  star: {fileID: 21300000, guid: 43c165f026fe40646a4988e84378e1fc, type: 3}
+  item: {fileID: 21300000, guid: 2b04ce5882a144c408039d0a0c840dda, type: 3}
+  speech: {fileID: 21300000, guid: f05c2a7114883874a8418089e33b55fb, type: 3}
+  titleFont: {fileID: 11400000, guid: 8f5ed5250fbde8f479187c907f636284, type: 2}
+  bodyFont: {fileID: 11400000, guid: 31c74f44c0fa7214da42dafaaf56acfc, type: 2}
+  panelColor: {r: 1, g: 1, b: 1, a: 1}
+  textOnPanel: {r: 1, g: 1, b: 1, a: 1}
+  textOnLight: {r: 0.16, g: 0.2, b: 0.32, a: 1}
+  textOnAccent: {r: 0.29, g: 0.2, b: 0.04, a: 1}
+  outline: {r: 0.1, g: 0.14, b: 0.27, a: 1}
+  heartFull: {r: 0.95, g: 0.3, b: 0.35, a: 1}
+  heartEmpty: {r: 0.2, g: 0.24, b: 0.38, a: 0.7}
+  backdrop: {r: 0.04, g: 0.08, b: 0.2, a: 0.72}
+  cornerScale: 0.8
+  buttonClick: {fileID: 8300000, guid: 2393b834369e01f4ab4480f2a66b2713, type: 3}
+  buttonHover: {fileID: 8300000, guid: e794dd91cb6d5e14f8302ca620dc318f, type: 3}
+  messagePop: {fileID: 8300000, guid: 8dfcfe87b66f8754fb800c636ac174a7, type: 3}

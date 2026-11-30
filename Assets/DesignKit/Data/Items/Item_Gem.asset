@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKItemData
   displayName: Gem
   value: 1
-  pickupFeedback: {fileID: 11400000, guid: 28d6b4d73e7003d41b45a82bf3b1fa53, type: 2}
+  pickupFeedback: {fileID: 11400000, guid: 58a144e283dbcda478de2bf527211873, type: 2}
   icon: {fileID: 0}
   spinSpeed: 90
   bobHeight: 0.25

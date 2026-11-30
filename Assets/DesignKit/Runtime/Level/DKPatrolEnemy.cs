@@ -120,10 +120,12 @@ namespace DepaGame.DesignKit
             player.Damage(D.damage, transform.position);
         }
 
-        private void Defeat(DKPlayerController player)
+        /// <summary>Defeats the enemy. player = who stomped it (they bounce); null for darts and other causes.</summary>
+        public void Defeat(DKPlayerController player)
         {
+            if (m_Defeated) return;
             m_Defeated = true;
-            player.Bounce(D.stompBounceHeight);
+            if (player != null) player.Bounce(D.stompBounceHeight);
             if (D.defeatFeedback != null) D.defeatFeedback.Play(transform.position);
             onDefeated.Run(gameObject);
             StartCoroutine(Squash());

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 947fc63b83af40859ae79f340c11bd86, type: 3}
+  m_Name: Feedback_TrapWarn
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKFeedbackData
+  eventName: Spikes about to rise
+  kind: 1
+  playerLearns: 'Warning: get off now.'
+  particles: {fileID: 0}
+  popText: 
+  punchAmount: 0
+  screenFlash: 0
+  color: {r: 0, g: 0, b: 0, a: 0}
+  sound: {fileID: 8300000, guid: b5c5c3e94c2d97f4a97ce09541c9c10b, type: 3}
+  variations: []
+  volume: 0.9
+  pitchRange: {x: 0.95, y: 1.05}
+  rumbleLow: 0
+  rumbleHigh: 0
+  rumbleSeconds: 0.15
+  cameraShake: 0
+  hitStopSeconds: 0

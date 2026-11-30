@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 947fc63b83af40859ae79f340c11bd86, type: 3}
+  m_Name: Feedback_BlasterFire
+  m_EditorClassIdentifier: DepaGame.DesignKit::DepaGame.DesignKit.DKFeedbackData
+  eventName: Blaster fired
+  kind: 2
+  playerLearns: I shot a dart.
+  particles: {fileID: 0}
+  popText: 
+  punchAmount: 0
+  screenFlash: 0
+  color: {r: 0, g: 0, b: 0, a: 0}
+  sound: {fileID: 8300000, guid: 0311f490b3936344dadecfdd97f0428f, type: 3}
+  variations: []
+  volume: 0.9
+  pitchRange: {x: 0.95, y: 1.1}
+  rumbleLow: 0
+  rumbleHigh: 0.15
+  rumbleSeconds: 0.15
+  cameraShake: 0
+  hitStopSeconds: 0

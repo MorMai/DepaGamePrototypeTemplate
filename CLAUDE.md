@@ -36,7 +36,10 @@ Audience: game-design learners and teachers, not programmers. Everything must be
 5. **Feedback is data.** Play feedback with `DKFeedbackData.Play(position, punchTarget, valueText)`; never play
    raw sounds/particles from gameplay code.
 6. **Input** comes from `DKInput` (code-defined actions); designers never wire input.
-7. **Colours** come from `DKPalette` (the course slide colours).
+7. **Colours** come from `DKPalette` (the course slide colours). The game UI look comes from the `DKUISkin` asset (Kenney UI Pack).
+8. **Signifiers are consistent.** Interactables outline themselves while focused (`DKOutline.Set`, Game Feel Data ▸ Outline Focused).
+   Outlines draw rendering layer 1 ("DK Outline") through Linework Lite's *Free Outline* feature, set up by `DKOutlineSetup`
+   (found by reflection: the kit must compile and run without the package).
 
 ### Code style
 - Namespace `DepaGame.DesignKit` (runtime) / `DepaGame.DesignKit.Editor` (editor). Class prefix `DK`.
@@ -49,9 +52,12 @@ Audience: game-design learners and teachers, not programmers. Everything must be
 1. Decide its role: sensor, reactor, level piece, data asset, UI.
 2. Put tuning numbers in a new or existing `DKDataAsset`; give it `[DKInfo]`, `[CreateAssetMenu(menuName = "Design Kit/...")]`, `Default`, `Explain()`.
 3. Write the component (`DKInfo`, `AddComponentMenu`, `Explain`, `Validate`, `CollectWiring`).
-4. Prefab: add a builder in `Editor/DKPrefabFactory.cs` and a menu entry in `Editor/DKMenu.cs`.
+4. Prefab: add a builder in `Editor/DKPrefabFactory.cs` (Kenney-model pieces in `DKPrefabFactory.Kenney.cs`) and a menu entry
+   in `Editor/DKMenu.cs`. Use `KModel(pack, model, …)` for Kenney models (`Assets/_StarterKit/3rdParty/KenneyNL`) and
+   `KSound(...)` for Kenney sounds. To change an existing prefab, raise its version in `GetOrBuild(name, build, version)`:
+   Build Everything rebuilds it in place (GUID kept) once.
 5. Sample data: add it in `Editor/DKAssetFactory.cs` (`GetOrCreate`, never overwrite existing assets).
-6. Give it a station in the matching Component Gallery room (`Editor/DKSceneBuilder.Gallery.cs`): demo + sign with
+6. Give it a station in the matching Component Gallery room (`Editor/DKSceneBuilder.Gallery.cs`, `.Gallery2.cs`): demo + sign with
    *Does · Add (menu path) · Tune (data asset)* and the lecture tag. Signs explain the component, not lecture theory.
 7. Update `docs/DESIGN_KIT_GUIDE.md` and `docs/LECTURE_ALIGNMENT.md`.
 
@@ -62,14 +68,25 @@ Audience: game-design learners and teachers, not programmers. Everything must be
 - Hand-edit `.unity` / `.prefab` / `.asset` YAML. Change the builders and re-run **Design Kit ▸ Build Everything**.
 - Move `Assets/TextMesh Pro`, `Assets/Settings` or `Assets/InputSystem_Actions.inputactions` (GUID references).
 - Put Thai text in world-space TMP until a Thai font asset exists (ticket T-004).
+- Commit `Packages/dev.ameye.linework-lite` without checking its licence: it is an Asset Store package (standard EULA).
+- Remove the Kenney credits (title screen *Credits*, start-room sign, `CREDITS.md`).
+
+### Scenes
+`00_Title` → `00_StartHere` (one see-through door per room, built last) → `G1`–`G8` gallery rooms → `99_BuildYourGame`
+(Room 9: the assignment as stations + a practice pad, `Editor/DKSceneBuilder.BuildYourGame.cs`). Renamed or removed
+kit assets go in `DKSceneBuilder.LegacyAssets`; Build Everything deletes them and keeps them out of the build list.
+The hand-in tool is `Editor/DKSubmitWindow.cs` (*Design Kit ▸ Prepare My Game for Submission…*).
 
 ## Verifying changes
 Claude Code cannot run the Unity Editor. Before handing back:
 1. Re-read changed files for Unity API correctness (Unity 6000.3 APIs; `FindFirstObjectByType`, `linearVelocity`, `TextWrappingModes`).
 2. Optional syntax/type check with Mono if available: compile `Assets/DesignKit/Runtime/**/*.cs` against Unity stubs.
 3. Tell the user exactly what to test in the Editor: which menu to run, which scene to play, what to look for.
-4. Prefabs are never rebuilt once they exist. If you changed `DKScreens.BuildDefaultLayout` (HUD/screens), tell the user to run
-   **Design Kit ▸ Rebuild HUD & Screens** and then **Build Everything**. For other prefab builders, they delete that prefab first.
+4. Prefabs are rebuilt only when their builder version is raised (asset label `DKv<n>`). If you changed
+   `DKScreens.BuildDefaultLayout` (HUD/screens), raise the Game Manager version or tell the user to run
+   **Design Kit ▸ Rebuild HUD & Screens**, then **Build Everything**.
+5. When the Editor is available, the release check is: Build Everything → Console has no errors → play `00_Title` and every
+   room → no errors in Play mode → **Design Kit ▸ Tools ▸ Test Build (ticked scenes)** succeeds (writes `Builds/KitTest`).
 
 ## Git
 - Commit with the repository's configured user. **Do not add `Co-Authored-By` or other AI attribution lines.**

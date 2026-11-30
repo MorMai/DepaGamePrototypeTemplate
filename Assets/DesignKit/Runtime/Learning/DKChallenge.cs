@@ -18,14 +18,14 @@ namespace DepaGame.DesignKit
         public DKChallengeData data;
 
         [Tooltip("Wiring: the answers. Empty = Answer Platforms among the children.")]
-        public List<DKAnswerPlatform> answers = new List<DKAnswerPlatform>();
+        public List<DKAnswerBase> answers = new List<DKAnswerBase>();
 
         [Header("Wiring: what happens in the level")]
         [Tooltip("e.g. turn Switch 'Bridge' ON (the bridge appears).")]
         public DKActionList onCorrect = new DKActionList();
         public DKActionList onWrong = new DKActionList();
 
-        private readonly List<DKAnswerPlatform> m_Picks = new List<DKAnswerPlatform>();
+        private readonly List<DKAnswerBase> m_Picks = new List<DKAnswerBase>();
         private Transform m_Player;
         private bool m_Started;
         private bool m_Solved;
@@ -48,7 +48,7 @@ namespace DepaGame.DesignKit
         {
             if (answers.Count == 0)
             {
-                answers.AddRange(GetComponentsInChildren<DKAnswerPlatform>());
+                answers.AddRange(GetComponentsInChildren<DKAnswerBase>());
             }
 
             for (int i = 0; i < answers.Count; i++)
@@ -106,8 +106,8 @@ namespace DepaGame.DesignKit
             }
         }
 
-        /// <summary>Called by an Answer Platform when the player lands on it.</summary>
-        public void OnAnswerStepped(DKAnswerPlatform platform)
+        /// <summary>Called by an answer when the player gives it (lands on a platform, pulls a lever, plugs a rope…).</summary>
+        public void OnAnswerStepped(DKAnswerBase platform)
         {
             if (m_Solved)
             {
@@ -134,7 +134,7 @@ namespace DepaGame.DesignKit
             }
 
             m_Picks.Add(platform);
-            platform.SetLook(DKAnswerPlatform.Look.Selected);
+            platform.SetLook(DKAnswerLook.Selected);
             if (m_Picks.Count < d.picksPerAnswer)
             {
                 return;
@@ -167,7 +167,7 @@ namespace DepaGame.DesignKit
             {
                 m_Solved = true;
                 m_WrongInARow = 0;
-                for (int i = 0; i < m_Picks.Count; i++) m_Picks[i].SetLook(DKAnswerPlatform.Look.Correct);
+                for (int i = 0; i < m_Picks.Count; i++) m_Picks[i].SetLook(DKAnswerLook.Correct);
                 DKScreens.ShowMessage(d.Format(d.correctMessage, answer));
                 if (d.correctFeedback != null) d.correctFeedback.Play(m_Picks[m_Picks.Count - 1].transform.position);
                 if (d.pointsForCorrect != 0) tracker.AddPoints(d.pointsForCorrect);
@@ -187,8 +187,8 @@ namespace DepaGame.DesignKit
             DKScreens.ShowMessage(message);
             for (int i = 0; i < m_Picks.Count; i++)
             {
-                DKAnswerPlatform p = m_Picks[i];
-                p.SetLook(DKAnswerPlatform.Look.Wrong);
+                DKAnswerBase p = m_Picks[i];
+                p.SetLook(DKAnswerLook.Wrong);
                 if (d.dropWrongPlatforms)
                 {
                     // In 'sum' mode only the last pick drops, so the player keeps their footing on the first.
@@ -201,17 +201,19 @@ namespace DepaGame.DesignKit
             onWrong.Run(gameObject);
 
             // Next attempt starts now.
-            DKRuntime.Run(ResetLooksLater(new List<DKAnswerPlatform>(m_Picks)));
+            DKRuntime.Run(ResetLooksLater(new List<DKAnswerBase>(m_Picks)));
             m_Picks.Clear();
             m_StartTime = Time.time;
         }
 
-        private System.Collections.IEnumerator ResetLooksLater(List<DKAnswerPlatform> picks)
+        private System.Collections.IEnumerator ResetLooksLater(List<DKAnswerBase> picks)
         {
             yield return new WaitForSeconds(0.6f);
             for (int i = 0; i < picks.Count; i++)
             {
-                if (picks[i] != null && !picks[i].IsDropped) picks[i].SetLook(DKAnswerPlatform.Look.Idle);
+                if (picks[i] == null) continue;
+                if (!picks[i].IsDropped) picks[i].SetLook(DKAnswerLook.Idle);
+                picks[i].ResetAfterWrong();
             }
         }
 
@@ -241,8 +243,8 @@ namespace DepaGame.DesignKit
             }
 
             if (data.objective == null) warnings.Add("Challenge Data has no Learning Objective (L5.3: learning first, mechanics second).");
-            int count = answers.Count > 0 ? answers.Count : GetComponentsInChildren<DKAnswerPlatform>().Length;
-            if (count == 0) warnings.Add("No Answer Platforms: add some as children.");
+            int count = answers.Count > 0 ? answers.Count : GetComponentsInChildren<DKAnswerBase>().Length;
+            if (count == 0) warnings.Add("No answers: add Answer Platforms or objects with an Answer component as children.");
             if (onCorrect.IsEmpty) warnings.Add("'On Correct' is empty: what changes in the level when the player is right?");
         }
     }
