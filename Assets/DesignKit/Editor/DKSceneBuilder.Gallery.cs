@@ -418,7 +418,7 @@ namespace DepaGame.DesignKit.Editor
         private static void G4()
         {
             DKAssetFactory.Kit k = DKAssetFactory.Get();
-            const int stations = 5;
+            const int stations = 6;
             Ctx c = Room("G4_FeedbackUI", k.gallery[3], "Room 4 · Feedback & UI",
                 "How the game answers the player: feedback on every event, signifiers on usable things, the HUD and the screens.\n" +
                 "Watch the HUD while you walk.", stations);
@@ -454,6 +454,28 @@ namespace DepaGame.DesignKit.Editor
             Station(c, 5, "L2.4", "Screens: Pause · Settings · Result · Game Over",
                 "Esc: Pause → Settings → Back. The flag: Result. No health left: Game Over. Tab: Teacher View.\n" +
                 "Title and Main Menu: open the 00_Title scene (an example).\nEach screen has one job and a way back.");
+
+            x = Station(c, 6, "L1.3", "Music Change (BGM)",
+                "Walk onto this pad: the music changes, and changes back when you leave.\nTrigger Zone (sensor) turns 'G4_MusicCorner' ON / OFF; " +
+                "Music Change (reactor) plays 'Music_Hub' while it is ON.\nLevel music: Level Data > Music Track. Tune: Music Data (file, volume, fade).");
+            Transform s6 = Group("6 · Music corner", demos);
+            DKSwitch corner = Sw("G4_FeedbackUI", "G4_MusicCorner", "ON while the player stands in the music corner (station 6).");
+            GameObject zone = Place("DK Trigger Zone", s6, new Vector3(x, 0f, k_PadZ));
+            zone.name = "Music corner (Trigger Zone)";
+            BoxCollider zb = zone.GetComponent<BoxCollider>();
+            if (zb == null) zb = zone.AddComponent<BoxCollider>();
+            zb.isTrigger = true;
+            zb.size = new Vector3(8f, 3f, 6f);
+            zb.center = new Vector3(0f, 1.5f, 0f);
+            DKTriggerZone tz = zone.GetComponent<DKTriggerZone>();
+            tz.onActivate.actions.Add(new DKAction { type = DKActionType.SwitchOn, switchAsset = corner });
+            tz.onExit.actions.Add(new DKAction { type = DKActionType.SwitchOff, switchAsset = corner });
+            GameObject musicGo = new GameObject("Music Change (while G4_MusicCorner is ON)");
+            musicGo.transform.SetParent(s6, false);
+            musicGo.transform.position = new Vector3(x, 0f, k_PadZ);
+            DKMusicChange mc = musicGo.AddComponent<DKMusicChange>();
+            mc.music = k.musicHub;
+            mc.when.conditions.Add(IsOn(corner));
 
             Exit(c, stations,
                 "Does: ends the level. This flag needs 6 coins: Level Data > Coin Target (watch the HUD counter).\n" +

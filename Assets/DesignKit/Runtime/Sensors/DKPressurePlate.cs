@@ -90,7 +90,7 @@ namespace DepaGame.DesignKit
             }
 
             DKGameFeelData feel = DKGameFeelData.Active;
-            DKUtil.SetTint(m_TopRenderer, m_Block, m_Pressed ? feel.platePressedColor : feel.plateIdleColor);
+            DKUtil.SetTintGlow(m_TopRenderer, m_Block, m_Pressed ? feel.platePressedColor : feel.plateIdleColor);
         }
 
         public override string Explain()

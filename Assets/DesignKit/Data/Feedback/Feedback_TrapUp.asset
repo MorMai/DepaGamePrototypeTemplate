@@ -22,7 +22,7 @@ MonoBehaviour:
   color: {r: 0, g: 0, b: 0, a: 0}
   sound: {fileID: 8300000, guid: 5c315ecf09983814984468973839cfb6, type: 3}
   variations: []
-  volume: 0.9
+  volume: 0.55
   pitchRange: {x: 0.95, y: 1.05}
   rumbleLow: 0
   rumbleHigh: 0

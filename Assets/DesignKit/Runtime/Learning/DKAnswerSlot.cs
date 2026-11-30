@@ -87,7 +87,7 @@ namespace DepaGame.DesignKit
             m_Hover = hover;
             if (indicator == null) return;
             DKGameFeelData feel = DKGameFeelData.Active;
-            if (hover) DKUtil.SetTint(indicator, m_Block, feel.answerSelectedColor);
+            if (hover) DKUtil.SetTintGlow(indicator, m_Block, feel.answerSelectedColor);
             else Paint(m_Inside.Count > 0);
         }
 
@@ -95,7 +95,7 @@ namespace DepaGame.DesignKit
         {
             if (indicator == null) return;
             DKGameFeelData feel = DKGameFeelData.Active;
-            DKUtil.SetTint(indicator, m_Block, on ? feel.platePressedColor : feel.plateIdleColor);
+            DKUtil.SetTintGlow(indicator, m_Block, on ? feel.platePressedColor : feel.plateIdleColor);
         }
 
         public override string Explain()

@@ -55,7 +55,7 @@ namespace DepaGame.DesignKit
         private int m_Falls;
         private int m_Deaths;
         private bool m_Respawning;
-        private AudioSource m_Music;
+        private static DKMusicData s_SimpleMusic;
 
         /// <summary>The game manager of the open scene, or null.</summary>
         public static DKGame Current
@@ -182,13 +182,32 @@ namespace DepaGame.DesignKit
 
             DKScreens.Ensure();
 
-            if (level != null && level.music != null)
+            PlayLevelMusic();
+        }
+
+        /// <summary>L1.3: the level's BGM through the shared music player (keeps playing across scenes, cross-fades on change).</summary>
+        private void PlayLevelMusic()
+        {
+            if (level == null) return;
+            if (level.musicTrack != null)
             {
-                m_Music = gameObject.AddComponent<AudioSource>();
-                m_Music.clip = level.music;
-                m_Music.loop = true;
-                m_Music.volume = level.musicVolume;
-                m_Music.Play();
+                DKMusicPlayer.Play(level.musicTrack);
+            }
+            else if (level.music != null)
+            {
+                if (s_SimpleMusic == null)
+                {
+                    s_SimpleMusic = ScriptableObject.CreateInstance<DKMusicData>();
+                    s_SimpleMusic.name = level.name + " music";
+                }
+
+                s_SimpleMusic.clip = level.music;
+                s_SimpleMusic.volume = level.musicVolume;
+                DKMusicPlayer.Play(s_SimpleMusic);
+            }
+            else
+            {
+                DKMusicPlayer.Stop(1f);
             }
         }
 

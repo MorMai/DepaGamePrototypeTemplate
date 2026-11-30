@@ -65,6 +65,21 @@ namespace DepaGame.DesignKit
             renderer.SetPropertyBlock(block);
         }
 
+        private static readonly int s_EmissionColor = Shader.PropertyToID("_EmissionColor");
+
+        /// <summary>
+        /// Tint + glow for state colours (plate pressed, socket plugged). The glow only shows on materials with emission
+        /// turned on (the kit's "State colour" material), so the colour stays clear in shadow.
+        /// </summary>
+        public static void SetTintGlow(Renderer renderer, MaterialPropertyBlock block, Color color)
+        {
+            if (renderer == null) return;
+            SetTint(renderer, block, color);
+            renderer.GetPropertyBlock(block);
+            block.SetColor(s_EmissionColor, color * DKGameFeelData.Active.stateGlow);
+            renderer.SetPropertyBlock(block);
+        }
+
         /// <summary>The material's own colour (for blending back to it).</summary>
         public static Color GetBaseColor(Renderer renderer)
         {

@@ -139,7 +139,7 @@ then select it in the Hierarchy to see its Inspector explanation.
 | `G1_LevelPieces` | jump steps (try *PlayerData_Floaty*), checkpoint on the path, moving and falling platforms, bounce pad, push boxes, Level Beats (Scene view), Goal Flag + Level Data |
 | `G2_HazardsItems` | spikes, danger pool, enemy, coins, gems → Variable → reward coins, key → HUD item slot → locked flag |
 | `G3_PuzzleKit` | seven Sensor → Switch → Reactor setups: plate → bridge, lever → door, zone → message, timer → blinking block, AND gate, counter → elevator, rope → socket → sliding door |
-| `G4_FeedbackUI` | coin vs spikes feedback, lever signifier vs plain crate, the HUD driven by Level Data, Esc → Settings, Result |
+| `G4_FeedbackUI` | coin vs spikes feedback, lever signifier vs plain crate, the HUD driven by Level Data, Esc → Settings, Result, a music corner (Trigger Zone → Switch → Music Change) |
 | `G5_Animation` | the Animator window while playing, the scale station, the Animator Reactor drawbridge, the enemy body to swap |
 | `G6_Learning` | the two platform challenges, the three puzzle-answer challenges (levers, number blocks on a slot, rope sockets), Tab → Teacher View, Result → Teacher View → Export CSV, the badge at 2 correct answers |
 | `G7_TrapsTools` | a wave of timed spike traps, a saw, a conveyor to ride, a ladder to climb, crates to break, a chest that needs the key |
@@ -165,6 +165,7 @@ then select it in the Hierarchy to see its Inspector explanation.
 | Answer (any sensor) | Component ▸ Design Kit ▸ Learning | add to a Lever, Rope Socket or Target to make it a challenge answer |
 | Carryable (Pick Up) | Component ▸ Design Kit ▸ Sensors | make any Rigidbody object something the player can carry with E |
 | Outline | Feedback (Component ▸ Design Kit ▸ Feedback ▸ Outline) | *Always* or *Player is near*; colour and width in `Rendering/DK_OutlineSettings`. Interactables outline themselves while E would use them (Game Feel Data ▸ Outline Focused) |
+| Music Change (BGM) | Component ▸ Design Kit ▸ Reactors | Music Data (`Data/Music`: file, volume, fade). Empty *When…* = play from the start; *Return To Previous Music* when the condition turns off. Level music: Level Data ▸ Music Track |
 | UI Skin | `Data/Resources/DK_UISkin` | the HUD/menu look (Kenney UI Pack sprites, Kenney Future fonts, UI sounds). Then *Rebuild HUD & Screens* |
 
 Prefabs built from Blockout shapes in older kits are upgraded once (label `DKv2`) by Build Everything; your own prefabs and data assets are kept.

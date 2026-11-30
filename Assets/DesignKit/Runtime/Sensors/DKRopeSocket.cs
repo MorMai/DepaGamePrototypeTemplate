@@ -101,7 +101,7 @@ namespace DepaGame.DesignKit
             if (indicator == null) return;
             if (m_Block == null) m_Block = new MaterialPropertyBlock();
             DKGameFeelData feel = DKGameFeelData.Active;
-            DKUtil.SetTint(indicator, m_Block, m_Plugged != null ? feel.platePressedColor : feel.plateIdleColor);
+            DKUtil.SetTintGlow(indicator, m_Block, m_Plugged != null ? feel.platePressedColor : feel.plateIdleColor);
         }
 
         public override string Explain()

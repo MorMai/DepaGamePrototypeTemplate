@@ -26,7 +26,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 18d688e43bea4e6498bd7463be2988d4, type: 3}
   - {fileID: 8300000, guid: e9e4cdbc0a04fd841b2a6c5e0de4cda6, type: 3}
   - {fileID: 8300000, guid: 1838c571b01ecac4692f98476b49a136, type: 3}
-  volume: 0.9
+  volume: 0.7
   pitchRange: {x: 0.95, y: 1.1}
   rumbleLow: 0.1
   rumbleHigh: 0.2

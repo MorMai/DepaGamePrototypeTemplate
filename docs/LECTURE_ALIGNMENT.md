@@ -35,7 +35,7 @@ These rules came out of the audit. They are enforced in code reviews (see `CLAUD
 | 1.3 Level structure Start → Challenge → Reward → Goal | `Level Beat` labels (G1); the learner builds the structure in their own level | ◐ |
 | 1.3 Teach → Test → Twist | `Level Beat` labels Teach / Test / Twist; Room 9 stations 2 (sketch as beats) and 4 (a Teach → Test pair) | ◐ |
 | 1.3 Visual direction: warm = safe, cool/dark = danger, contrast shows the path | blockout materials: warm ground and path, dark violet danger | ✓ |
-| 1.3 BGM / SFX / feedback; every event needs a sound | `Level Data ▸ music`; Feedback Data per event; warnings | ✓ |
+| 1.3 BGM / SFX / feedback; every event needs a sound | `Level Data ▸ Music Track` + `Music Change` reactor (G4 music corner); one sound per Feedback Data event, normalised and mixed; warnings | ✓ |
 | 1.3 Damage = low hit + short pause | `Feedback_Damage`: low-pitch hit, red flash, rumble, **hit-stop 0.08 s** | ✓ |
 | 1.3 Level sketch / level map | `Level Beat` (numbered, dotted path in Scene view) | ✓ |
 | 1.4 GDD, 7 sections, idea → feature → requirement, testable requirements | `Game Concept ▸ Mini GDD requirements` (feature · requirement · done when) + warnings | ◐ |
@@ -134,3 +134,7 @@ Problems found while checking the design against the lectures, and how they were
 13. **(2026-11-30) The assignment had no in-game path and no hand-in step.** The Sandbox door only offered an empty level.
     Fix: Room 9 *Build Your Game* (one station per assignment step + a practice pad) and *Design Kit ▸ Prepare My Game for
     Submission…* (checks, build list, build, `SUBMISSION.txt`, zip). Kenney credits on the title screen and in the start room.
+14. **(2026-11-30) Sounds that taught the wrong thing.** The Goal Flag played a falling jingle that reads as Game Over, and the
+    starter coin file was 11 dB quieter than the rest, so coins sounded silent (L1.3 *every event needs a sound*, L2.3 positive
+    feedback). Fix: a rising goal jingle, every feedback clip normalised on import, a kit mix (frequent sounds lower, rewards on
+    top); state colours on plates and buttons no longer multiply into the model texture; indicators are unlit.

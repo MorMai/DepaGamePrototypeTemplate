@@ -29,6 +29,10 @@ namespace DepaGame.DesignKit
         public string hubScene = "00_StartHere";
 
         [Header("Mood (L1.3)")]
+        [Tooltip("This level's background music (a Music Data asset: clip, volume, fade). The same track keeps playing " +
+                 "from one scene to the next; a different one cross-fades. Empty = use Music below, or silence.")]
+        public DKMusicData musicTrack;
+        [Tooltip("Simple version: just a music file (used when Music Track is empty).")]
         public AudioClip music;
         [Range(0f, 1f)] public float musicVolume = 0.5f;
 

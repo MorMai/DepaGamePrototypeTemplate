@@ -196,7 +196,8 @@ namespace DepaGame.DesignKit.Editor
                 fbRopePlug, fbTrapUp, fbTrapWarn, fbBlasterPickup;
 
             // Materials and data for the gameplay pieces
-            public Material rope, portalMask, portalRipple;
+            public Material rope, portalMask, portalRipple, stateTop, indicator;
+            public DKMusicData musicHub, musicRooms;
             public DKRopeData ropeData;
             public DKTrapTimingData trapTiming;
             public DKConveyorData conveyor;
@@ -316,6 +317,7 @@ namespace DepaGame.DesignKit.Editor
             k.fbBlasterPickup = GetOrCreate<DKFeedbackData>(fb + "Feedback_BlasterPickup.asset", f => Fb(f, "Blaster picked up", DKFeedbackKind.Positive, "I can shoot now.",
                 coinFx, "BLASTER!", KSound("Audio-digital-audio/powerUp1"), 1f, 1f, 0.2f, 0.2f, 0f, true, 0f));
             UpgradeFeedbackSounds(k, sCoin, sLand, sBreak, sFall, sJump);
+            FixFeedbackSounds(k);
 
             k.uiSkin = BuildUISkin();
             k.feel = GetOrCreate<DKGameFeelData>(DataRoot + "/Resources/" + DKGameFeelData.ResourceName + ".asset", null);
@@ -372,7 +374,10 @@ namespace DepaGame.DesignKit.Editor
             k.conveyor = GetOrCreate<DKConveyorData>(DataRoot + "/Platforms/Conveyor_Default.asset", c => { c.speed = 2.5f; });
             k.saw = GetOrCreate<DKHazardData>(DataRoot + "/Hazards/Hazard_Saw.asset", h => { h.displayName = "Saw"; h.effect = DKHazardEffect.Damage; h.feedback = k.fbDamage; });
             k.orc = GetOrCreate<DKEnemyData>(DataRoot + "/Enemies/Enemy_Orc.asset", e => { e.displayName = "Orc"; e.defeatFeedback = k.fbEnemyDefeat; });
-            k.rope = Mat("Rope (brown)", new Color(0.62f, 0.42f, 0.25f));
+            k.rope = Mat("Rope (brown)", RopeColor);
+            BrightenRope(k.rope);
+            k.stateTop = StateMat("State colour (plate and button tops)");
+            k.indicator = Mat("Indicator (unlit, no shadow)", Color.white, true);
             k.portalMask = ShaderMat("Portal_Mask (invisible, stencil)", "Design Kit/Portal Mask");
             k.portalRipple = ShaderMat("Portal_Ripple (doorway rings)", "Design Kit/Portal Ripple");
 
@@ -387,6 +392,7 @@ namespace DepaGame.DesignKit.Editor
             k.gallery[6] = GetOrCreate<DKLevelData>(lv + "Level_G7_TrapsTools.asset", l => { l.levelName = "Gallery 7 · Traps & Tools"; l.objective = "Try each trap and tool, then touch the flag"; l.fallCostsHealth = false; });
             k.gallery[7] = GetOrCreate<DKLevelData>(lv + "Level_G8_BlastBuild.asset", l => { l.levelName = "Gallery 8 · Blaster, Bricks & Rope"; l.objective = "Shoot, build and connect, then touch the flag"; l.fallCostsHealth = false; });
             k.levelBuild = GetOrCreate<DKLevelData>(lv + "Level_BuildYourGame.asset", l => { l.levelName = "Room 9 · Build Your Game"; l.objective = "Walk the assignment steps, then touch the flag"; l.fallCostsHealth = false; });
+            BuildMusic(k);
 
             string le = DataRoot + "/Learning/";
             k.objSum10 = GetOrCreate<DKLearningObjective>(le + "Objective_NumberBondsTo10.asset", o => { o.actionVerb = "Choose"; o.content = "two numbers that add up to 10"; o.measure = "in under 10 seconds"; o.targetAccuracy = 80; o.targetSeconds = 10f; });
@@ -480,6 +486,7 @@ namespace DepaGame.DesignKit.Editor
             k.specEnemy = GetOrCreate<DKAssetSpecData>(sp + "AssetSpec_Enemy.asset", s => { s.role = DKAssetSpecData.AssetRole.Enemy; s.minTriangles = 2000; s.maxTriangles = 15000; s.expectedHeight = 0.9f; s.requireHumanoidRig = false; s.loopingClips = new[] { "Idle", "Walk" }; });
             k.specProp = GetOrCreate<DKAssetSpecData>(sp + "AssetSpec_Prop.asset", s => { s.role = DKAssetSpecData.AssetRole.Prop; s.minTriangles = 0; s.maxTriangles = 5000; s.minTextureSize = 512; s.maxTextureSize = 1024; s.expectedHeight = 1f; s.requireHumanoidRig = false; s.loopingClips = new string[0]; });
 
+            AssetDatabase.SaveAssets();
             AssetDatabase.SaveAssets();
             s_Kit = k;
             return k;
@@ -644,6 +651,146 @@ namespace DepaGame.DesignKit.Editor
             AddVariations(k.fbBrickPlace, KSounds("Audio-impact-sounds/impactGeneric_light_00", 1, 4));
             AddVariations(k.fbDartHit, KSounds("Audio-impact-sounds/impactSoft_medium_00", 2, 4));
             AddVariations(k.fbLand, KSounds("Audio-impact-sounds/footstep_grass_00", 0, 4));
+        }
+
+        // ---------------------------------------------------------------- kit v3 fixes (sound, colour, music)
+
+        /// <summary>Warm, light brown: reads as rope in the bright gallery light (the old one went almost black).</summary>
+        private static readonly Color RopeColor = new Color(0.86f, 0.62f, 0.36f);
+        private static readonly Color OldRopeColor = new Color(0.62f, 0.42f, 0.25f);
+
+        private static void BrightenRope(Material m)
+        {
+            if (m == null || !m.HasProperty("_BaseColor")) return;
+            Color c = m.GetColor("_BaseColor");
+            bool old = Mathf.Abs(c.r - OldRopeColor.r) < 0.01f && Mathf.Abs(c.g - OldRopeColor.g) < 0.01f && Mathf.Abs(c.b - OldRopeColor.b) < 0.01f;
+            bool done = m.IsKeywordEnabled("_EMISSION");
+            if (!old && done) return; // a colour someone picked: keep it
+            if (old) m.SetColor("_BaseColor", RopeColor);
+            if (m.HasProperty("_Color")) m.SetColor("_Color", m.GetColor("_BaseColor"));
+            // A line renderer's normals face the camera unevenly; a little self-light keeps the rope from going dark.
+            m.EnableKeyword("_EMISSION");
+            m.SetColor("_EmissionColor", m.GetColor("_BaseColor") * 0.3f);
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+            EditorUtility.SetDirty(m);
+        }
+
+        /// <summary>White lit material with emission switched on, so plates and buttons can glow in their state colour.</summary>
+        private static Material StateMat(string name)
+        {
+            Material m = Mat(name, Color.white);
+            if (m == null || m.IsKeywordEnabled("_EMISSION")) return m;
+            m.SetFloat("_Smoothness", 0.35f);
+            m.EnableKeyword("_EMISSION");
+            m.SetColor("_EmissionColor", Color.black);
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        /// <summary>The two BGM tracks (KK) and which levels use them: the start room and the title get one, every room the other.</summary>
+        private static void BuildMusic(Kit k)
+        {
+            const string music = "Assets/DesignKit/Audio/Music/";
+            AudioClip hub = MusicClip(music + "BGM_Hub_HirusagariKibun_KK.mp3");
+            AudioClip rooms = MusicClip(music + "BGM_Rooms_NichiyouNoGogo_KK.mp3");
+            string dir = DataRoot + "/Music/";
+            k.musicHub = GetOrCreate<DKMusicData>(dir + "Music_Hub.asset", m =>
+            {
+                m.clip = hub; m.volume = 0.4f; m.fadeSeconds = 1.5f;
+                m.credit = "\"Hirusagari Kibun\" (昼下がり気分) by KK";
+            });
+            k.musicRooms = GetOrCreate<DKMusicData>(dir + "Music_Rooms.asset", m =>
+            {
+                m.clip = rooms; m.volume = 0.4f; m.fadeSeconds = 1.5f;
+                m.credit = "\"Nichiyou no Gogo\" (日曜の午後) by KK";
+            });
+            if (k.musicHub.clip == null && hub != null) { k.musicHub.clip = hub; EditorUtility.SetDirty(k.musicHub); }
+            if (k.musicRooms.clip == null && rooms != null) { k.musicRooms.clip = rooms; EditorUtility.SetDirty(k.musicRooms); }
+
+            SetMusic(k.levelHub, k.musicHub);
+            for (int i = 0; i < k.gallery.Length; i++) SetMusic(k.gallery[i], k.musicRooms);
+            SetMusic(k.levelBuild, k.musicRooms);
+        }
+
+        private static void SetMusic(DKLevelData level, DKMusicData track)
+        {
+            if (level == null || level.musicTrack != null || level.music != null) return; // keep a choice someone made
+            level.musicTrack = track;
+            EditorUtility.SetDirty(level);
+        }
+
+        /// <summary>Loads a music file and sets it to stream (long tracks would use a lot of memory decompressed).</summary>
+        private static AudioClip MusicClip(string path)
+        {
+            AudioImporter imp = AssetImporter.GetAtPath(path) as AudioImporter;
+            if (imp == null)
+            {
+                Debug.LogWarning("[Design Kit] Music file not found: " + path);
+                return null;
+            }
+
+            AudioImporterSampleSettings ss = imp.defaultSampleSettings;
+            if (ss.loadType != AudioClipLoadType.Streaming)
+            {
+                ss.loadType = AudioClipLoadType.Streaming;
+                imp.defaultSampleSettings = ss;
+                imp.loadInBackground = true;
+                imp.SaveAndReimport();
+            }
+
+            return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+        }
+
+        /// <summary>
+        /// Kit v3 sound check. The goal used a falling 8-bit jingle that sounds like Game Over; it now rises.
+        /// Every feedback clip is imported normalised (Force To Mono + Normalize), so a quiet file such as the
+        /// starter coin (peak −11 dB) is as loud as the rest and the Volume field sets the mix.
+        /// </summary>
+        private static void FixFeedbackSounds(Kit k)
+        {
+            AudioClip fail = KSound("Audio-music-jingles/8-Bit jingles/jingles_NES00");
+            if (k.fbGoal != null && (k.fbGoal.sound == null || k.fbGoal.sound == fail))
+            {
+                k.fbGoal.sound = KSound("Audio-music-jingles/8-Bit jingles/jingles_NES03");
+                k.fbGoal.pitchRange = new Vector2(1f, 1f);
+                EditorUtility.SetDirty(k.fbGoal);
+            }
+
+            // Once the files are equally loud, frequent sounds sit lower in the mix and rewards sit on top (L1.3).
+            Mix(k.fbLand, 0.35f); Mix(k.fbJump, 0.5f); Mix(k.fbTrapWarn, 0.4f); Mix(k.fbTrapUp, 0.55f);
+            Mix(k.fbFire, 0.5f); Mix(k.fbDartHit, 0.6f); Mix(k.fbPickUp, 0.6f); Mix(k.fbPutDown, 0.6f);
+            Mix(k.fbPress, 0.65f); Mix(k.fbPlatformShake, 0.6f); Mix(k.fbBrickPlace, 0.7f);
+            Mix(k.fbCoin, 0.85f); Mix(k.fbGoal, 1f);
+
+            string[] guids = AssetDatabase.FindAssets("t:DKFeedbackData", new[] { DataRoot + "/Feedback" });
+            for (int i = 0; i < guids.Length; i++)
+            {
+                DKFeedbackData f = AssetDatabase.LoadAssetAtPath<DKFeedbackData>(AssetDatabase.GUIDToAssetPath(guids[i]));
+                if (f == null) continue;
+                Normalise(f.sound);
+                if (f.variations != null) for (int v = 0; v < f.variations.Length; v++) Normalise(f.variations[v]);
+            }
+        }
+
+        /// <summary>Sets a feedback volume only while it still has the kit's original 0.9, so a mix you tuned is kept.</summary>
+        private static void Mix(DKFeedbackData f, float volume)
+        {
+            if (f == null || Mathf.Abs(f.volume - 0.9f) > 0.001f) return;
+            f.volume = volume;
+            EditorUtility.SetDirty(f);
+        }
+
+        private static void Normalise(AudioClip clip)
+        {
+            if (clip == null) return;
+            AudioImporter imp = AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(clip)) as AudioImporter;
+            if (imp == null || imp.forceToMono) return;
+            imp.forceToMono = true; // Unity normalises the peak when it mixes to mono (Normalize is on by default)
+            SerializedObject so = new SerializedObject(imp);
+            SerializedProperty n = so.FindProperty("m_Normalize");
+            if (n != null && !n.boolValue) { n.boolValue = true; so.ApplyModifiedPropertiesWithoutUndo(); }
+            imp.SaveAndReimport();
         }
 
         private static void Swap(DKFeedbackData f, AudioClip oldClip, AudioClip newClip, float pitchMin, float pitchMax)

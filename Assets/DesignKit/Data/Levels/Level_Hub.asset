@@ -21,5 +21,6 @@ MonoBehaviour:
   fallCostsHealth: 0
   nextScene: 
   hubScene: 00_StartHere
+  musicTrack: {fileID: 11400000, guid: 4e8ae74a21621b9408d5061a3e4bea66, type: 2}
   music: {fileID: 0}
   musicVolume: 0.5

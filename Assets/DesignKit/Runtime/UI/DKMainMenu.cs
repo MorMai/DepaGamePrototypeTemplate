@@ -32,6 +32,7 @@ namespace DepaGame.DesignKit
             "3D models, UI, icons, sounds and music: Kenney · www.kenney.nl (CC0)\n" +
             "Platformer Kit, Prototype Kit, Blaster Kit, Brick Kit, Factory Kit, Mini Dungeon, Mini Arena, Mini Arcade, Mini Characters, " +
             "Cube Pets, UI Pack, Game Icons, Emotes, Particle Pack and the Kenney audio packs. Thank you, Kenney!\n\n" +
+            "Music: \"Hirusagari Kibun\" and \"Nichiyou no Gogo\" by KK\n" +
             "Starter Kit 3D Platformer (Unity port): Frédéric Batardy · Outlines: Linework Lite by Alexander Ameye\n\n" +
             "Your game: add your name and your team here.";
 

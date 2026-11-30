@@ -14,6 +14,7 @@ namespace DepaGame.DesignKit.Editor
     {
         private const int V2 = 2;
         private const int V3 = 3;
+        private const int V4 = 4;
 
         // ---------------------------------------------------------------- helpers
 
@@ -48,6 +49,65 @@ namespace DepaGame.DesignKit.Editor
             }
 
             return null;
+        }
+
+        /// <summary>
+        /// Kit v3: a plate or button top that changes colour gets the kit's white "State colour" material, so the state colour
+        /// (Game Feel Data: idle orange → pressed green) shows true instead of being multiplied into the model's red texture.
+        /// </summary>
+        private static void StateTop(Transform top, DKAssetFactory.Kit k)
+        {
+            if (top == null || k.stateTop == null) return;
+            Renderer r = top.GetComponent<Renderer>();
+            if (r == null) return;
+            Material[] mats = new Material[Mathf.Max(1, r.sharedMaterials.Length)];
+            for (int i = 0; i < mats.Length; i++) mats[i] = k.stateTop;
+            r.sharedMaterials = mats;
+        }
+
+        /// <summary>
+        /// Kit v3: indicators (checkpoint ring, socket light, grid cells) are signs, not scenery: unlit, so they keep their full
+        /// colour in shadow, and they neither cast nor receive shadows. keepTexture copies the model's own colours.
+        /// </summary>
+        private static void Indicator(GameObject root, Material plain, bool keepTexture)
+        {
+            if (root == null) return;
+            Renderer[] rs = root.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < rs.Length; i++)
+            {
+                Renderer r = rs[i];
+                Material[] src = r.sharedMaterials;
+                Material[] mats = new Material[src.Length];
+                for (int m = 0; m < src.Length; m++) mats[m] = keepTexture ? UnlitCopy(src[m], plain) : plain;
+                r.sharedMaterials = mats;
+                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                r.receiveShadows = false;
+            }
+        }
+
+        private static readonly string[] k_TextureProps = { "baseColorTexture", "_BaseMap", "_MainTex", "_BaseColorMap" };
+
+        /// <summary>An unlit copy of a model material (same texture), saved next to the kit's materials.</summary>
+        private static Material UnlitCopy(Material src, Material fallback)
+        {
+            if (src == null) return fallback;
+            Texture tex = null;
+            for (int i = 0; i < k_TextureProps.Length && tex == null; i++)
+            {
+                if (src.HasProperty(k_TextureProps[i])) tex = src.GetTexture(k_TextureProps[i]);
+            }
+
+            if (tex == null) return fallback;
+            string path = DKAssetFactory.MaterialRoot + "/Indicator_" + tex.name + " (unlit).mat";
+            Material m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m != null) return m;
+            Shader unlit = Shader.Find("Universal Render Pipeline/Unlit");
+            if (unlit == null) return fallback;
+            m = new Material(unlit);
+            m.SetTexture("_BaseMap", tex);
+            m.SetColor("_BaseColor", Color.white);
+            AssetDatabase.CreateAsset(m, path);
+            return m;
         }
 
         private static BoxCollider Box(GameObject go, Vector3 size, Vector3 center, bool trigger)
@@ -180,12 +240,13 @@ namespace DepaGame.DesignKit.Editor
                 }
 
                 Box(go, new Vector3(1.6f, 0.8f, 1.6f), new Vector3(0f, 0.4f, 0f), true);
+                StateTop(top, k);
                 DKPressurePlate plate = go.AddComponent<DKPressurePlate>();
                 plate.who = DKWho.PlayerOrRigidbody;
                 plate.plateTop = top;
                 plate.feedback = k.fbPress;
                 return go;
-            }, V2);
+            }, V3);
         }
 
         public static GameObject Lever(DKAssetFactory.Kit k)
@@ -267,6 +328,7 @@ namespace DepaGame.DesignKit.Editor
                 DKCheckpoint cp;
                 if (ring != null && flag != null)
                 {
+                    Indicator(ring, k.indicator, true);
                     Transform spin = FindDeep(ring.transform, "rotate-y");
                     if (spin != null)
                     {
@@ -294,7 +356,7 @@ namespace DepaGame.DesignKit.Editor
                 cp.onlyOnce = true;
                 cp.feedback = k.fbCheckpoint;
                 return go;
-            }, V2);
+            }, V3);
         }
 
         // ---------------------------------------------------------------- new pieces (Traps & Tools, Blaster, Bricks, Rope, Prototype)
@@ -622,16 +684,18 @@ namespace DepaGame.DesignKit.Editor
                 g.maxStack = 4;
                 g.target = 6;
                 g.placeFeedback = k.fbBrickPlace;
+                Material cell = DKAssetFactory.Mat("Indicator yellow (unlit, no shadow)", DKPalette.Yellow, true);
                 for (int x = 0; x < g.cells.x; x++)
                 {
                     for (int z = 0; z < g.cells.y; z++)
                     {
-                        Cube("Cell marker " + x + "," + z, go.transform, new Vector3(x + 0.5f, 0.02f, z + 0.5f), new Vector3(0.9f, 0.04f, 0.9f), k.interactive, false);
+                        GameObject marker = Cube("Cell marker " + x + "," + z, go.transform, new Vector3(x + 0.5f, 0.02f, z + 0.5f), new Vector3(0.9f, 0.04f, 0.9f), cell, false);
+                        Indicator(marker, cell, false);
                     }
                 }
 
                 return go;
-            });
+            }, V2);
         }
 
         public static GameObject Rope(DKAssetFactory.Kit k)
@@ -673,7 +737,8 @@ namespace DepaGame.DesignKit.Editor
             {
                 GameObject go = new GameObject("DK Rope Socket");
                 Cube("Post", go.transform, new Vector3(0f, 0.5f, 0f), new Vector3(0.5f, 1f, 0.5f), k.wall);
-                GameObject ring = Shape(PrimitiveType.Cylinder, "Socket light", go.transform, new Vector3(0f, 1.03f, 0f), new Vector3(0.6f, 0.04f, 0.6f), k.white, false);
+                GameObject ring = Shape(PrimitiveType.Cylinder, "Socket light", go.transform, new Vector3(0f, 1.03f, 0f), new Vector3(0.6f, 0.04f, 0.6f), k.indicator, false);
+                Indicator(ring, k.indicator, false);
                 GameObject plug = new GameObject("Plug point");
                 plug.transform.SetParent(go.transform, false);
                 plug.transform.localPosition = new Vector3(0f, 1.15f, 0f);
@@ -682,7 +747,7 @@ namespace DepaGame.DesignKit.Editor
                 s.indicator = ring.GetComponent<Renderer>();
                 s.feedback = k.fbRopePlug;
                 return go;
-            });
+            }, V2);
         }
 
         public static GameObject NumberBlock(DKAssetFactory.Kit k)
@@ -719,11 +784,12 @@ namespace DepaGame.DesignKit.Editor
                 Transform top = model != null ? FindDeep(model.transform, "button") : null;
                 if (top == null) top = Cube("Slot", go.transform, new Vector3(0f, 0.05f, 0f), new Vector3(1.5f, 0.1f, 1.5f), k.interactive, false).transform;
                 Box(go, new Vector3(1.5f, 1.2f, 1.5f), new Vector3(0f, 0.6f, 0f), true);
+                StateTop(top, k);
                 DKAnswerSlot slot = go.AddComponent<DKAnswerSlot>();
                 slot.indicator = top.GetComponent<Renderer>();
                 slot.feedback = k.fbPress;
                 return go;
-            });
+            }, V2);
         }
 
         public static GameObject FloorButton(DKAssetFactory.Kit k)
@@ -735,12 +801,13 @@ namespace DepaGame.DesignKit.Editor
                 Transform top = model != null ? FindDeep(model.transform, "button") : null;
                 if (top == null) top = Shape(PrimitiveType.Cylinder, "Top", go.transform, new Vector3(0f, 0.1f, 0f), new Vector3(1.2f, 0.05f, 1.2f), k.interactive, false).transform;
                 Box(go, new Vector3(1.4f, 0.8f, 1.4f), new Vector3(0f, 0.4f, 0f), true);
+                StateTop(top, k);
                 DKPressurePlate p = go.AddComponent<DKPressurePlate>();
                 p.who = DKWho.PlayerOrRigidbody;
                 p.plateTop = top;
                 p.feedback = k.fbPress;
                 return go;
-            });
+            }, V2);
         }
 
         public static GameObject SlidingDoor(DKAssetFactory.Kit k)

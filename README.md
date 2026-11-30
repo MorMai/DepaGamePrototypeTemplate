@@ -74,6 +74,9 @@ Every interactive thing is one of three roles:
 * The **Event (When → Do)** block is a logic gate: **AND** (Match: ALL), **OR** (ANY), **NOT** (*is OFF*), **counter** (*Variable ≥ N*).
 * **Outlines (L2.2 signifier):** the Interactable that E will use gets a yellow outline (Linework Lite *Free Outline*).
   Add **Feedback ▸ Outline** to outline anything else. Colour and width: `Assets/DesignKit/Rendering/DK_OutlineSettings`.
+* **Music (BGM):** each level's music is *Level Data ▸ Music Track*. One player plays it for the whole game: the same
+  track keeps playing from scene to scene and a new one cross-fades in. **Reactors ▸ Music Change** swaps the music while a
+  condition is true (a boss area, a calm corner) or, with an empty *When…*, from the start (the title screen).
 * **Design Kit ▸ Show Wiring Lines** draws sensor → switch → reactor links in the Scene view.
 * Every component shows **"What it does now"** in the Inspector, as a plain-English sentence, plus warnings for missing setup.
 
@@ -86,7 +89,8 @@ Components hold only **scene wiring** (which switch, which objects, the path poi
 | Player Data | L3.3/3.4 | speed, acceleration, air control, jump height 2.5 m / 0.4 s to peak, coyote time, jump buffer, health, feedback |
 | Item Data | L3.4 | value, pickup feedback, spin/bob |
 | Enemy Data | L3.4 | speed, damage, patrol range, stomp |
-| Level Data | L3.4 | objective, time limit, coin target, lives, next level, music |
+| Level Data | L3.4 | objective, time limit, coin target, lives, next level, music track |
+| Music Data | L1.3 | one BGM track: file, volume, fade time, credit line. Used by Level Data and the *Music Change* component |
 | Feedback Data | L2.3 | one row of the feedback template: event, +/−, visual, audio, haptic, hit-stop, *player learns* |
 | Hazard / Mover / Falling Platform / Bounce Pad Data | L1.2–L3.2 | how each kind of object behaves |
 | Trap Timing · Conveyor · Rope · Blaster Data | L1.3–L3.4 | timed spike rhythm, belt speed, rope length and sag, blaster rate, range and aim help |
@@ -110,7 +114,7 @@ Every station has a sign with three lines: **Does** (what it does) · **Add** (w
 | `G1_LevelPieces` | L1 · L3 | Player + Player Data, Start Point + Checkpoint + Kill Zone, Moving Platform, Falling Platform, Bounce Pad, Push Box, Level Beat + Signpost, Goal Flag |
 | `G2_HazardsItems` | L1 · L2 | Spikes, Danger Pool (+ water), Enemy, Coin, Gem + Variable counter, Key + HUD item slot + locked Goal |
 | `G3_PuzzleKit` | L3.3 | Plate → Bridge, Lever → Door, Trigger Zone → Show Message, Timer → Show/Hide, Event AND gate, Variable counter → Elevator, physics Rope → Rope Socket → Sliding Door |
-| `G4_FeedbackUI` | L2 | Feedback Data (+/−), Camera Shake, Signifier vs plain crate, Screens and HUD (Level Data drives objective, time, coin target), Pause/Settings/Result/Game Over |
+| `G4_FeedbackUI` | L2 | Feedback Data (+/−), Camera Shake, Signifier vs plain crate, Screens and HUD (Level Data drives objective, time, coin target), Pause/Settings/Result/Game Over, Music Change (a music corner) |
 | `G5_Animation` | L4 | Animator Bridge (5 states), scale check + *Check Selected Asset*, Animator Reactor drawbridge, enemy model swap |
 | `G6_Learning` | L5 | Challenge + Answer Platforms (sum, pick the right one), puzzle answers (pull the right lever, carry the right number block onto an Answer Slot, plug the rope into the right socket), Learning Tracker + Teacher View (Tab, CSV), Badge Award + Points |
 | `G7_TrapsTools` | L1 · L3 | Timed Spike Trap (a wave), Saw, Conveyor Belt, Ladder, breakable Crate, Chest + Key |
@@ -136,6 +140,7 @@ Assets/
     Rendering/        DK_OutlineSettings (outline colour and width; made by Build Everything)
     UI/               UI icons and the Kenney Future TMP fonts (made by Build Everything)
     Data/             sample data assets (created by Build Everything)
+    Audio/Music/      the two BGM tracks by KK (start room + title, and the rooms)
     Prefabs/  Materials/  Animation/   (created by Build Everything)
   Scenes/             Component Gallery scenes (created by Build Everything)
   MyGame/             the learner's own game (created by New Level for My Game; never touched by builders)
@@ -172,5 +177,6 @@ text on its *Title and Main Menu* component) and a sign in the start room. Full 
   Prototype Kit, Blaster Kit 2.1, Brick Kit, Factory Kit 3.0, Mini Dungeon, Mini Arena, Mini Arcade, Mini Characters,
   Cube Pets, UI Pack, Game Icons, Emotes Pack, Board Game Info, Particle Pack, Yellow Paint Pack, and the Digital, Impact,
   Interface, Music Jingles, RPG and UI audio packs.
+* Music: *昼下がり気分 (Hirusagari Kibun)* (start room and title) and *日曜の午後 (Nichiyou no Gogo)* (rooms) by KK.
 * Outlines: [Linework Lite](https://github.com/alexanderameye/linework-lite) by Alexander Ameye (see its licence in `Packages/dev.ameye.linework-lite`).
 * Design Kit and course integration: © 2026 MorMai, MIT License (see `LICENSE`).

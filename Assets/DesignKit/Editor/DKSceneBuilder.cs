@@ -512,7 +512,13 @@ namespace DepaGame.DesignKit.Editor
 
         private static void Title()
         {
-            TitleScreen(DKAssetFactory.Get().concept, "00_StartHere", "DESIGN KIT  ·  EXAMPLE TITLE SCREEN (L2.4)", "Design Kit · Example screens");
+            DKAssetFactory.Kit k = DKAssetFactory.Get();
+            TitleScreen(k.concept, "00_StartHere", "DESIGN KIT  ·  EXAMPLE TITLE SCREEN (L2.4)", "Design Kit · Example screens");
+
+            // L1.3 BGM: the title has no Level Data, so a Music Change with an empty "When…" plays from the start.
+            // The start room asks for the same track, so it keeps playing without a restart.
+            GameObject music = new GameObject("Music (Music Change: title BGM)");
+            music.AddComponent<DKMusicChange>().music = k.musicHub;
         }
 
         /// <summary>Camera + Title and Main Menu (L2.4) in the open scene. Shared by 00_Title and the learner's own title.</summary>
@@ -606,6 +612,7 @@ namespace DepaGame.DesignKit.Editor
             // Credits: the kit stands on Kenney's free (CC0) packs.
             Sign(c, new Vector3(-4f, 1f, -10.5f), "Credits", "Assets by Kenney · kenney.nl",
                 "Models, UI, icons, sounds and music: Kenney (CC0). Thank you, Kenney!\n" +
+                "Music: \"Hirusagari Kibun\" and \"Nichiyou no Gogo\" by KK.\n" +
                 "Starter Kit 3D Platformer port: Frédéric Batardy · Outlines: Linework Lite by Alexander Ameye.\n" +
                 "Full list: Title > Credits, and CREDITS.md", 5f);
 

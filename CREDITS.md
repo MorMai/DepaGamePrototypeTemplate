@@ -19,6 +19,16 @@ folder under `Assets/_StarterKit/3rdParty/KenneyNL/`.
 
 Support Kenney: https://kenney.nl/support
 
+## Music
+
+| Track | Composer | Plays in |
+|---|---|---|
+| 昼下がり気分 (Hirusagari Kibun) | KK | title screen, start room, the Room 4 music corner |
+| 日曜の午後 (Nichiyou no Gogo) | KK | the gallery rooms and Room 9 |
+
+Files: `Assets/DesignKit/Audio/Music/`. Each track's credit line is also on its Music Data asset
+(`Assets/DesignKit/Data/Music`). Check the composer's terms before you ship a game with these tracks.
+
 ## Other
 
 - **Starter Kit 3D Platformer, Unity port:** © 2026 Frédéric Batardy, MIT License ([original README](docs/starter-kit/ORIGINAL_README.md)).

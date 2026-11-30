@@ -59,6 +59,8 @@ namespace DepaGame.DesignKit
         public Color plateIdleColor = new Color(0.96f, 0.6f, 0.23f);
         public Color platePressedColor = new Color(0.42f, 0.8f, 0.35f);
         public float platePressDepth = 0.08f;
+        [Tooltip("How much plates, buttons, sockets and answer slots glow in their state colour, so the colour reads the same in light and shadow.")]
+        [Range(0f, 1f)] public float stateGlow = 0.35f;
 
         [Header("Answer platforms (L5)")]
         public Color answerIdleColor = new Color(0.17f, 0.21f, 0.44f);
